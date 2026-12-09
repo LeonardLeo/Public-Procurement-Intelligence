@@ -26,3 +26,32 @@ class SectorTests(unittest.TestCase):
         self.assertEqual(d["tender_fields"]["tenderers"],{"one":1})
     def test_predeclared_dates(self):
         self.assertEqual(len(DAYS),12);self.assertEqual(DAYS[0],"2024-01-01");self.assertEqual(DAYS[-1],"2024-12-02")
+
+    def test_older_tie_superseded_by_new_explicit_tender(self):
+        a=r();b=r("b");c=r("c",day="2024-01-02")
+        for release,count in ((a,1),(b,2),(c,3)):
+            release["awards"]=[]
+            release["tender"]={"numberOfTenderers":count}
+        for releases in ([a,b,c],[c,b,a]):
+            d=study([{"releases":releases}],"2024-01-03T00:00:00Z")
+            self.assertEqual(d["explicit_tender_processes"],1)
+            self.assertEqual(d["ambiguous_tender_processes"],0)
+            self.assertEqual(d["tender_fields"]["tenderers"],{"two_or_more":1})
+
+    def test_latest_tie_still_withheld(self):
+        a=r();b=r("b",day="2024-01-02");c=r("c",day="2024-01-02")
+        for release in (a,b,c):
+            release["awards"]=[]
+            release["tender"]={"numberOfTenderers":1}
+        d=study([{"releases":[a,b,c]}],"2024-01-03T00:00:00Z")
+        self.assertEqual(d["explicit_tender_processes"],0)
+        self.assertEqual(d["ambiguous_tender_processes"],1)
+        self.assertEqual(d["tender_fields"]["tenderers"],{})
+
+    def test_missing_later_tender_does_not_resolve_tie(self):
+        a=r();b=r("b");c=r("c",day="2024-01-02")
+        for release in (a,b,c):release["awards"]=[]
+        a["tender"]={"numberOfTenderers":1}
+        b["tender"]={"numberOfTenderers":2}
+        d=study([{"releases":[a,b,c]}],"2024-01-03T00:00:00Z")
+        self.assertEqual(d["ambiguous_tender_processes"],1)
