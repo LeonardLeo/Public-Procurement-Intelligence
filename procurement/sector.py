@@ -42,8 +42,14 @@ def study(packages,cutoff):
     for t,r,_ in accepted:
         by_release[(r["ocid"],r["id"])]=r
         if "tender" not in r:continue
-        if r["ocid"] in latest and latest[r["ocid"]][0]==t:ties.add(r["ocid"])
-        latest[r["ocid"]]=(t,r.get("tender"))
+        key=r["ocid"]
+        previous=latest.get(key)
+        if previous is not None and previous[0]==t:
+            ties.add(key)
+        else:
+            # A later explicit tender supersedes ambiguity at older timestamps.
+            ties.discard(key)
+        latest[key]=(t,r.get("tender"))
     counts={k:Counter() for k in ("method","tenderers","duration","cpv")};days=[]
     for key,(_,t) in latest.items():
         if key in ties:continue
