@@ -33,6 +33,8 @@ try:
         page.locator("#day").select_option("2024-06-05")
         expect(page.locator("#network-bars")).to_contain_text("13.05%")
         expect(page.locator("#network-reasons")).to_contain_text("£582,571,202.97")
+        assert page.locator("#sensitivity progress").count()==3
+        expect(page.locator("#merge-results")).to_contain_text("Matched award keys")
         page.locator("nav button[data-view=source]").click()
         assert page.locator("#pages .page-record").count()==4
         with page.expect_download() as dl:page.get_by_text("Download aggregate JSON").first.click()
