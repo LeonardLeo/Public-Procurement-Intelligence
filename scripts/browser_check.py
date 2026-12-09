@@ -17,13 +17,36 @@ try:
         page.goto("http://127.0.0.1:8000/")
         expect(page.locator("#numbers")).to_contain_text("£488.71m")
         expect(page.locator("#allocation")).to_contain_text("45.35%")
-        for view in ("overview","history","network","source"):
+        for view in ("overview","history","network","source","competition"):
             page.locator("nav button[data-view='"+view+"']").click()
             expect(page.locator("#"+view)).to_be_visible()
             for width in (320,390,768,1440):
                 page.set_viewport_size({"width":width,"height":1000})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(view,width)
                 if width in (390,1440):page.screenshot(path=out/f"{view}-{width}.png",full_page=True)
+        page.locator("nav button[data-view=competition]").click()
+        expect(page.locator("#competition-demo")).to_be_hidden()
+        expect(page.locator("#competition-status")).to_contain_text("unavailable")
+        page.locator("#competition-demo-toggle").click()
+        expect(page.locator("#competition-demo")).to_be_visible()
+        expect(page.locator(".fiction-band")).to_contain_text("FICTIONAL DATA")
+        expect(page.locator("#competition-numbers")).to_contain_text("37.5%")
+        page.locator("#competition-currency").select_option("GBP")
+        expect(page.locator("#competition-currency-totals")).to_contain_text("GBP 700")
+        expect(page.locator("#competition-currency-totals")).to_contain_text("GBP 400")
+        expect(page.locator("#competition-methods")).to_contain_text("Not available")
+        page.locator("#competition-currency").select_option("EUR")
+        expect(page.locator("#competition-currency-totals")).to_contain_text("EUR 50")
+        assert page.locator("#competition-awards tr").count()==1
+        expect(page.locator("#competition-awards")).not_to_contain_text("GBP")
+        page.locator("#competition-currency").select_option("GBP")
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":1000})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),("competition-demo",width)
+            if width in (390,1440):page.screenshot(path=out/f"competition-demo-{width}.png",full_page=True)
+        page.locator("#competition-demo-toggle").click()
+        expect(page.locator("#competition-demo")).to_be_hidden()
+        expect(page.locator("#competition-demo-toggle")).to_have_attribute("aria-expanded","false")
         page.locator("nav button[data-view=history]").click()
         expect(page.locator("#history-numbers")).to_contain_text("19/20")
         page.locator("#category").select_option("tender")
@@ -43,5 +66,5 @@ try:
         assert not errors,errors
         assert not external,external
         b.close()
-    print("Four research views, 16 viewport checks, history filter, aggregate download, no browser errors or external requests")
+    print("Five research views plus fictional state, 24 viewport checks, competition currency filtering, history filter, aggregate download, no browser errors or external requests")
 finally:s.terminate();s.wait(timeout=10)
