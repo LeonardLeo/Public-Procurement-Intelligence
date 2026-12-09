@@ -8,7 +8,7 @@ Run the synthetic contract tests (Python 3.11+):
 python -m unittest discover -s tests -v
 ```
 
-Review source terms before acquiring the fixed initial publication window:
+**Source acquisition is paused after HTTP 429.** The command below documents the original acquisition procedure; do not run it until source availability and rate guidance have been reviewed.
 
 ```sh
 python -m procurement.source 2024-06-03 --confirm-source-terms
@@ -40,4 +40,16 @@ Launch the separate read-only local evidence desk with `python -m procurement.re
 
 ### Evidence desk and capture provenance
 
-The local review server is read-only. It checks consistency of the supplied ledger, not authenticity of the underlying procurement source. The synthetic fixture is used exclusively for browser interaction tests and screenshots; its figures are not empirical findings. Do not expose either loopback server to a network. See [capture manifest](docs/screenshots/manifest.json).
+The local review server is read-only. It checks consistency of the supplied ledger, not authenticity of the underlying procurement source. The local evidence desk's synthetic fixture is used exclusively for browser interaction tests and screenshots; its figures are not empirical findings. Do not expose either loopback server to a network. See [capture manifest](docs/screenshots/manifest.json).
+
+## Competition and sector research
+
+The fifth research view distinguishes absent historical results from a separately labelled fictional demonstration. It shows tenderer reporting coverage by method, elapsed-day distributions, same-release award context and identity resolution outcomes, with separate currency views. The twelve-window historical study remains incomplete; no new empirical competition findings are asserted.
+
+Previously acquired local packages can be analysed without any network access:
+
+```sh
+python -m procurement.competition_export --as-of 2024-06-03T23:59:59Z runs/2024-06-03/page-01.json > runs/competition-local.json
+```
+
+The output is an aggregate marked local and unverified. Input byte fingerprints are retained; raw releases, file paths and party identifiers are not. The viewer does not expose the output automatically. See [competition protocol](docs/COMPETITION_PROTOCOL.md) for denominators, fictional arithmetic checks, source limitations and publication review requirements.
