@@ -16,3 +16,5 @@ Record history study validated 19/20 records, with 50 releases (6 dated after cu
 ## Phase 3 alignment record
 
 Reference comparison passed 19 histories, 44 as-of releases and ten matched included awards. Whole-object null discrepancy blocks adopting the pinned merger as complete compiler. Systematic 12-window experiment predeclared; first run stopped at HTTP 429 after nine windows, no saved aggregate. Checkpoint/resume implementation avoids immediate retries. Local evidence ledger retains minimal technical identifiers only, remains ignored and not served. Release scope unchanged.
+
+The concentration sensitivity calculation uses verified three-window aggregate results, not new source records. Local evidence desk is a separate loopback-only server requiring a validated ledger projection; public viewer cannot access it. Synthetic browser fixture is clearly separated from empirical research. All source requests paused following HTTP 429. No claim of completed wider sample until saved aggregate evidence is available.

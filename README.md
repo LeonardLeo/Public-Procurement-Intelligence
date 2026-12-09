@@ -37,3 +37,7 @@ The reference merger comparison matched ten included awards across 19 validated 
 The network workspace includes [attribution sensitivity](docs/CONCENTRATION_PROTOCOL.md): hypothetical full-cohort concentration bounds under fixed identified values, not an estimate of market concentration. Derived from the previously verified three-window results without further source acquisition.
 
 Launch the separate read-only local evidence desk with `python -m procurement.review_server runs/review.json` and open http://127.0.0.1:8001. It checks the ledger's technical identifiers, cutoff, provenance references, exact totals and size limits before serving a fixed projection. It has filters, pagination and history inspection. It is not a shared multi-user service; do not expose it externally. The public viewer never serves these local files. Use `python -m scripts.review_fixture` for synthetic exploration. Synthetic browser captures contain no real technical identifiers.
+
+### Evidence desk and capture provenance
+
+The local review server is read-only. It checks consistency of the supplied ledger, not authenticity of the underlying procurement source. The synthetic fixture is used exclusively for browser interaction tests and screenshots; its figures are not empirical findings. Do not expose either loopback server to a network. See [capture manifest](docs/screenshots/manifest.json).
