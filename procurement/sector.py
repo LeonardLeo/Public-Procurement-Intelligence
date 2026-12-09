@@ -36,20 +36,24 @@ def tender_metrics(t):
         except (ValueError,OverflowError):duration="invalid"
     return {"method":method,"tenderers":count,"duration":duration,"days":days if duration=="valid" else None,"cpv":division(t)}
 
-def study(packages,cutoff):
-    accepted,_=release_inventory(packages,cutoff)
-    latest={};ties=set();by_release={}
+def latest_tenders(accepted):
+    """Latest explicit tender object per accepted process; retain latest ties."""
+    latest={};ties=set()
     for t,r,_ in accepted:
-        by_release[(r["ocid"],r["id"])]=r
         if "tender" not in r:continue
         key=r["ocid"]
         previous=latest.get(key)
         if previous is not None and previous[0]==t:
             ties.add(key)
         else:
-            # A later explicit tender supersedes ambiguity at older timestamps.
             ties.discard(key)
         latest[key]=(t,r.get("tender"))
+    return latest,ties
+
+def study(packages,cutoff):
+    accepted,_=release_inventory(packages,cutoff)
+    latest,ties=latest_tenders(accepted)
+    by_release={(r["ocid"],r["id"]):r for _,r,_ in accepted}
     counts={k:Counter() for k in ("method","tenderers","duration","cpv")};days=[]
     for key,(_,t) in latest.items():
         if key in ties:continue
