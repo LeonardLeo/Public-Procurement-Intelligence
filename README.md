@@ -1,2 +1,23 @@
-# Public-Procurement-Intelligence
-Public Procurement Intelligence
+# Public Procurement Intelligence
+
+A research workbench for understanding published procurement notices, supplier concentration and the evidence behind procurement timelines. The first implementation is a conservative OCDS award-observation engine, not a full procurement record compiler.
+
+Run the synthetic contract tests (Python 3.11+):
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Review source terms before acquiring the fixed initial publication window:
+
+```sh
+python -m procurement.source 2024-06-03 --confirm-source-terms
+```
+
+Use `--aggregate-only` to avoid persisting source documents. Otherwise exact response bytes are stored in a new ignored runs directory; analyse them locally with `python -m procurement --as-of 2024-06-03T23:59:59Z runs/2024-06-03/page-01.json`. Acquisition follows only same-endpoint continuation links, caps requests and bytes, fingerprints responses and records why it stopped. Live verification is a separate gate. No real procurement findings are asserted before that gate.
+
+Currency partitions, explicit identifiers and joint-award allocation exclusions prevent common double-counting errors. Missing values are not zero. Conflicting releases and malformed award histories are excluded conservatively. Latest explicit observations are not a standards-compliant merged OCDS record. Partial revisions require further validation.
+
+Published award values are not actual government expenditure. A data-quality exception is not evidence of misconduct. Contracts Finder is not all UK procurement. Original source data retains its own terms.
+
+Source: [Crown Commercial Service Open Contracting](https://www.gov.uk/government/publications/open-contracting). [Project plan](docs/MASTER_PLAN.md). Software licence pending release.
