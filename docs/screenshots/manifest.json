@@ -1,0 +1,55 @@
+{
+  "source_commit": "c1f585de8bdaad4b6e3c86a2d137f7357de387dc",
+  "workflow_run": "48364279320",
+  "mode": "verified aggregates only",
+  "captures": [
+    {
+      "file": "overview-390.png",
+      "sha256": "10c96e1abd390ed413745853e6150cb6d49cfa1c1d88b737329986cf5e88ec6d",
+      "width": 390,
+      "height": 1963
+    },
+    {
+      "file": "overview-1440.png",
+      "sha256": "c2066a0f95183237c2e02062d603efe3f0c93ba3599cb88f10e58335b30387e0",
+      "width": 1440,
+      "height": 1321
+    },
+    {
+      "file": "history-390.png",
+      "sha256": "e9802e55e1b77eedd0d30d152b8502b621cd281a002d8b25a036088ac0101567",
+      "width": 390,
+      "height": 2044
+    },
+    {
+      "file": "history-1440.png",
+      "sha256": "0df474c6f42ca3598781dff506661ac08906be6bd05c4c72452eea8b993ebafd",
+      "width": 1440,
+      "height": 1387
+    },
+    {
+      "file": "network-390.png",
+      "sha256": "5d43e9ba76fafc8adfc68825bf89afde8ae586584bd431e4c84db454f38a890b",
+      "width": 390,
+      "height": 2306
+    },
+    {
+      "file": "network-1440.png",
+      "sha256": "597a16bb0d23b70c49b1fff3c64665c902df3056a724636e3cd92747b1c3e304",
+      "width": 1440,
+      "height": 1726
+    },
+    {
+      "file": "source-390.png",
+      "sha256": "6c8d8241eb6496d400220e334eddec73ac2ca5d45d21187f62295d1701b10d01",
+      "width": 390,
+      "height": 2049
+    },
+    {
+      "file": "source-1440.png",
+      "sha256": "ce125495c25a1a348b319318902679c6efec69d2ccfb112251709b1556500c10",
+      "width": 1440,
+      "height": 1406
+    }
+  ]
+}
