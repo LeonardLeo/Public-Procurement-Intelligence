@@ -2,6 +2,7 @@
 from collections import Counter,defaultdict
 from decimal import Decimal
 from .core import analyse,release_inventory,party_key
+from .identity import status,supplier_status
 
 def analyse_network(packages,cutoff):
     baseline=analyse(packages,cutoff)
@@ -9,6 +10,7 @@ def analyse_network(packages,cutoff):
     by_release={(r["ocid"],r["id"]):r for _,r,_ in accepted}
     reasons=Counter();buyers=Counter();edges=defaultdict(Decimal);edge_counts=Counter()
     currency=defaultdict(lambda:defaultdict(Decimal));supplier_values=defaultdict(Decimal)
+    identity_counts=Counter();identity_values=defaultdict(Decimal)
     for obs in baseline["observations"]:
         r=by_release[(obs["ocid"],obs["release_id"])]
         a=next(a for a in r["awards"] if a["id"]==obs["award_id"])
@@ -21,6 +23,12 @@ def analyse_network(packages,cutoff):
         elif len(s)>1:reason="multiple_supplier_entries"
         elif supplier is None:reason="single_supplier_identifier_unresolved"
         else:reason="single_supplier_identifier_resolved"
+        buyer_status=status(r.get("buyer"),r)
+        seller_status=supplier_status(s,r)
+        if buyer_status.startswith("resolved_")!=(buyer is not None) or seller_status.startswith("resolved_")!=(supplier is not None):
+            raise AssertionError("Identity eligibility mismatch")
+        identity_counts[(c,buyer_status,seller_status)]+=1
+        identity_values[(c,buyer_status,seller_status)]+=v
         reasons[reason]+=1
         currency[c][reason]+=v
         buyers["resolved" if buyer else "unresolved"]+=1
@@ -50,6 +58,15 @@ def analyse_network(packages,cutoff):
                     "top_supplier_share_allocated":float(max(ss,default=Decimal(0))/total) if total else None,
                     "allocation_reason_value":{k:str(v) for k,v in values.items() if k in reasons}}
     assert sum(reasons.values())==baseline["included_awards"]
+    diagnostics=[]
+    for (c,b,s),count in sorted(identity_counts.items()):
+        diagnostics.append({"currency":c,"buyer_status":b,"supplier_status":s,"award_count":count,"value":str(identity_values[(c,b,s)])})
+    assert sum(row["award_count"] for row in diagnostics)==baseline["included_awards"]
+    for c,summary in results.items():
+        rows=[row for row in diagnostics if row["currency"]==c]
+        assert sum((Decimal(row["value"]) for row in rows),Decimal(0))==Decimal(summary["observed_value"])
+        assert sum((Decimal(row["value"]) for row in rows if row["supplier_status"].startswith("resolved_")),Decimal(0))==Decimal(summary["supplier_allocated_value"])
+        assert sum((Decimal(row["value"]) for row in rows if row["buyer_status"].startswith("resolved_") and row["supplier_status"].startswith("resolved_")),Decimal(0))==Decimal(summary["both_identified_value"])
     baseline.pop("observations")
     return {"baseline":baseline,"supplier_resolution_counts":dict(reasons),"buyer_resolution_counts":dict(buyers),
-            "network_by_currency":results,"scope":"Graph edges require exact explicit buyer and single-supplier identifiers within the same observed release. No name matching, cross-scheme merging, fractional joint allocation, or inference of market-wide competition. Nodes and edges are not exported."}
+            "network_by_currency":results,"identity_diagnostics":diagnostics,"scope":"Graph edges require exact explicit buyer and single-supplier identifiers within the same observed release. No name matching, cross-scheme merging, fractional joint allocation, or inference of market-wide competition. Nodes and edges are not exported."}
