@@ -1,0 +1,105 @@
+{
+  "source_commit": "d2ec0dac9ed664f7b4ed2c81a5b1adea0cdefe28",
+  "workflow_run": "48416503962",
+  "mode": "verified historical aggregates, unavailable historical competition view and explicitly synthetic demonstrations",
+  "captures": [
+    {
+      "file": "overview-390.png",
+      "sha256": "1957f1d05ccc6923a9c331fb3a86ede493caa7b2236e58eff5e95340b0a2f565",
+      "width": 390,
+      "height": 2008,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "overview-1440.png",
+      "sha256": "bea64c6392c21b42d3374fdd5a8024c74fe25a618767263223abfa3686398a88",
+      "width": 1440,
+      "height": 1321,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "history-390.png",
+      "sha256": "2cd924e625ea642e0a482ef27f754418d2ed30d234e7a12cbdf17dbd222aa6ad",
+      "width": 390,
+      "height": 2503,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "history-1440.png",
+      "sha256": "eddc45368d6c7620cbe5ca3966a9abcf96f26e71af0d4a6fe2fcccd3af106dfb",
+      "width": 1440,
+      "height": 1761,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "network-390.png",
+      "sha256": "03f1efaa8cc268d6a9111c9e768c035e6edca0c242a50a1e63474a2623187480",
+      "width": 390,
+      "height": 2828,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "network-1440.png",
+      "sha256": "30a61eb7faf4df496342a1a104c3988666f75a14ac0e548b73455136628d3fb7",
+      "width": 1440,
+      "height": 2080,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "source-390.png",
+      "sha256": "14a7f531665f2ebf9b2361a57a2867cd5e87b87e75ff28991716efc1cffe613d",
+      "width": 390,
+      "height": 1974,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "source-1440.png",
+      "sha256": "7490429d4795706d0648128057abece5773d8fc8528ff2cd87b2066bc452927f",
+      "width": 1440,
+      "height": 1474,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "competition-390.png",
+      "sha256": "900a976ba5b820332b579a3509ee06cc646587346e0b9d549e48a0c5d286752c",
+      "width": 390,
+      "height": 1235,
+      "mode": "historical aggregate unavailable"
+    },
+    {
+      "file": "competition-1440.png",
+      "sha256": "c0fc5d1c29526406b29db0209e5f01543461ab34a2ff795bbd5704424f9d9087",
+      "width": 1440,
+      "height": 1000,
+      "mode": "historical aggregate unavailable"
+    },
+    {
+      "file": "competition-demo-390.png",
+      "sha256": "20a5e152d79f2334ff61e1e88a46eec0b40091f8d7c4d12d1e182912bcf3be42",
+      "width": 390,
+      "height": 3483,
+      "mode": "fictional competition demonstration"
+    },
+    {
+      "file": "competition-demo-1440.png",
+      "sha256": "481553f2f1005e79326d36c7d8fd1808a014e485f8e12e28d9271dae6f912aff",
+      "width": 1440,
+      "height": 2706,
+      "mode": "fictional competition demonstration"
+    },
+    {
+      "file": "synthetic-review-390.png",
+      "sha256": "51cbb060c020b7708cacd87c6d9c287b449618b10d1c446072d5122ef2d463d0",
+      "width": 390,
+      "height": 2451,
+      "mode": "synthetic local evidence"
+    },
+    {
+      "file": "synthetic-review-1440.png",
+      "sha256": "899148be22ed50bf5216818798593a31aa09b463f78307610356e29806f0b9ba",
+      "width": 1440,
+      "height": 1564,
+      "mode": "synthetic local evidence"
+    }
+  ]
+}
