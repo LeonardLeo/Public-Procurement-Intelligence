@@ -27,3 +27,7 @@ Source: [Crown Commercial Service Open Contracting](https://www.gov.uk/governmen
 Run `python -m procurement.server` and open http://127.0.0.1:8000. The editorial interface shows the verified initial cohort, record-history sample, source fingerprints and downloadable aggregates. It does not retrieve raw data or contact details. [Network protocol](docs/NETWORK_PROTOCOL.md). The three-window network study is a separate execution gate. Browser verification is required before visual acceptance.
 
 The three-window study compares 3–5 June 2024 as separate cohorts. All eleven packages declared OCDS 1.1 and OGL v3. Exact buyer/supplier graph value coverage ranged from 13.05% to 61.11%. The Identity & Network view permits switching the observed cohorts and inspecting allocation reasons without publishing entity identifiers. See [aggregate](docs/evidence/cohort-network.json) and [protocol](docs/NETWORK_PROTOCOL.md).
+
+## Local evidence ledger
+
+For locally acquired packages, run `python -m procurement.local_review --as-of 2024-06-03T23:59:59Z --output runs/review.json runs/2024-06-03/page-*.json`. The output must stay in the ignored runs directory; existing files are not overwritten. It contains technical release and award identifiers, hashes, observed histories and transparent identity-resolution reasons, not names, addresses, contact fields or source descriptions. It is a local review aid, not a compiled record or compliance verdict. The public aggregate viewer does not serve this ledger.
