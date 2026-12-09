@@ -1,4 +1,5 @@
 name: Publish aggregate-only research screenshots
+# Phase 5: include the unavailable competition and opt-in fictional states.
 on:
   push:
     branches: ["portfolio/procurement-research"]
