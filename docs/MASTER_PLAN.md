@@ -12,3 +12,7 @@ Predeclare 2024-06-03 UTC publication window for initial probe; retain actual re
 ## Phase 2 alignment record
 
 Record history study validated 19/20 records, with 50 releases (6 dated after cutoff), four repeated award keys and six unresolved single-supplier versions. Three-window identity study verified 973 observed releases over 11 packages; OGL v3 and OCDS 1.1 metadata matched all packages. Separate cohort denominators, no addition across dates or market claim. Read-only loopback aggregate viewer added, no raw source exposure. Reference-merger comparison and wider chronological cohorts remain outstanding. No changes to release gates.
+
+## Phase 3 alignment record
+
+Reference comparison passed 19 histories, 44 as-of releases and ten matched included awards. Whole-object null discrepancy blocks adopting the pinned merger as complete compiler. Systematic 12-window experiment predeclared; first run stopped at HTTP 429 after nine windows, no saved aggregate. Checkpoint/resume implementation avoids immediate retries. Local evidence ledger retains minimal technical identifiers only, remains ignored and not served. Release scope unchanged.
