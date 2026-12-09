@@ -21,3 +21,7 @@ Currency partitions, explicit identifiers and joint-award allocation exclusions 
 Published award values are not actual government expenditure. A data-quality exception is not evidence of misconduct. Contracts Finder is not all UK procurement. Original source data retains its own terms.
 
 Source: [Crown Commercial Service Open Contracting](https://www.gov.uk/government/publications/open-contracting). [Project plan](docs/MASTER_PLAN.md). Software licence pending release.
+
+## Research viewer
+
+Run `python -m procurement.server` and open http://127.0.0.1:8000. The editorial interface shows the verified initial cohort, record-history sample, source fingerprints and downloadable aggregates. It does not retrieve raw data or contact details. [Network protocol](docs/NETWORK_PROTOCOL.md). The three-window network study is a separate execution gate. Browser verification is required before visual acceptance.

@@ -1,0 +1,25 @@
+import unittest,threading
+from http.client import HTTPConnection
+from procurement.server import make_server
+class ServerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.s=make_server(0);cls.t=threading.Thread(target=cls.s.serve_forever,daemon=True);cls.t.start()
+    @classmethod
+    def tearDownClass(cls):
+        cls.s.shutdown();cls.s.server_close();cls.t.join()
+    def request(self,path,host="localhost"):
+        c=HTTPConnection("127.0.0.1",self.s.server_port,timeout=3)
+        try:
+            c.request("GET",path,headers={"Host":host});r=c.getresponse();return r.status,r.getheaders(),r.read()
+        finally:c.close()
+    def test_aggregate(self):
+        code,headers,data=self.request("/api/initial")
+        self.assertEqual(code,200);self.assertIn(b"488714422.81",data)
+        self.assertIn("Content-Security-Policy",dict(headers))
+    def test_no_file_listing_or_traversal(self):
+        for p in ("/docs/","/../README.md","/api/initial?x=1","/runs/page.json"):
+            self.assertEqual(self.request(p)[0],404)
+    def test_unapproved_host(self):
+        self.assertEqual(self.request("/",host="external.example")[0],403)
+if __name__=="__main__":unittest.main()
