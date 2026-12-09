@@ -14,7 +14,7 @@ Review source terms before acquiring the fixed initial publication window:
 python -m procurement.source 2024-06-03 --confirm-source-terms
 ```
 
-Use `--aggregate-only` to avoid persisting source documents. Otherwise exact response bytes are stored in a new ignored runs directory; analyse them locally with `python -m procurement --as-of 2024-06-03T23:59:59Z runs/2024-06-03/page-01.json`. Acquisition follows only same-endpoint continuation links, caps requests and bytes, fingerprints responses and records why it stopped. Live verification is a separate gate. No real procurement findings are asserted before that gate.
+Use `--aggregate-only` to avoid persisting source documents. Otherwise exact response bytes are stored in a new ignored runs directory; analyse them locally with `python -m procurement --as-of 2024-06-03T23:59:59Z runs/2024-06-03/page-01.json`. Acquisition follows only same-endpoint continuation links, caps requests and bytes, fingerprints responses and records why it stopped. The first live source gate passed: 338 releases over four pages, 221 distinct included awards, and 45.35% value allocation to explicit single-supplier identities. Final page omitted continuation links; completeness is unverified. See [source protocol](docs/SOURCE_PROTOCOL.md) and [frozen aggregate](docs/evidence/initial-source-probe.json). The record-history study is a separate bounded research gate.
 
 Currency partitions, explicit identifiers and joint-award allocation exclusions prevent common double-counting errors. Missing values are not zero. Conflicting releases and malformed award histories are excluded conservatively. Latest explicit observations are not a standards-compliant merged OCDS record. Partial revisions require further validation.
 
