@@ -3,21 +3,26 @@ from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
+from .competition_demo import report as competition_demo
 ROOT=Path(__file__).resolve().parents[1]
 STATIC=ROOT/"procurement"/"web"
 EVIDENCE=ROOT/"docs"/"evidence"
-FILES={"/":(STATIC/"index.html","text/html; charset=utf-8"),"/app.css":(STATIC/"app.css","text/css; charset=utf-8"),"/app.js":(STATIC/"app.js","text/javascript; charset=utf-8"),
+FILES={"/":(STATIC/"index.html","text/html; charset=utf-8"),"/app.css":(STATIC/"app.css","text/css; charset=utf-8"),"/app.js":(STATIC/"app.js","text/javascript; charset=utf-8"),"/competition.js":(STATIC/"competition.js","text/javascript; charset=utf-8"),
        "/api/initial":(EVIDENCE/"initial-source-probe.json","application/json"),"/api/history":(EVIDENCE/"record-history.json","application/json"),"/api/cohorts":(EVIDENCE/"cohort-network.json","application/json"),"/api/reference":(EVIDENCE/"reference-merge.json","application/json")}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host","").split(":")[0] not in ("localhost","127.0.0.1"):
             self.send_error(403);return
         u=urlsplit(self.path)
-        if u.query or u.fragment or u.path not in FILES:
+        if u.query or u.fragment or (u.path not in FILES and u.path!="/api/competition-demo"):
             self.send_error(404);return
-        p,content_type=FILES[u.path]
         try:
-            with p.open("rb") as src:data=src.read(4*1024*1024+1)
+            if u.path=="/api/competition-demo":
+                content_type="application/json"
+                data=json.dumps(competition_demo(),allow_nan=False).encode()
+            else:
+                p,content_type=FILES[u.path]
+                with p.open("rb") as src:data=src.read(4*1024*1024+1)
             if len(data)>4*1024*1024:raise ValueError()
         except (OSError,ValueError):self.send_error(503);return
         self.send_response(200)
