@@ -61,7 +61,13 @@ def main():
         except HTTPError as e:out["http_"+str(e.code)]+=1
         except URLError:out["network_error"]+=1
         except Exception:out["validation_or_merge_failure"]+=1
-    report={"source":meta,"reference_library":"ocdsmerge==0.8.0","schema":"OCDS core 1.1.5 (no extension schema patches)",
+    # Characterize known null discrepancy separately from empirical records.
+    a={"ocid":"ocds-demo-1","id":"a","date":"2024-06-01T00:00:00Z","tag":["award"],"initiationType":"tender","awards":[{"id":"a","status":"active","value":{"amount":100,"currency":"GBP"}}]}
+    b={"ocid":"ocds-demo-1","id":"b","date":"2024-06-02T00:00:00Z","tag":["award"],"initiationType":"tender","awards":[{"id":"a","value":None}]}
+    null_object=compare([a,b],merger)
+    b["awards"][0]["value"]={"amount":None}
+    null_scalar=compare([a,b],merger)
+    report={"null_characterization":{"object":dict(null_object),"scalar":dict(null_scalar)},"source":meta,"reference_library":"ocdsmerge==0.8.0","schema":"OCDS core 1.1.5 (no extension schema patches)",
             "record_response_bytes":total,"groups":{k:dict(v) for k,v in result.items()},
             "scope":"Same bounded deterministic process sample; only as-of releases used, same-time histories withheld. Compare award inclusion, amount/currency and allocation eligibility against core-schema reference compilation. No proof of publisher completeness or extension conformity. No compiled record or identifier exported."}
     print(json.dumps(report,indent=2,allow_nan=False))
