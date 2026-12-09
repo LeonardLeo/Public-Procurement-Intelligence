@@ -25,3 +25,5 @@ Source: [Crown Commercial Service Open Contracting](https://www.gov.uk/governmen
 ## Research viewer
 
 Run `python -m procurement.server` and open http://127.0.0.1:8000. The editorial interface shows the verified initial cohort, record-history sample, source fingerprints and downloadable aggregates. It does not retrieve raw data or contact details. [Network protocol](docs/NETWORK_PROTOCOL.md). The three-window network study is a separate execution gate. Browser verification is required before visual acceptance.
+
+The three-window study compares 3–5 June 2024 as separate cohorts. All eleven packages declared OCDS 1.1 and OGL v3. Exact buyer/supplier graph value coverage ranged from 13.05% to 61.11%. The Identity & Network view permits switching the observed cohorts and inspecting allocation reasons without publishing entity identifiers. See [aggregate](docs/evidence/cohort-network.json) and [protocol](docs/NETWORK_PROTOCOL.md).

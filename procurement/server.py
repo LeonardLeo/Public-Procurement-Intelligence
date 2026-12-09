@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 STATIC=ROOT/"procurement"/"web"
 EVIDENCE=ROOT/"docs"/"evidence"
 FILES={"/":(STATIC/"index.html","text/html; charset=utf-8"),"/app.css":(STATIC/"app.css","text/css; charset=utf-8"),"/app.js":(STATIC/"app.js","text/javascript; charset=utf-8"),
-       "/api/initial":(EVIDENCE/"initial-source-probe.json","application/json"),"/api/history":(EVIDENCE/"record-history.json","application/json")}
+       "/api/initial":(EVIDENCE/"initial-source-probe.json","application/json"),"/api/history":(EVIDENCE/"record-history.json","application/json"),"/api/cohorts":(EVIDENCE/"cohort-network.json","application/json")}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host","").split(":")[0] not in ("localhost","127.0.0.1"):

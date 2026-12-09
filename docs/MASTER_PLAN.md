@@ -8,3 +8,7 @@ Phase 1: conservative release inventory, as-of date, explicit award status, valu
 
 ## Phase 1 source gate
 Predeclare 2024-06-03 UTC publication window for initial probe; retain actual response-byte SHA-256 and package schema inventory, follow validated same-source continuation only, cap 12 requests/128 MiB total. Do not infer complete coverage from one page or an absent undocumented pagination field. Record endpoint sample and partial-revision semantics are separate gates. Use only aggregate output in CI. The original one-page CLI is superseded by the bounded window acquisition; raw packages remain local only.
+
+## Phase 2 alignment record
+
+Record history study validated 19/20 records, with 50 releases (6 dated after cutoff), four repeated award keys and six unresolved single-supplier versions. Three-window identity study verified 973 observed releases over 11 packages; OGL v3 and OCDS 1.1 metadata matched all packages. Separate cohort denominators, no addition across dates or market claim. Read-only loopback aggregate viewer added, no raw source exposure. Reference-merger comparison and wider chronological cohorts remain outstanding. No changes to release gates.

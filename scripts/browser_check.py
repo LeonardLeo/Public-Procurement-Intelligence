@@ -17,7 +17,7 @@ try:
         page.goto("http://127.0.0.1:8000/")
         expect(page.locator("#numbers")).to_contain_text("£488.71m")
         expect(page.locator("#allocation")).to_contain_text("45.35%")
-        for view in ("overview","history","source"):
+        for view in ("overview","history","network","source"):
             page.locator("nav button[data-view='"+view+"']").click()
             expect(page.locator("#"+view)).to_be_visible()
             for width in (320,390,768,1440):
@@ -29,6 +29,10 @@ try:
         page.locator("#category").select_option("tender")
         expect(page.locator("#history-detail")).to_contain_text("Invalid records")
         assert page.locator("#history-detail dd").last.inner_text()=="1"
+        page.locator("nav button[data-view=network]").click()
+        page.locator("#day").select_option("2024-06-05")
+        expect(page.locator("#network-bars")).to_contain_text("13.05%")
+        expect(page.locator("#network-reasons")).to_contain_text("£582,571,202.97")
         page.locator("nav button[data-view=source]").click()
         assert page.locator("#pages .page-record").count()==4
         with page.expect_download() as dl:page.get_by_text("Download aggregate JSON").first.click()
@@ -37,5 +41,5 @@ try:
         assert not errors,errors
         assert not external,external
         b.close()
-    print("Three research views, 12 viewport checks, history filter, aggregate download, no browser errors or external requests")
+    print("Four research views, 16 viewport checks, history filter, aggregate download, no browser errors or external requests")
 finally:s.terminate();s.wait(timeout=10)
