@@ -18,3 +18,35 @@ class EvidenceTests(unittest.TestCase):
         a=json.loads((ROOT/"record-history.json").read_text())["aggregate"]
         self.assertEqual(sum(v.get("successful_records",0) for v in a["groups"].values()),19)
         self.assertEqual(sum(v.get("future_releases",0) for v in a["groups"].values()),6)
+
+    def test_recovered_identity_reconciles_exactly(self):
+        original=json.loads((ROOT/"cohort-network.json").read_text())
+        recovered=json.loads((ROOT/"identity-diagnostics-recovered.json").read_text())
+        self.assertEqual(recovered["baseline_workflow_run"],original["workflow_run"])
+        self.assertEqual(recovered["workflow_run"],48381723974)
+        self.assertEqual(len(recovered["cohorts"]),3)
+        for a,b in zip(original["aggregate"]["cohorts"],recovered["cohorts"]):
+            self.assertEqual(a["day"],b["day"])
+            self.assertEqual([p["sha256"] for p in a["acquisition"]["pages"]],b["source_page_sha256"])
+            rows=b["identity_diagnostics"]
+            self.assertEqual(len(rows),6)
+            self.assertEqual(len({(r["buyer_status"],r["supplier_status"]) for r in rows}),6)
+            self.assertTrue(all(set(r)=={"currency","buyer_status","supplier_status","award_count","value"} and r["currency"]=="GBP" for r in rows))
+            g=a["network"]["network_by_currency"]["GBP"]
+            total=lambda rs:sum((Decimal(r["value"]) for r in rs),Decimal(0))
+            self.assertEqual(sum(r["award_count"] for r in rows),a["network"]["baseline"]["included_awards"])
+            self.assertEqual(total(rows),Decimal(g["observed_value"]))
+            self.assertEqual(total(r for r in rows if r["supplier_status"]=="resolved_reference"),Decimal(g["supplier_allocated_value"]))
+            self.assertEqual(total(r for r in rows if r["buyer_status"]==r["supplier_status"]=="resolved_reference"),Decimal(g["both_identified_value"]))
+            expected={"resolved_reference":"single_supplier_identifier_resolved","invalid_or_missing_identifier":"single_supplier_identifier_unresolved","multiple_supplier_entries":"multiple_supplier_entries"}
+            for key,reason in expected.items():
+                rs=[r for r in rows if r["supplier_status"]==key]
+                self.assertEqual(sum(r["award_count"] for r in rs),a["network"]["supplier_resolution_counts"][reason])
+                self.assertEqual(total(rs),Decimal(g["allocation_reason_value"][reason]))
+    def test_acquisition_workflows_manual_and_guarded(self):
+        for name in ("source-probe","record-probe","cohort-study","wider-study"):
+            text=(ROOT.parent.parent/".github/workflows"/(name+".yml")).read_text()
+            self.assertNotIn("  push:",text)
+            self.assertIn("  workflow_dispatch:",text)
+            self.assertIn("default: false",text)
+            self.assertIn("if: inputs.source_terms_reviewed == true",text)
