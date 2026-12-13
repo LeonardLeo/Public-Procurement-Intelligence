@@ -3,19 +3,23 @@ import argparse,json,hashlib,os
 from pathlib import Path
 from collections import defaultdict
 from .core import analyse,release_inventory,party_key
+from .source import decode_package
 
 MAX_FILE=16*1024*1024
 MAX_TOTAL=128*1024*1024
 def read_packages(paths):
     if not 1<=len(paths)<=100:raise ValueError("Invalid package count")
-    total=0;packages=[];manifest=[]
+    total=0;packages=[];manifest=[];seen=set()
     for p in paths:
+        if not p.is_file():raise ValueError("Expected regular local package file")
         with p.open("rb") as f:raw=f.read(MAX_FILE+1)
         total+=len(raw)
         if len(raw)>MAX_FILE or total>MAX_TOTAL:raise ValueError("Input exceeds budget")
-        doc=json.loads(raw)
-        if not isinstance(doc,dict) or not isinstance(doc.get("releases"),list):raise ValueError("Expected release package")
-        packages.append(doc);manifest.append({"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw)})
+        digest=hashlib.sha256(raw).hexdigest()
+        if digest in seen:raise ValueError("Repeated package bytes")
+        seen.add(digest)
+        doc=decode_package(raw)
+        packages.append(doc);manifest.append({"sha256":digest,"bytes":len(raw)})
     return packages,manifest
 
 def build_ledger(packages,cutoff):
