@@ -1,0 +1,24 @@
+name: Optional Xplora EDA profile verification
+on:
+  push:
+    branches: ["portfolio/procurement-research"]
+    paths: ["procurement/eda_profile.py","procurement/competition_export.py","scripts/eda_profile_check.py",".github/workflows/eda-profile.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install xplora-automated-eda==0.1.0
+      - run: python -m scripts.eda_profile_check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-eda-profile-check
+          path: runs/eda-profile-check.json
+          if-no-files-found: error
