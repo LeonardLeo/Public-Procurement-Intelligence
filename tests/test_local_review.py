@@ -19,3 +19,16 @@ class ReviewTests(unittest.TestCase):
         d=build_ledger([{"releases":[r(),r(amount=999)]}],"2024-12-31T23:59:59Z")
         self.assertEqual(d["histories"],{})
         self.assertEqual(d["observations"],[])
+
+    def test_strict_package_reader(self):
+        from pathlib import Path
+        import tempfile
+        from procurement.local_review import read_packages
+        with tempfile.TemporaryDirectory() as d:
+            a=Path(d)/"a.json";b=Path(d)/"b.json"
+            for raw in ('{"releases":[],"releases":[]}','{"releases":[NaN]}','{"releases":null}'):
+                a.write_text(raw)
+                with self.assertRaises(ValueError):read_packages([a])
+            a.write_text('{"releases":[]}');b.write_bytes(a.read_bytes())
+            with self.assertRaisesRegex(ValueError,"Repeated"):read_packages([a,b])
+            with self.assertRaisesRegex(ValueError,"regular"):read_packages([Path(d)])
