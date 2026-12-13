@@ -8,7 +8,7 @@ import time
 from datetime import date,timedelta
 from pathlib import Path
 from urllib.error import HTTPError,URLError
-from .source import acquire,schema_inventory
+from .source import acquire,schema_inventory,MIN_REQUEST_INTERVAL
 from .network import analyse_network
 from .cohort_study import metadata
 from .sector import study
@@ -72,7 +72,8 @@ def save(path,report):
     finally:
         if temp is not None:temp.unlink(missing_ok=True)
 
-def collect(path,fetch=acquire,pause=time.sleep,max_windows=12):
+def collect(path,fetch=acquire,pause=time.sleep,max_windows=1,resume_after_stop=False):
+    if type(resume_after_stop) is not bool:raise ValueError("Resume permission must be boolean")
     if type(max_windows) is not int or not 1<=max_windows<=len(DAYS):
         raise ValueError("Window budget outside range")
     path=Path(path)
@@ -83,6 +84,9 @@ def collect(path,fetch=acquire,pause=time.sleep,max_windows=12):
         handle.write(str(os.getpid()))
     try:
         report=load(path)
+        reason=report.get("stop",{}).get("reason")
+        if reason and reason not in ("checkpoint","window_budget","all_planned_windows_retrieved") and not resume_after_stop:
+            raise ValueError("Prior abnormal stop requires explicit reviewed resume")
         start=len(report["cohorts"])
         for day in DAYS[start:start+max_windows]:
             try:
@@ -101,7 +105,7 @@ def collect(path,fetch=acquire,pause=time.sleep,max_windows=12):
                 raise
             report["cohorts"].append(cohort)
             report["stop"]={"reason":"checkpoint"};save(path,report)
-            if len(report["cohorts"])<min(start+max_windows,len(DAYS)):pause(5)
+            if len(report["cohorts"])<min(start+max_windows,len(DAYS)):pause(MIN_REQUEST_INTERVAL)
         report["stop"]={"reason":"all_planned_windows_retrieved" if len(report["cohorts"])==len(DAYS) else "window_budget"}
         save(path,report);return report
     finally:
@@ -112,7 +116,8 @@ def main():
     p.add_argument("--checkpoint",type=Path,default=Path("runs/wider-study.json"))
     p.add_argument("--max-windows",type=int,default=1)
     p.add_argument("--confirm-source-terms",action="store_true",required=True)
+    p.add_argument("--resume-after-stop",action="store_true",help="Only after reviewing the cause, access restrictions and any provider wait guidance")
     a=p.parse_args()
-    report=collect(a.checkpoint,max_windows=a.max_windows)
+    report=collect(a.checkpoint,max_windows=a.max_windows,resume_after_stop=a.resume_after_stop)
     print(json.dumps({"completed_windows":len(report["cohorts"]),"stop":report["stop"]},indent=2))
 if __name__=="__main__":main()
