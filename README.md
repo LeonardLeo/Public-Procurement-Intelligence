@@ -53,3 +53,16 @@ python -m procurement.competition_export --as-of 2024-06-03T23:59:59Z runs/2024-
 ```
 
 The output is an aggregate marked local and unverified. Input byte fingerprints are retained; raw releases, file paths and party identifiers are not. The viewer does not expose the output automatically. See [competition protocol](docs/COMPETITION_PROTOCOL.md) for denominators, fictional arithmetic checks, source limitations and publication review requirements.
+
+## Observed lifecycle research and independent count checks
+
+The Record histories view includes an opt-in fictional lifecycle inspector. It compares tender, award and contract versions, classifies explicit field changes and checks when award references were observed. It does not compile missing fields or infer completed stages. The local competition exporter now includes the same lifecycle diagnostics for supplied packages. See [lifecycle protocol](docs/LIFECYCLE_PROTOCOL.md).
+
+An optional, read-only Xplora check verifies count partitions of the frozen historical record sample and synthetic lifecycle aggregates:
+
+```sh
+python -m pip install xplora==0.1.0
+python -m scripts.readiness_check
+```
+
+The checks assess arithmetic and key uniqueness; no transformations are approved or applied, and no raw procurement data is accessed. The [verified Xplora run](https://github.com/LeonardLeo/Public-Procurement-Intelligence/actions/runs/49168349961) includes expected failure cases. Passing the policy does not certify completeness or authenticity.
