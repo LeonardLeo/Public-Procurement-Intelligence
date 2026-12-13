@@ -103,3 +103,18 @@ Published award observations are not government expenditure. Identity gaps do no
 [Master plan](docs/MASTER_PLAN.md) · [Network](docs/NETWORK_PROTOCOL.md) · [Concentration](docs/CONCENTRATION_PROTOCOL.md) · [Competition](docs/COMPETITION_PROTOCOL.md) · [Lifecycle](docs/LIFECYCLE_PROTOCOL.md) · [Financial projection](docs/FINANCIAL_PROJECTION_PROTOCOL.md)
 
 Source: [GOV.UK Open Contracting](https://www.gov.uk/government/publications/open-contracting). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable. Third-party data retains its own terms. Software licence pending owner approval.
+
+## Reopened research tools
+
+Core OCDS 1.1 compilation with a supplied local schema:
+```sh
+python -m procurement.compiler --schema runs/release-schema.json --as-of 2024-06-03T23:59:59Z --output runs/compiled.json runs/2024-06-03/page-01.json
+```
+The compiled output is private; it may contain raw fields. The official reference examples are checked separately. Extensions and publisher-specific legacy semantics are not certified.
+
+Optional future attribution study:
+```sh
+python -m pip install buildml==2.7.1
+python -m scripts.predictive_check
+```
+This is a fictional temporal validation, not historical model performance. The local research CLI accepts supplied release packages with mature followup and an explicit temporal split. See [reopened workstreams](docs/REOPENED_RESEARCH.md) for methods and security verification.

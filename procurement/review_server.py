@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler
 from .http_boundary import LocalServer,allowed_request
 from .core import identifier,instant,money
 from .server import STATIC
-from .source import unique_pairs,invalid_constant
+from .source import strict_json
 
 MAX_LEDGER=32*1024*1024
 MAX_AWARDS=10000
@@ -78,7 +78,7 @@ def load(path):
     if not p.is_file():raise ValueError("Ledger must be a regular file")
     with p.open("rb") as f:raw=f.read(MAX_LEDGER+1)
     if len(raw)>MAX_LEDGER:raise ValueError("Ledger exceeds byte limit")
-    doc=project(json.loads(raw,object_pairs_hook=unique_pairs,parse_constant=invalid_constant));doc["ledger_sha256"]=hashlib.sha256(raw).hexdigest()
+    doc=project(strict_json(raw));doc["ledger_sha256"]=hashlib.sha256(raw).hexdigest()
     return json.dumps(doc,separators=(",",":"),allow_nan=False).encode()
 
 def make_review_server(path,port=8001):

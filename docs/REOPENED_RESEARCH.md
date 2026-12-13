@@ -1,0 +1,21 @@
+# Reopened technical workstreams — 13 December 2026
+
+Owner requested substantive work on standards-based compilation, predictive modelling and comprehensive tool-assisted security assessment. The bounded edition remains the historical evidence scope; do not confuse technical expansion with recovered source data. Working score reverted to 16.50/20 pending review. The verified scope-aligned run 49172401513 passed 139 regression tests, both integrations, browser/accessibility and publication. Main and frozen evidence remain unchanged.
+
+## Compiler
+
+The core compiler uses a supplied OCDS 1.1 schema and local references only. It handles recursive object merging, literal and whole-list replacement, typed identifier arrays, explicit null deletion, omission, empty arrays, duplicate release identity, cutoff, regenerated metadata and timestamp ambiguity. Unknown fields, declared extensions, incompatible version, conflicting revisions or invalid identifier arrays fail closed. It is not a full versioned-release generator or JSON Schema validator and does not certify the publisher's legacy implementation. Only private output under runs is allowed; original inputs and compiled records can contain sensitive fields. The conservative empirical analysis is unchanged.
+
+Official standard 1.1.5 merging reference: https://standard.open-contracting.org/latest/en/schema/merging/. Four worked examples (multi-release merge, field deletion, object deletion and keyed array entry deletion) were independently reproduced in a JavaScript prototype using the official schema. The Python implementation's CI gate fetches the exact pinned standards documentation files, verifies their Git blob fingerprints, and compares complete compiled outputs in both input orders. These are public documentation examples, not fresh Contracts Finder data.
+
+## Predictive research
+
+Target: whether the first subsequently observed active award within 90 days has exactly one resolvable supplier identifier. Predict only from the first unambiguous explicit tender before any award. No later tender data, supplier fields, process IDs or award values used as predictors. No observed active award, immature followup, conflicting releases or ambiguous award times are not negative labels. One row per process, train horizon must finish before temporal split; test start at or after split. Fixed prior baseline and logistic model using BuildML 2.7.1, with training-only scaling and explicit split indices. Report test accuracy/macro F1, class counts and purged rows; no individual scores or model artifact. The synthetic evaluation verifies plumbing only. Empirical performance cannot be established from frozen aggregate tables. Real record histories with sufficient temporal coverage, data rights and labels are still needed. The source pause remains; no alternate dataset is passed off as the missing study.
+
+## Security assessment
+
+Threat boundary: two local read-only viewers; local users can access local data. Do not expose ports externally. Strict JSON parsing rejects non-finite exponent overflow and excessive depth; cap concurrent request workers at 16, idle time at 10 seconds. Regression tests include deterministic malformed input fuzzing, resource limit and worker-slot recovery. Existing cross-origin, disclosure, provenance and monetary reconciliation tests remain mandatory. CI adds Bandit static analysis and pip-audit of installed optional application dependencies. Reports retained; high-severity findings with medium/high confidence and discovered dependency vulnerabilities block capture publication. Lower-severity findings still require review. Scanner outputs and browser dependency integrity, authorization, privacy, and independent external penetration testing remain separate gates; no security certification claimed.
+
+## Remaining gates
+
+Twelve-window study and real predictive validation require legitimate suitable source data. Complete publisher-specific compilation and versioned release verification remain open. Verify this batch in consolidated CI, review scanner findings, test manual accessibility, conduct three final critical reviews, agree licence and obtain owner release approval. No new procurement API request, frozen data mutation or merge.

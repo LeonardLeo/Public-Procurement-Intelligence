@@ -9,7 +9,7 @@ from .network import analyse_network
 from .sector import study
 from .lifecycle import aggregate as lifecycle
 from .financial_projection import compare as financial_projection
-from .source import MAX_BYTES,MAX_TOTAL
+from .source import MAX_BYTES,MAX_TOTAL,strict_json
 
 def unique_pairs(pairs):
     out={}
@@ -34,7 +34,7 @@ def read_local_packages(paths):
         digest=hashlib.sha256(raw).hexdigest()
         if digest in seen:raise ValueError("Repeated package bytes")
         seen.add(digest)
-        p=json.loads(raw,object_pairs_hook=unique_pairs,parse_constant=invalid_constant)
+        p=strict_json(raw)
         if not isinstance(p,dict) or not isinstance(p.get("releases"),list):
             raise ValueError("Expected OCDS release package")
         packages.append(p)

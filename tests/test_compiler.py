@@ -1,0 +1,36 @@
+import copy,unittest
+from procurement.compiler import compile_process,compile_packages
+def scalar(t):return {"type":[t,"null"]}
+ITEM={"type":"object","properties":{"id":{"type":["string","integer"]},"name":scalar("string"),"amount":scalar("number")}}
+SCHEMA={"properties":{"ocid":scalar("string"),"id":{"omitWhenMerged":True},"date":{"omitWhenMerged":True},"tag":{"omitWhenMerged":True},
+    "tender":{"type":["object","null"],"properties":{"title":scalar("string"),"items":{"type":"array","items":{"$ref":"#/definitions/Item"}},"methods":{"type":"array","items":{"type":"string"}}}},
+    "awards":{"type":"array","items":{"$ref":"#/definitions/Item"}},"whole":{"type":"array","wholeListMerge":True,"items":{"$ref":"#/definitions/Item"}}},
+    "definitions":{"Item":ITEM}}
+def r(n,**fields):return {"ocid":"p","id":str(n),"date":f"2024-01-{n:02}T00:00:00Z","tag":["tender"],**fields}
+def merge(*rows):return compile_process(list(rows),SCHEMA,"2024-01-31T00:00:00Z")
+class CompilerTests(unittest.TestCase):
+    def test_keyed_merge_and_null(self):
+        d=merge(r(1,tender={"title":"a","items":[{"id":1,"name":"x","amount":2}]}),r(2,tender={"items":[{"id":1,"name":None},{"id":"1","amount":3}]}))
+        self.assertEqual(d["tender"],{"title":"a","items":[{"id":1,"amount":2},{"id":"1","amount":3}]})
+    def test_whole_list_and_empty(self):
+        a=r(1,tender={"methods":["a"],"items":[{"id":1}]},whole=[{"id":1}])
+        b=r(2,tender={"methods":[],"items":[]},whole=[])
+        self.assertEqual(merge(a,b)["tender"],{"methods":[],"items":[{"id":1}]})
+        self.assertEqual(merge(a,b)["whole"],[])
+    def test_object_delete_and_reintroduction(self):
+        d=merge(r(1,tender={"title":"a","methods":["x"]}),r(2,tender=None),r(3,tender={"title":"b"}))
+        self.assertEqual(d["tender"],{"title":"b"})
+    def test_ties_conflicts_and_unknown_field(self):
+        a=r(1);b=r(1);b["id"]="other"
+        for rows in ([a,b],[a,r(1,tender={})],[r(1,unknown=1)],[r(1,awards=[{"id":1},{"id":1}])],[r(1,tender="bad")]):
+            with self.assertRaises(ValueError):merge(*rows)
+    def test_cutoff_metadata_duplicate_order(self):
+        a=r(1,tender={"title":"a"});b=r(2,tender={"title":"b"})
+        before=copy.deepcopy([a,b])
+        x=compile_process([b,a,a],SCHEMA,a["date"])
+        self.assertEqual(x["tender"],{"title":"a"});self.assertEqual(x["tag"],["compiled"])
+        self.assertEqual(x["id"],"p-"+a["date"]);self.assertEqual([a,b],before)
+    def test_package_version_and_extension_refused(self):
+        for p in ({"version":"1.0","releases":[r(1)]},{"version":"1.1","extensions":["x"],"releases":[r(1)]}):
+            with self.assertRaises(ValueError):compile_packages([p],SCHEMA,"2024-01-31T00:00:00Z")
+        self.assertEqual(len(compile_packages([{"version":"1.1","releases":[r(1)]}],SCHEMA,"2024-01-31T00:00:00Z")),1)

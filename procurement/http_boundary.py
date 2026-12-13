@@ -4,6 +4,7 @@ This is defense in depth, not authentication. Non-browser local clients can
 still read the selected viewer; never bind either viewer to a network address.
 """
 from http.server import ThreadingHTTPServer
+from threading import BoundedSemaphore
 
 def allowed_request(handler):
     headers=handler.headers
@@ -21,7 +22,20 @@ class LocalServer(ThreadingHTTPServer):
     """Loopback-only server; bound idle connection time for local use."""
     def __init__(self,address,handler):
         if address[0]!="127.0.0.1":raise ValueError("Local viewer requires IPv4 loopback")
+        self._slots=BoundedSemaphore(16)
         super().__init__(address,handler)
+
+    def process_request(self,request,client_address):
+        if not self._slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:super().process_request(request,client_address)
+        except BaseException:
+            self._slots.release();raise
+
+    def process_request_thread(self,request,client_address):
+        try:super().process_request_thread(request,client_address)
+        finally:self._slots.release()
 
     def get_request(self):
         sock,addr=super().get_request()

@@ -3,7 +3,7 @@ from datetime import date
 from urllib.parse import urlencode,urlsplit,urljoin
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 from pathlib import Path
-import hashlib,json,time
+import hashlib,json,time,math
 from collections import Counter
 
 BASE="https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search"
@@ -21,8 +21,25 @@ def unique_pairs(pairs):
 def invalid_constant(value):
     raise ValueError("Non-finite JSON constant")
 
+def finite_float(value):
+    result=float(value)
+    if not math.isfinite(result):raise ValueError("Non-finite JSON number")
+    return result
+
+def strict_json(data):
+    try:
+        value=json.loads(data,object_pairs_hook=unique_pairs,parse_constant=invalid_constant,parse_float=finite_float)
+    except RecursionError as exc:raise ValueError("JSON nesting limit") from exc
+    pending=[(value,0)]
+    while pending:
+        node,depth=pending.pop()
+        if depth>64:raise ValueError("JSON nesting limit")
+        if isinstance(node,dict):pending.extend((x,depth+1) for x in node.values())
+        elif isinstance(node,list):pending.extend((x,depth+1) for x in node)
+    return value
+
 def decode_package(data):
-    package=json.loads(data,object_pairs_hook=unique_pairs,parse_constant=invalid_constant)
+    package=strict_json(data)
     if not isinstance(package,dict) or not isinstance(package.get("releases"),list):raise ValueError("Unexpected OCDS response schema")
     return package
 

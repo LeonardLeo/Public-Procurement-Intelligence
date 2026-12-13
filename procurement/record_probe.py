@@ -4,7 +4,7 @@ import hashlib,json,re,time,argparse
 from urllib.parse import quote
 from urllib.request import Request,build_opener
 from urllib.error import HTTPError,URLError
-from .source import acquire,NoRedirect,MAX_BYTES,MIN_REQUEST_INTERVAL,unique_pairs,invalid_constant
+from .source import acquire,NoRedirect,MAX_BYTES,MIN_REQUEST_INTERVAL,strict_json
 from .core import instant,identifier,party_key
 
 RECORD_ROOT="https://www.contractsfinder.service.gov.uk/Published/Notice/records/"
@@ -36,7 +36,7 @@ def fetch_record(ocid):
         if r.status!=200:raise ValueError("Unexpected response status")
         raw=r.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:raise ValueError("Record exceeds limit")
-    return json.loads(raw,object_pairs_hook=unique_pairs,parse_constant=invalid_constant),len(raw)
+    return strict_json(raw),len(raw)
 
 def record_releases(doc,ocid):
     if not isinstance(doc,dict):raise ValueError("Unexpected record shape")
