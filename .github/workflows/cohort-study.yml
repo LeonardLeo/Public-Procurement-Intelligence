@@ -1,13 +1,17 @@
 name: Three-window procurement identity and network study
 on:
-  push:
-    branches: ["portfolio/procurement-research"]
-    paths: ["procurement/network.py","procurement/cohort_study.py",".github/workflows/cohort-study.yml"]
   workflow_dispatch:
+    inputs:
+      source_terms_reviewed:
+        description: 'Source terms and rate guidance reviewed; acquisition permitted'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 jobs:
   research:
+    if: inputs.source_terms_reviewed == true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
