@@ -70,3 +70,18 @@ The checks assess arithmetic and key uniqueness; no transformations are approved
 ### Recovered historical identity evidence
 
 The [recovered identity cross-tabs](docs/evidence/identity-diagnostics-recovered.json) are now visible in the Identity & Network view. They came from a successful 9 December 2026 automated rerun whose eleven response fingerprints and original aggregate fields matched the frozen three-day study. This is not a new acquisition or the missing twelve-window competition study. The audit identified an old automatic acquisition trigger; all four source workflows now require manual dispatch with explicit confirmation of source terms and rate guidance.
+
+## Optional field-presence profiling
+
+```sh
+python -m pip install xplora-automated-eda==0.1.0
+python -m scripts.eda_profile_check
+```
+
+For already acquired local packages, use `python -m procurement.eda_profile --as-of 2024-06-03T23:59:59Z runs/2024-06-03/page-01.json`. The fixed projection separates omitted, null, invalid and present fields; no raw keys or source values enter the EDA frame. Output is local and unverified. The executed [EDA check](https://github.com/LeonardLeo/Public-Procurement-Intelligence/actions/runs/49169716200) profiles a fictional ten-release sample and three six-row historical identity-category tables separately. Category rows are not individual awards; no award-level distribution or predictive claim follows.
+
+## Verification and accessibility
+
+The [Phase 7 test and local browser run](https://github.com/LeonardLeo/Public-Procurement-Intelligence/actions/runs/49169516794) passed 113 numerical/route tests. A separate [axe-core accessibility audit](https://github.com/LeonardLeo/Public-Procurement-Intelligence/actions/runs/49169560639) detected no violations across 20 state/viewport checks; two rule results require manual review. This is not a WCAG certification or independent penetration test. The loopback servers are not public deployments. The latest source and capture limitations are in the project plan.
+
+Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable. Independent research, not endorsed by the source publisher.
