@@ -1,5 +1,5 @@
 name: Publish aggregate-only research screenshots
-# Phase 6: capture the lifecycle inspector and recovered historical identity table.
+# Phase 7: capture the hardened and accessibility-reviewed research viewer.
 on:
   push:
     branches: ["portfolio/procurement-research"]
