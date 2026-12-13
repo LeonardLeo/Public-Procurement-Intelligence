@@ -66,3 +66,7 @@ python -m scripts.readiness_check
 ```
 
 The checks assess arithmetic and key uniqueness; no transformations are approved or applied, and no raw procurement data is accessed. The [verified Xplora run](https://github.com/LeonardLeo/Public-Procurement-Intelligence/actions/runs/49168349961) includes expected failure cases. Passing the policy does not certify completeness or authenticity.
+
+### Recovered historical identity evidence
+
+The [recovered identity cross-tabs](docs/evidence/identity-diagnostics-recovered.json) are now visible in the Identity & Network view. They came from a successful 9 December 2026 automated rerun whose eleven response fingerprints and original aggregate fields matched the frozen three-day study. This is not a new acquisition or the missing twelve-window competition study. The audit identified an old automatic acquisition trigger; all four source workflows now require manual dispatch with explicit confirmation of source terms and rate guidance.
