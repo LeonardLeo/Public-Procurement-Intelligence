@@ -15,3 +15,6 @@
 .table-scroll-hint{display:none;font-size:12px;color:#762e3e;margin:0 0 6px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:800px){.table-scroll-hint{display:block}.competition-panel .table-wrap{border-right:2px solid #cfc5b5;scrollbar-width:auto}.competition-panel .table-wrap table{min-width:620px}}
+
+.lifecycle-panel{margin:22px 0}.lifecycle-panel>p:not(.kicker){max-width:75ch;color:#5c5549}.method-button{background:#762e3e;color:#fff;border:1px solid #762e3e;padding:11px 15px;font-weight:600;cursor:pointer}.method-button:hover{background:#572231}.method-button:disabled{opacity:.7;cursor:wait}.lifecycle-panel caption{text-align:left;font-size:12px;color:#61594e;padding:0 0 8px}.lifecycle-panel th[scope=row]{font-weight:600;color:#26251f}.lifecycle-panel td,.lifecycle-panel th{overflow-wrap:anywhere}.lifecycle-panel .editorial-grid .panel{background:#faf5eb}.lifecycle-panel #lifecycle-summary{font-weight:600}
+@media(max-width:480px){.lifecycle-panel .editorial-grid .panel{padding:12px}.lifecycle-panel .table-wrap{overflow-x:auto}.lifecycle-panel #lifecycle-kind{width:100%}.lifecycle-panel table{font-size:12px}}
