@@ -19,3 +19,9 @@ Threat boundary: two local read-only viewers; local users can access local data.
 ## Remaining gates
 
 Twelve-window study and real predictive validation require legitimate suitable source data. Complete publisher-specific compilation and versioned release verification remain open. Verify this batch in consolidated CI, review scanner findings, test manual accessibility, conduct three final critical reviews, agree licence and obtain owner release approval. No new procurement API request, frozen data mutation or merge.
+
+## Consolidated validation and correction
+
+Run 49173443350 passed 153 regression tests, both browser suites (32 viewport checks), 20 axe checks (zero detected violations; 3 manual review results), and computed mobile table contrast (minimum 6.58:1 over 124 cells). The static/dependency scanner gate passed: 19 static findings, zero high-severity medium/high-confidence findings, zero reported vulnerable dependencies, no scanner errors. All 19 findings require review; the independent external assessment remains outstanding.
+
+The official example gate rejected the object-deletion example because it contains amendsReleaseId instead of the core schema's amendsReleaseID. Strict production behaviour is preserved. The example-only test profile explicitly declares that single legacy spelling, after verifying strict rejection. The batch also implements a versioned-release projection and compares both compiled and versioned outputs with the published worked examples. Whole-object or keyed-array explicit nulls in the versioned profile fail closed (the compiled path still handles removal). Extension schemas, full schema validation and publisher-specific conformance remain separate work. The new corrected gate must execute before credit is awarded.

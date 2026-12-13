@@ -1,5 +1,5 @@
 import copy,unittest
-from procurement.compiler import compile_process,compile_packages
+from procurement.compiler import compile_process,compile_packages,version_process
 def scalar(t):return {"type":[t,"null"]}
 ITEM={"type":"object","properties":{"id":{"type":["string","integer"]},"name":scalar("string"),"amount":scalar("number")}}
 SCHEMA={"properties":{"ocid":scalar("string"),"id":{"omitWhenMerged":True},"date":{"omitWhenMerged":True},"tag":{"omitWhenMerged":True},
@@ -34,3 +34,17 @@ class CompilerTests(unittest.TestCase):
         for p in ({"version":"1.0","releases":[r(1)]},{"version":"1.1","extensions":["x"],"releases":[r(1)]}):
             with self.assertRaises(ValueError):compile_packages([p],SCHEMA,"2024-01-31T00:00:00Z")
         self.assertEqual(len(compile_packages([{"version":"1.1","releases":[r(1)]}],SCHEMA,"2024-01-31T00:00:00Z")),1)
+
+    def test_versioned_values_and_array_keys(self):
+        a=r(1,tender={"title":"a","items":[{"id":1,"name":"x"}]})
+        b=r(2,tender={"title":"a","items":[{"id":1,"name":None}]})
+        d=version_process([b,a],SCHEMA,b["date"])
+        self.assertEqual(d["ocid"],"p")
+        self.assertEqual(len(d["tender"]["title"]),1)
+        self.assertEqual(d["tender"]["items"][0]["id"],1)
+        self.assertEqual([x["value"] for x in d["tender"]["items"][0]["name"]],["x",None])
+        self.assertEqual(d["tender"]["items"][0]["name"][-1]["releaseID"],"2")
+    def test_versioned_structured_null_fails_closed(self):
+        a=r(1,tender={"title":"a"});b=r(2,tender=None)
+        self.assertNotIn("tender",merge(a,b))
+        with self.assertRaisesRegex(ValueError,"structured null"):version_process([a,b],SCHEMA,b["date"])

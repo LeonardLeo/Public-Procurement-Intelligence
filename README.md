@@ -110,7 +110,7 @@ Core OCDS 1.1 compilation with a supplied local schema:
 ```sh
 python -m procurement.compiler --schema runs/release-schema.json --as-of 2024-06-03T23:59:59Z --output runs/compiled.json runs/2024-06-03/page-01.json
 ```
-The compiled output is private; it may contain raw fields. The official reference examples are checked separately. Extensions and publisher-specific legacy semantics are not certified.
+Use `--versioned` to include a versioned-release projection for supported core histories. The compiled and versioned outputs are private; they may contain raw fields. The official reference examples are checked separately. Extensions and publisher-specific legacy semantics are not certified.
 
 Optional future attribution study:
 ```sh

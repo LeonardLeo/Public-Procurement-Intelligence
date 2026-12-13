@@ -68,7 +68,7 @@ def merge(out,patch,schema,root,depth=0):
         else:out[key]=copy.deepcopy(value)
     return out
 
-def compile_process(releases,schema,as_of):
+def ordered_history(releases,as_of):
     cutoff=instant(as_of);seen={};history=[];process=None
     if not isinstance(releases,list) or len(releases)>MAX_RELEASES:raise ValueError("Release budget exceeded")
     for r in releases:
@@ -87,13 +87,52 @@ def compile_process(releases,schema,as_of):
     if not history:raise ValueError("No releases by cutoff")
     history.sort(key=lambda x:(x[0],x[1]))
     if len({x[0] for x in history})!=len(history):raise ValueError("Ambiguous release timestamp")
+    return process,history
+
+def compile_process(releases,schema,as_of):
+    process,history=ordered_history(releases,as_of)
     state={}
     for _,_,r in history:merge(state,r,schema,schema)
     latest=history[-1][2]
     state.update(id=process+"-"+latest["date"],date=latest["date"],tag=["compiled"])
     return state
 
-def compile_packages(packages,schema,as_of):
+def version_merge(out,patch,schema,root,release,array_entry=False,top=False):
+    for key,value in patch.items():
+        field=resolve(schema["properties"][key],root)
+        if field.get("omitWhenMerged"):continue
+        if (top and key=="ocid") or (array_entry and key=="id"):
+            out[key]=value;continue
+        # Literal null is representable for scalar/whole-list fields. A whole
+        # object or keyed-list null has no safe representation in this profile.
+        types=field.get("type",[])
+        types=[types] if isinstance(types,str) else types
+        if value is None and ("object" in types or ("array" in types and keyed_array(field,root))):
+            raise ValueError("Whole structured null unsupported in versioned profile")
+        if isinstance(value,dict):
+            if value:version_merge(out.setdefault(key,{}),value,field,root,release)
+        elif isinstance(value,list) and keyed_array(field,root):
+            if not value:continue
+            item=resolve(field["items"],root);target=out.setdefault(key,[])
+            index={(type(v["id"]),v["id"]):v for v in target}
+            for v in value:
+                ident=(type(v["id"]),v["id"])
+                if ident not in index:index[ident]={"id":v["id"]};target.append(index[ident])
+                version_merge(index[ident],v,item,root,release,array_entry=True)
+        else:
+            values=out.setdefault(key,[])
+            if not values or canonical(values[-1]["value"])!=canonical(value):
+                values.append({"releaseID":release["id"],"releaseDate":release["date"],"releaseTag":copy.deepcopy(release["tag"]),"value":copy.deepcopy(value)})
+    return out
+
+def version_process(releases,schema,as_of):
+    # Use the strict compiled pass as the precondition for versioned history.
+    compile_process(releases,schema,as_of)
+    _,history=ordered_history(releases,as_of);state={}
+    for _,_,r in history:version_merge(state,r,schema,schema,r,top=True)
+    return state
+
+def compile_packages(packages,schema,as_of,versioned=False):
     grouped={};n=0
     for p in packages:
         if p.get("version")!="1.1" or p.get("extensions"):raise ValueError("Core OCDS 1.1 packages only; declared extensions unsupported")
@@ -102,12 +141,17 @@ def compile_packages(packages,schema,as_of):
             n+=1
             if n>MAX_RELEASES:raise ValueError("Release budget exceeded")
             if instant(r.get("date"))<=instant(as_of):grouped.setdefault(r["ocid"],[]).append(r)
-    return [{"ocid":k,"compiledRelease":compile_process(v,schema,as_of)} for k,v in sorted(grouped.items())]
+    records=[]
+    for k,v in sorted(grouped.items()):
+        record={"ocid":k,"compiledRelease":compile_process(v,schema,as_of)}
+        if versioned:record["versionedRelease"]=version_process(v,schema,as_of)
+        records.append(record)
+    return records
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--schema",required=True,type=Path);p.add_argument("--as-of",required=True)
-    p.add_argument("--output",required=True,type=Path);p.add_argument("packages",nargs="+",type=Path)
+    p.add_argument("--versioned",action="store_true");p.add_argument("--output",required=True,type=Path);p.add_argument("packages",nargs="+",type=Path)
     a=p.parse_args()
     try:
         root=Path("runs").resolve();out=a.output.resolve()
@@ -116,7 +160,7 @@ def main():
         with a.schema.open("rb") as f:raw=f.read(MAX_BYTES+1)
         if len(raw)>MAX_BYTES:raise ValueError("Schema too large")
         schema=strict_json(raw);packages,manifest=read_local_packages(a.packages)
-        records=compile_packages(packages,schema,a.as_of)
+        records=compile_packages(packages,schema,a.as_of,versioned=a.versioned)
         result={"kind":"local_unverified_core_compilation","as_of":a.as_of,"inputs":manifest,"records":records}
         data=json.dumps(result,allow_nan=False,indent=2)
         if len(data.encode())>128*1024*1024:raise ValueError("Output budget exceeded")
