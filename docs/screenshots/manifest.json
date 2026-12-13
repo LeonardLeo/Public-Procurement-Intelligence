@@ -1,118 +1,118 @@
 {
-  "source_commit": "14695bc182641f784328da8c6d1877eeccf0c8f3",
-  "workflow_run": "49171900504",
+  "source_commit": "4e71a51448058940dd943b35a20f175ae9743efe",
+  "workflow_run": "49172401513",
   "mode": "verified historical aggregates, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
   "captures": [
     {
       "file": "overview-390.png",
-      "sha256": "78f27b7d31378a89913886e0e33bdc635e8ecbccdbb6bb2d39ac2ec817d6a92d",
+      "sha256": "87d15242b69ded49f144d74f1ca12331480c27009f5a7f6116b24b9a8879a208",
       "width": 390,
       "height": 2027,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "overview-1440.png",
-      "sha256": "bea64c6392c21b42d3374fdd5a8024c74fe25a618767263223abfa3686398a88",
+      "sha256": "5b977abe1e43e8c59912d2fc56be30c760f19f87f704e4b39e8f963f11c04e4b",
       "width": 1440,
       "height": 1321,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "history-390.png",
-      "sha256": "6cc4dd025a9a75adf943007f0b98ccf244643fbb8f004f57c4fba55eadaf8887",
+      "sha256": "e4829739d3e5384834d9dd101986771dd1af0733526ac70ecab556b710817772",
       "width": 390,
       "height": 2888,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "history-1440.png",
-      "sha256": "7792e76fdad866d23872523a27f1048b261378a54bad7bb447869d9c971dbfd5",
+      "sha256": "1635331edd477f8fde2248fb00aa33be9038dbe35cee5469f9cd2fbec272fb3f",
       "width": 1440,
       "height": 2047,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "network-390.png",
-      "sha256": "7ffc1f5ad2430f3a47c212f1b85f6dfa20da33e78f2707d8267f246c828d16f6",
+      "sha256": "6c6674d73b6abb1075587f073d78f229b21babf657afbe09ac5aa91b7516d93c",
       "width": 390,
       "height": 3398,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "network-1440.png",
-      "sha256": "560a1555be420713992f971e4343c2c102b52a1d19fe8f23a04dd9966274077b",
+      "sha256": "12be7bec5474db5c33218bb8fe3a45f58959eb7bdc682dd21def2b6f8e8c2f6a",
       "width": 1440,
       "height": 2604,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "source-390.png",
-      "sha256": "910cbcdfed44131019164c946f013d75e417357a6eb3be6bb232615098fdb8c4",
+      "sha256": "179ce99b76dbfb69b1c224b501a548006504e50d6fe7935336e0c2fba1f53e43",
       "width": 390,
       "height": 2193,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "source-1440.png",
-      "sha256": "ada6e3b3dbe92a4ad97445c19f76063f37f71c40f8ad494b9b952387616163d0",
+      "sha256": "74bc8d941414dc0038fb2d46cefe4671276d985a4e710be880e60e0821f7aa46",
       "width": 1440,
       "height": 1556,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "competition-390.png",
-      "sha256": "d8f5c69d5f077e94fb488aef1ebcd175f2dd209b5c5d50fe4389bd6c7a93911e",
+      "sha256": "4dc5694c376a11413360ef7a64e6842a6b854da13e5d91a1a1b5f09388ab7694",
       "width": 390,
       "height": 1793,
       "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-1440.png",
-      "sha256": "044cc91c54f5fd9a90ef502dab7dc0aba23a3046c54ee53fc2b2e756c92675e6",
+      "sha256": "144814f3bf7c6f8e8eeeb056debda4030f8d8033ef98e0a987f2e0555f7e1429",
       "width": 1440,
       "height": 1336,
       "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-demo-390.png",
-      "sha256": "0f16bb347a5912d7b2bc4ebef38f7a7ce7f17071c9282cf2a070f9874f0dcfd8",
+      "sha256": "e8fc64f9c2883dd05732b7e754a3edba8ca9a76b4eabec6fe138999e10a4245f",
       "width": 390,
       "height": 4180,
       "mode": "fictional competition demonstration"
     },
     {
       "file": "competition-demo-1440.png",
-      "sha256": "8be1f2743458e93bb102381dfcffea2a948a6ff80a02f1c90b7bfd18efc3a210",
+      "sha256": "e60859dab77aae38f6be5cb4231df641c7079c2e51e8cb31c221ffea954a9776",
       "width": 1440,
       "height": 3162,
       "mode": "fictional competition demonstration"
     },
     {
       "file": "lifecycle-demo-390.png",
-      "sha256": "cdd6c3963d663361395eef97ca1bbfe9940c572e88e66c16b430c9e60e8b9074",
+      "sha256": "88a5c301a73d5212fb9ccc9c426218216488f713f796f5fa3a00a9f1a4d59b6a",
       "width": 390,
       "height": 4561,
       "mode": "fictional lifecycle demonstration"
     },
     {
       "file": "lifecycle-demo-1440.png",
-      "sha256": "ff1346e3b106517b223e658179755c1398976be0ed07f72b7368474cb4846aa5",
+      "sha256": "41cd93bb7facd89a5dac0d99fa9606d264342104d27b705758f98f5a682afccf",
       "width": 1440,
       "height": 3217,
       "mode": "fictional lifecycle demonstration"
     },
     {
       "file": "synthetic-review-390.png",
-      "sha256": "51cbb060c020b7708cacd87c6d9c287b449618b10d1c446072d5122ef2d463d0",
+      "sha256": "1f490b4d97e20ec89d337b84a02075a17140189350840dd4e7e95ff5c31b5fde",
       "width": 390,
-      "height": 2451,
+      "height": 2565,
       "mode": "synthetic local evidence"
     },
     {
       "file": "synthetic-review-1440.png",
-      "sha256": "899148be22ed50bf5216818798593a31aa09b463f78307610356e29806f0b9ba",
+      "sha256": "a82c3ea3d2636ab9f78e51ac048df13579af4115428c2e2be3eb64ad74dd19e2",
       "width": 1440,
-      "height": 1564,
+      "height": 1654,
       "mode": "synthetic local evidence"
     }
   ]
