@@ -117,7 +117,7 @@ def aggregate(packages,cutoff):
         assert sum(latest[kind].values())==distinct[kind]
         assert sum(changes[kind].values())==len(FIELDS[kind])*sum(transitions[kind].values())
     return {"accepted_processes":accepted_processes,"inventory":inventory,
-            "stage_patterns":dict(sorted(stage_patterns.items())),
+            "stage_patterns":dict(sorted(stage_patterns.items())),"quality":{k:v for k,v in sorted(quality.items()) if v},
             "contract_version_count":contract_versions,"contract_award_reference":dict(sorted(link_counts.items())),
             "histories":{k:{"distinct_keys":distinct[k],"repeated_keys":repeated[k],
                 "version_counts":dict(sorted(versions[k].items())),
