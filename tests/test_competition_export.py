@@ -17,6 +17,7 @@ class CompetitionExportTests(unittest.TestCase):
             self.assertEqual(result["inputs"][0]["sha256"],hashlib.sha256(raw).hexdigest())
             self.assertNotIn("secret-filename",json.dumps(result))
             self.assertNotIn("fiction-",json.dumps(result))
+            self.assertEqual(result["experimental_financial_projection"]["kind"],"experimental_financial_projection_comparison")
     def test_bad_inputs_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"a.json"
