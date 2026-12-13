@@ -19,3 +19,7 @@ Add `--evaluate` only after source rights, chronology, representativeness and la
 ## Independent review
 
 External penetration and assistive-technology testing are not available through repository CI. Reviewers should work on the same verified commit and record environment, expected and observed results and issues. Automated security checks use only loopback, synthetic input, no live sources. Expected peer-disconnect errors during bounded saturation are handled without hiding unexpected runtime exceptions. Manual screen-reader and independent security gates remain open. No source access or release approval follows from this document.
+
+## Initial Scottish pilot
+
+The owner has now proceeded following the separate-study recommendation. The scope is limited to a one-shot format pilot using the two official documentation examples; see [pilot authorisation](SCOTLAND_PILOT_AUTHORIZATION.md). No wider acquisition is authorised. Do not retry provider restrictions or reuse the pilot as a representative training sample.
