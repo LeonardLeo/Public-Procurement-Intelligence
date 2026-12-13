@@ -85,3 +85,11 @@ For already acquired local packages, use `python -m procurement.eda_profile --as
 The [Phase 7 test and local browser run](https://github.com/LeonardLeo/Public-Procurement-Intelligence/actions/runs/49169516794) passed 113 numerical/route tests. A separate [axe-core accessibility audit](https://github.com/LeonardLeo/Public-Procurement-Intelligence/actions/runs/49169560639) detected no violations across 20 state/viewport checks; two rule results require manual review. This is not a WCAG certification or independent penetration test. The loopback servers are not public deployments. The latest source and capture limitations are in the project plan.
 
 Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable. Independent research, not endorsed by the source publisher.
+
+## Experimental financial reconstruction
+
+The offline competition exporter now includes a restricted comparison of selected financial fields reconstructed from partial revisions. Omission, explicit null and conflicting timestamps are handled separately. Reconstructed values are not substituted for the conservative award observations; supplier allocation and full OCDS compilation are outside this method. See [projection protocol](docs/FINANCIAL_PROJECTION_PROTOCOL.md).
+
+The competition desk also displays verified top-level field-presence counts from the three frozen search windows. These do not establish actual tenderer counts, valid tender objects or competition measurements.
+
+Both local viewers share stricter loopback request checks. Frozen aggregate bytes and screenshot manifests are checked in the regression suite. These controls do not make the viewers authenticated network services or certify source authenticity.
