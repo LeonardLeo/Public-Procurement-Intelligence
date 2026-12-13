@@ -73,6 +73,7 @@ def project(doc):
 def load(path):
     root=Path("runs").resolve();p=path.resolve()
     if root not in p.parents:raise ValueError("Ledger must be inside ignored runs directory")
+    if not p.is_file():raise ValueError("Ledger must be a regular file")
     with p.open("rb") as f:raw=f.read(MAX_LEDGER+1)
     if len(raw)>MAX_LEDGER:raise ValueError("Ledger exceeds byte limit")
     doc=project(json.loads(raw,object_pairs_hook=unique_pairs,parse_constant=invalid_constant));doc["ledger_sha256"]=hashlib.sha256(raw).hexdigest()
