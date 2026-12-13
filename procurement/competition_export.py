@@ -20,8 +20,7 @@ def unique_pairs(pairs):
 def invalid_constant(value):
     raise ValueError("Non-finite JSON number")
 
-def export(paths,cutoff):
-    instant(cutoff)
+def read_local_packages(paths):
     paths=list(paths)
     if not 1<=len(paths)<=12:raise ValueError("Expected 1–12 local package files")
     packages=[];manifest=[];total=0;seen=set()
@@ -39,6 +38,11 @@ def export(paths,cutoff):
             raise ValueError("Expected OCDS release package")
         packages.append(p)
         manifest.append({"index":len(packages),"bytes":len(raw),"sha256":digest,"release_count":len(p["releases"])})
+    return packages,manifest
+
+def export(paths,cutoff):
+    instant(cutoff)
+    packages,manifest=read_local_packages(paths)
     return {"kind":"local_unverified_aggregate","as_of":cutoff,"inputs":manifest,
             "competition":study_competition(packages,cutoff),"sector":study(packages,cutoff),
             "identity":analyse_network(packages,cutoff)["identity_diagnostics"],
