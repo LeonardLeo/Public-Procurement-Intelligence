@@ -34,7 +34,10 @@ class FinancialProjectionTests(unittest.TestCase):
         self.assertEqual(d["comparison_counts"],{"equal":1})
     def test_currency_change_without_conversion(self):
         d=evaluate(row("p","1",1,[base()]),row("p","2",2,[award(value={"currency":"EUR"})]))
-        self.assertEqual(d["currency_comparison"],{"EUR":{"explicit":"0","projection":"100"}})
+        self.assertEqual(d["withheld_reasons"],{"invalid_financial_patch":1})
+        self.assertEqual(d["projected_awards_in_comparison"],0)
+        e=evaluate(row("p","1",1,[base()]),row("p","2",2,[award(status="active",value={"currency":"EUR","amount":120})]))
+        self.assertEqual(e["currency_comparison"],{"EUR":{"explicit":"120","projection":"120"}})
     def test_cancelled_status_is_not_eligible(self):
         d=evaluate(row("p","1",1,[base()]),row("p","2",2,[award(status="cancelled")]))
         self.assertEqual(d["projected_awards_in_comparison"],0)
