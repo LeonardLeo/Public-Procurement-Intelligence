@@ -1,5 +1,6 @@
 """Loopback-only, read-only aggregate evidence viewer."""
-from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler
+from .http_boundary import LocalServer,allowed_request
 from pathlib import Path
 import json
 from .competition_demo import report as competition_demo
@@ -12,9 +13,7 @@ FILES={"/":(STATIC/"index.html","text/html; charset=utf-8"),"/app.css":(STATIC/"
        "/api/initial":(EVIDENCE/"initial-source-probe.json","application/json"),"/api/history":(EVIDENCE/"record-history.json","application/json"),"/api/cohorts":(EVIDENCE/"cohort-network.json","application/json"),"/api/reference":(EVIDENCE/"reference-merge.json","application/json"),"/api/identity-recovered":(EVIDENCE/"identity-diagnostics-recovered.json","application/json")}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        allowed={"localhost:"+str(self.server.server_port),"127.0.0.1:"+str(self.server.server_port)}
-        if len(self.headers.get_all("Host",[]))!=1 or self.headers.get("Host") not in allowed or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
-
+        if not allowed_request(self):
             self.send_error(403);return
         if self.path not in FILES and self.path not in DEMOS:
             self.send_error(404);return
@@ -38,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers();self.wfile.write(data)
     def log_message(self,*args):pass
 def make_server(port=8000):
-    return ThreadingHTTPServer(("127.0.0.1",port),Handler)
+    return LocalServer(("127.0.0.1",port),Handler)
 if __name__=="__main__":
     with make_server() as s:
         print("Research workbench: http://127.0.0.1:8000",flush=True)
