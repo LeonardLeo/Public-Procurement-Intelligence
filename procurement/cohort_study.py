@@ -1,7 +1,7 @@
 """Predeclared separate daily publication windows, aggregate output only."""
-import json
+import json,time,argparse
 from collections import Counter
-from .source import acquire,schema_inventory
+from .source import acquire,schema_inventory,MIN_REQUEST_INTERVAL
 from .network import analyse_network
 from .core import instant
 DAYS=("2024-06-03","2024-06-04","2024-06-05")
@@ -18,8 +18,11 @@ def metadata(packages,day):
             out["release_date_matches_window" if t.date().isoformat()==day else "release_date_outside_window"]+=1
     return dict(out)
 def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--confirm-source-terms",action="store_true",required=True);p.parse_args()
     results=[]
-    for day in DAYS:
+    for i,day in enumerate(DAYS):
+        if i:time.sleep(MIN_REQUEST_INTERVAL)
         packs,manifest=acquire(day)
         results.append({"day":day,"acquisition":manifest,"metadata":metadata(packs,day),"schema":schema_inventory(packs),
                         "network":analyse_network(packs,day+"T23:59:59Z")})
