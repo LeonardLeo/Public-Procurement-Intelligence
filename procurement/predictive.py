@@ -11,6 +11,7 @@ from .competition_export import read_local_packages
 
 FEATURES=("open_method","method_reported","buyer_resolved","gbp_value_reported","log_gbp_value","items_reported")
 HORIZON=timedelta(days=90)
+TAGS=frozenset(("planning","planningUpdate","tender","tenderUpdate","tenderAmendment","tenderCancellation","award","awardUpdate","awardCancellation","contract","contractUpdate","contractAmendment","implementation","implementationUpdate","contractTermination"))
 
 def extract(packages,as_of):
     cutoff=instant(as_of);accepted,inventory=release_inventory(packages,as_of)
@@ -18,8 +19,9 @@ def extract(packages,as_of):
     grouped=defaultdict(list)
     for date,r,_ in accepted:grouped[r["ocid"]].append((date,r))
     rows=[];excluded=Counter()
+    if inventory.get('quarantined_processes',0):excluded['conflicting_release_process']=inventory['quarantined_processes']
     for key,history in sorted(grouped.items()):
-        if any(not isinstance(r.get('tag'),list) or not r['tag'] or not all(isinstance(x,str) for x in r['tag']) or 'compiled' in r['tag'] for _,r in history):
+        if any(not isinstance(r.get('tag'),list) or not r['tag'] or not all(isinstance(x,str) and x in TAGS for x in r['tag']) for _,r in history):
             excluded['unknown_or_compiled_release_type']+=1;continue
         tenders=[(t,r) for t,r in history if 'tender' in r['tag'] and isinstance(r.get('tender'),dict)]
         if not tenders:excluded["no_tender"]+=1;continue

@@ -21,7 +21,7 @@ jobs:
           python-version: "3.11"
       - run: python -m unittest discover -s tests -v
       - run: python -O -m unittest discover -s tests -v
-      - run: python -m pip install xplora==0.1.0 xplora-automated-eda==0.1.0 buildml==2.7.1 jsonschema==4.25.1
+      - run: python -m pip install xplora==0.1.0 xplora-automated-eda==0.1.0 buildml==2.7.1 'jsonschema[format-nongpl]==4.25.1'
       - run: python -m pip check
       - run: python -m scripts.readiness_check
       - run: python -m scripts.eda_profile_check

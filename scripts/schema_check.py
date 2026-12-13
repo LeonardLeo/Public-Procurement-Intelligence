@@ -11,5 +11,8 @@ def main():
     try:validate_compiled(record,{"$ref":"https://example.invalid/schema.json"})
     except ValueError:pass
     else:raise AssertionError("Remote reference accepted")
-    print("Local Draft 4 validation: five checks passed")
+    try:validate_compiled(record,{"type":"object","format":"unrecognised-test-format"})
+    except ValueError:pass
+    else:raise AssertionError("Unsupported format silently accepted")
+    print("Local Draft 4 validation: six checks passed")
 if __name__=="__main__":main()

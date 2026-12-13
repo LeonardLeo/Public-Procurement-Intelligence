@@ -36,3 +36,11 @@ class PredictiveTests(unittest.TestCase):
         p[0]["releases"][1]["awards"].append(dict(award))
         _,excluded=extract(p,ASOF)
         self.assertEqual(excluded["invalid_award_keys"],1)
+
+    def test_unknown_release_tag_and_quarantine_reported(self):
+        p=fixture();p[0]["releases"][0]["tag"]=["unknown"]
+        duplicate=dict(p[0]["releases"][2]);duplicate["buyer"]={}
+        p[0]["releases"].append(duplicate)
+        _,excluded=extract(p,ASOF)
+        self.assertEqual(excluded["unknown_or_compiled_release_type"],1)
+        self.assertEqual(excluded["conflicting_release_process"],1)
