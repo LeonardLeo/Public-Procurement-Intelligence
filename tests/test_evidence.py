@@ -50,3 +50,16 @@ class EvidenceTests(unittest.TestCase):
             self.assertIn("  workflow_dispatch:",text)
             self.assertIn("default: false",text)
             self.assertIn("if: inputs.source_terms_reviewed == true",text)
+
+    def test_frozen_field_presence_denominators(self):
+        c=json.loads((ROOT/"cohort-network.json").read_text())["aggregate"]["cohorts"]
+        self.assertEqual(len(c),3)
+        expected=[("2024-06-03",338,224,229),("2024-06-04",274,186,187),("2024-06-05",361,232,235)]
+        for x,(day,n,a,objects) in zip(c,expected):
+            self.assertEqual(x["day"],day)
+            s=x["schema"]
+            self.assertEqual(s["counts"]["releases"],n)
+            self.assertEqual(s["release_field_presence"]["tender"],n)
+            self.assertEqual(s["release_field_presence"]["awards"],a)
+            self.assertEqual(s["counts"]["award_objects"],objects)
+            self.assertEqual(sum(p["release_count"] for p in x["acquisition"]["pages"]),n)
