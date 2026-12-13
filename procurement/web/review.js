@@ -4,7 +4,7 @@ const labels={buyer_identifier_unresolved:"Buyer identifier unresolved",single_s
 let data,filtered=[],page=0,chosen=null;const pageSize=20;
 function metric(label,value){const x=el("div");x.className="metric";x.append(el("small",label),el("strong",String(value)));$("counts").append(x)}
 function kv(label,value){const x=el("div");x.append(el("dt",label),el("dd",String(value)));$("award").append(x)}
-function inspect(i){chosen=i;const a=data.observations[i];$("empty").hidden=true;$("detail").hidden=false;for(const id of ["award","flags","history"])$(id).replaceChildren();
+function inspect(i){chosen=i;const a=data.observations[i];$("selection-announcement").textContent="Selected award "+a.award_id;$("empty").hidden=true;$("detail").hidden=false;for(const id of ["award","flags","history"])$(id).replaceChildren();
  for(const [k,v] of [["Process",a.ocid],["Award",a.award_id],["Supporting release",a.release_id],["Release date",a.release_date],["Published value",a.currency+" "+a.amount],["Supplier allocated",a.supplier_allocated?"Yes":"No"],["Release SHA-256",a.release_sha256]])kv(k,v);
  if(!a.review_reasons.length)$("flags").append(el("p","No flagged attribution gaps under these rules."));
  for(const k of a.review_reasons){const x=el("p",labels[k]);x.className="flag";$("flags").append(x)}
@@ -13,7 +13,7 @@ function inspect(i){chosen=i;const a=data.observations[i];$("empty").hidden=true
 }
 function draw(){const start=page*pageSize,rows=filtered.slice(start,start+pageSize);$("queue").replaceChildren();$("result-count").textContent=filtered.length+" matching observations";$("page").textContent=(filtered.length?page+1:0)+" / "+Math.ceil(filtered.length/pageSize);$("prev").disabled=page===0;$("next").disabled=start+pageSize>=filtered.length;
  for(const i of rows){const a=data.observations[i],b=el("button");b.className="queue-entry";b.dataset.index=i;b.setAttribute("aria-pressed",String(i===chosen));b.append(el("strong",a.award_id),el("small",a.currency+" "+a.amount+" · "+a.review_reasons.length+" gaps"),el("small",a.ocid));b.onclick=()=>inspect(i);$("queue").append(b)}
- if(!filtered.includes(chosen)){chosen=null;$("detail").hidden=true;$("empty").hidden=false}
+ if(!filtered.includes(chosen)){chosen=null;$("selection-announcement").textContent="No award selected";$("detail").hidden=true;$("empty").hidden=false}
 }
 function filter(){const q=$("query").value.toLowerCase(),r=$("reason").value,c=$("currency").value;filtered=data.observations.map((a,i)=>i).filter(i=>{const a=data.observations[i];return (a.ocid.toLowerCase().includes(q)||a.award_id.toLowerCase().includes(q))&&(c==="all"||a.currency===c)&&(r==="all"||r==="gaps"&&a.review_reasons.length>0||r==="none"&&!a.review_reasons.length||a.review_reasons.includes(r))});page=0;draw()}
 async function main(){try{const r=await fetch("/api/ledger");if(!r.ok)throw Error();data=await r.json();$("cutoff").textContent=data.cutoff.slice(0,10);$("fingerprint").textContent=data.ledger_sha256;metric("Observed awards",data.summary.included_awards);metric("Observed processes",data.summary.observed_processes);metric("Release records",data.summary.release_count);metric("Attribution gaps",data.observations.filter(a=>a.review_reasons.length).length);
