@@ -25,6 +25,9 @@ def apply_award(state,patch):
         elif isinstance(value,dict):
             if value:
                 target=state.setdefault("value",{})
+                if ("currency" in value and value["currency"] is not None and "currency" in target
+                    and value["currency"]!=target["currency"] and "amount" not in value):
+                    raise ValueError("Currency changed without a fresh amount")
                 for field in ("amount","currency"):
                     if field not in value:continue
                     v=value[field]
@@ -81,7 +84,7 @@ def compare(packages,cutoff):
     reconstructed={k:v for k,state in compiled.items() if (v:=eligible(state)) is not None}
     categories=Counter()
     totals=defaultdict(lambda:defaultdict(Decimal))
-    for key in set(explicit)|set(reconstructed):
+    for key in sorted(set(explicit)|set(reconstructed)):
         old=explicit.get(key);new=reconstructed.get(key)
         category=("equal" if old==new else "explicit_only" if new is None else
                   "projection_only" if old is None else "different_currency" if old[0]!=new[0] else "different_amount")
