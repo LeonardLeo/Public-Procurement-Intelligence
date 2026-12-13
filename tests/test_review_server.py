@@ -26,3 +26,13 @@ class ReviewProjectionTests(unittest.TestCase):
     def test_unsafe_identifier(self):
         d=self.fixture();d["observations"][0]["award_id"]="a@example.test"
         with self.assertRaises(ValueError):project(d)
+
+    def test_wrong_allocated_total(self):
+        d=self.fixture()
+        d["baseline"]["currency_summary"]["GBP"]["allocated_single_supplier_value"]="0"
+        with self.assertRaisesRegex(ValueError,"Allocated value"):project(d)
+    def test_allocation_flag_tamper_with_consistent_reason(self):
+        d=self.fixture()
+        d["observations"][0]["supplier_allocated"]=False
+        d["observations"][0]["review_reasons"].append("multiple_supplier_entries")
+        with self.assertRaisesRegex(ValueError,"Allocated value"):project(d)
