@@ -80,10 +80,17 @@ try:
         page.locator("#day").select_option("2024-06-05")
         expect(page.locator("#network-bars")).to_contain_text("13.05%")
         expect(page.locator("#network-reasons")).to_contain_text("£582,571,202.97")
+        expect(page.locator("#identity-recovered-rows")).to_contain_text("£366,040,000.00")
+        assert page.locator("#identity-recovered-rows tr").count()==6
+        page.locator("#day").select_option("2024-06-03")
+        expect(page.locator("#identity-recovered-rows")).to_contain_text("£209,283,831.88")
+        expect(page.locator("#identity-recovered-rows")).not_to_contain_text("£366,040,000.00")
+        page.locator("#day").select_option("2024-06-05")
         assert page.locator("#sensitivity progress").count()==3
         expect(page.locator("#merge-results")).to_contain_text("Matched award keys")
         page.locator("nav button[data-view=source]").click()
         assert page.locator("#pages .page-record").count()==4
+        expect(page.locator("#runs")).to_contain_text("Recovered identity diagnostics")
         with page.expect_download() as dl:page.get_by_text("Download aggregate JSON").first.click()
         import json
         assert json.loads(Path(dl.value.path()).read_text())["workflow_run"]==48357802592
