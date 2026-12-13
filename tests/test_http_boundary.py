@@ -65,3 +65,8 @@ class LocalBoundaryTests(unittest.TestCase):
             self.assertEqual(headers["Cache-Control"],"no-store")
             self.assertEqual(headers["Cross-Origin-Resource-Policy"],"same-origin")
             self.assertNotIn("Access-Control-Allow-Origin",headers)
+
+    def test_nonloopback_binding_refused(self):
+        from procurement.http_boundary import LocalServer
+        from procurement.server import Handler
+        with self.assertRaisesRegex(ValueError,"loopback"):LocalServer(("0.0.0.0",0),Handler)
