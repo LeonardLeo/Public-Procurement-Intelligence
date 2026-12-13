@@ -10,11 +10,14 @@ class CheckpointTests(unittest.TestCase):
                 calls.append(day)
                 if day==DAYS[1]:raise HTTPError("https://example.test",429,"",{},None)
                 return [{"releases":[]}],{}
-            a=collect(path,fetch,pause=lambda _:None)
+            a=collect(path,fetch,pause=lambda _:None,max_windows=12)
             self.assertEqual(len(a["cohorts"]),1);self.assertEqual(a["stop"]["reason"],"http_429")
             calls.clear()
             def resumed(day):calls.append(day);return [{"releases":[]}],{}
-            b=collect(path,resumed,pause=lambda _:None)
+            with self.assertRaisesRegex(ValueError,"explicit reviewed resume"):
+                collect(path,resumed,pause=lambda _:None,max_windows=12)
+            self.assertEqual(calls,[])
+            b=collect(path,resumed,pause=lambda _:None,max_windows=12,resume_after_stop=True)
             self.assertEqual(calls,list(DAYS[1:]));self.assertEqual(len(b["cohorts"]),12)
     def test_bad_checkpoint(self):
         with tempfile.TemporaryDirectory() as d:
@@ -60,7 +63,7 @@ class CheckpointTests(unittest.TestCase):
                 if day==DAYS[1]:raise ValueError("malformed package")
                 return [{"releases":[]}],{}
             with self.assertRaises(ValueError):
-                collect(path,fetch,pause=lambda _:None)
+                collect(path,fetch,pause=lambda _:None,max_windows=12)
             report=json.loads(path.read_text())
             self.assertEqual(len(report["cohorts"]),1)
             self.assertEqual(report["stop"],{"day":DAYS[1],"reason":"validation_error"})
@@ -69,7 +72,7 @@ class CheckpointTests(unittest.TestCase):
     def test_completed_checkpoint_does_not_fetch(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/"a.json"
-            collect(path,lambda day:([{"releases":[]}],{}),pause=lambda _:None)
+            collect(path,lambda day:([{"releases":[]}],{}),pause=lambda _:None,max_windows=12)
             result=collect(path,lambda day:self.fail("unexpected fetch"))
             self.assertEqual(result["stop"]["reason"],"all_planned_windows_retrieved")
 
@@ -86,3 +89,12 @@ class CheckpointTests(unittest.TestCase):
             path.write_text('{"protocol":"a","protocol":"b"}')
             with self.assertRaisesRegex(ValueError,"Duplicate"):
                 collect(path,lambda day:self.fail("unexpected fetch"))
+
+    def test_default_only_one_window(self):
+        with tempfile.TemporaryDirectory() as d:
+            calls=[]
+            def fetch(day):
+                calls.append(day);return [{"releases":[]}],{}
+            result=collect(Path(d)/"a.json",fetch,pause=lambda _:None)
+            self.assertEqual(calls,[DAYS[0]])
+            self.assertEqual(result["stop"]["reason"],"window_budget")
