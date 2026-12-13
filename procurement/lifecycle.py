@@ -111,11 +111,11 @@ def aggregate(packages,cutoff):
                         changes[kind][(field,change(previous,obj,field))]+=1
                 previous=obj
             latest[kind][last]+=1
-    assert sum(stage_patterns.values())==accepted_processes
-    assert sum(link_counts.values())==contract_versions
+    if not (sum(stage_patterns.values())==accepted_processes):raise AssertionError("lifecycle reconciliation failed")
+    if not (sum(link_counts.values())==contract_versions):raise AssertionError("lifecycle reconciliation failed")
     for kind in STATUS:
-        assert sum(latest[kind].values())==distinct[kind]
-        assert sum(changes[kind].values())==len(FIELDS[kind])*sum(transitions[kind].values())
+        if not (sum(latest[kind].values())==distinct[kind]):raise AssertionError("lifecycle reconciliation failed")
+        if not (sum(changes[kind].values())==len(FIELDS[kind])*sum(transitions[kind].values())):raise AssertionError("lifecycle reconciliation failed")
     return {"accepted_processes":accepted_processes,"inventory":inventory,
             "stage_patterns":dict(sorted(stage_patterns.items())),"quality":{k:v for k,v in sorted(quality.items()) if v},
             "contract_version_count":contract_versions,"contract_award_reference":dict(sorted(link_counts.items())),

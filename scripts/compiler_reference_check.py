@@ -48,11 +48,19 @@ def main():
             profile=copy.deepcopy(schema)
             profile["definitions"]["Amendment"]["properties"]["amendsReleaseId"]={"type":["string","null"]}
             compatibility=True
-        for order in (rows,list(reversed(rows))):
-            if compile_process(order,profile,expected["date"])!=expected:raise AssertionError("Compiled reference mismatch: "+name)
-            if version_process(order,profile,expected["date"])!=versioned:raise AssertionError("Versioned reference mismatch: "+name)
-        results.append({"case":name,"releases":len(rows),"compiled_exact":True,"versioned_exact":True,"example_only_compatibility":compatibility})
+        tied=name=="example02-field-record"
+        if tied:
+            try:compile_process(rows,profile,expected["date"])
+            except ValueError as exc:
+                if "Ambiguous release timestamp" not in str(exc):raise
+            else:raise AssertionError("Expected strict tie rejection")
+        # The field-deletion example supplies an explicit chronological tie order.
+        # Reversing equal-time releases is not an equivalent ordering.
+        for order in ((rows,) if tied else (rows,list(reversed(rows)))):
+            if compile_process(order,profile,expected["date"],reviewed_equal_date_order=tied)!=expected:raise AssertionError("Compiled reference mismatch: "+name)
+            if version_process(order,profile,expected["date"],reviewed_equal_date_order=tied)!=versioned:raise AssertionError("Versioned reference mismatch: "+name)
+        results.append({"case":name,"releases":len(rows),"compiled_exact":True,"versioned_exact":True,"example_only_compatibility":compatibility,"reviewed_tie_order":tied})
     out=Path("runs");out.mkdir(exist_ok=True)
     (out/"compiler-reference.json").write_text(json.dumps({"standard":"1.1.5","results":results,"scope":"Official worked examples; not publisher conformance"},indent=2))
-    print("OCDS compiler: three strict core and one explicit example-compatibility case; compiled and versioned outputs exactly matched, both input orders")
+    print("OCDS compiler: four official cases matched compiled and versioned output; two strict, one spelling compatibility, one reviewed tie order")
 if __name__=="__main__":main()

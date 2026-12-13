@@ -20,13 +20,16 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m unittest discover -s tests -v
+      - run: python -O -m unittest discover -s tests -v
       - run: python -m pip install xplora==0.1.0 xplora-automated-eda==0.1.0 buildml==2.7.1
       - run: python -m pip check
       - run: python -m scripts.readiness_check
       - run: python -m scripts.eda_profile_check
       - run: python -m scripts.compiler_reference_check
       - run: python -m scripts.predictive_check
+        if: ${{ !cancelled() }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: consolidated-integration-results
           path: |

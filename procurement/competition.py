@@ -55,7 +55,7 @@ def study_competition(packages,cutoff):
                      "reporting_fraction":ratio(reported,total),"one_count":counts["one"],
                      "one_fraction_of_reported":ratio(counts["one"],reported),
                      "count_categories":dict(sorted(counts.items()))})
-    assert sum(coverage.values())==len(processes)==sum(x["process_count"] for x in rows)
+    if not (sum(coverage.values())==len(processes)==sum(x["process_count"] for x in rows)):raise AssertionError("competition reconciliation failed")
     by_release={(r["ocid"],r["id"]):r for _,r,_ in accepted}
     baseline=analyse(packages,cutoff)
     buckets=defaultdict(lambda:{"count":0,"value":Decimal(0),"allocated":Decimal(0)})
@@ -70,11 +70,11 @@ def study_competition(packages,cutoff):
     awards=[{"currency":cur,"method":method,"cpv_division":cpv,"tenderers":tenderers,
              "award_count":b["count"],"value":str(b["value"]),"allocated_value":str(b["allocated"])}
             for (cur,method,cpv,tenderers),b in sorted(buckets.items())]
-    assert sum(x["award_count"] for x in awards)==baseline["included_awards"]
+    if not (sum(x["award_count"] for x in awards)==baseline["included_awards"]):raise AssertionError("competition reconciliation failed")
     for cur,v in baseline["currency_summary"].items():
         subset=[x for x in awards if x["currency"]==cur]
-        assert sum((Decimal(x["value"]) for x in subset),Decimal(0))==Decimal(v["observed_award_value"])
-        assert sum((Decimal(x["allocated_value"]) for x in subset),Decimal(0))==Decimal(v["allocated_single_supplier_value"])
+        if not (sum((Decimal(x["value"]) for x in subset),Decimal(0))==Decimal(v["observed_award_value"])):raise AssertionError("competition reconciliation failed")
+        if not (sum((Decimal(x["allocated_value"]) for x in subset),Decimal(0))==Decimal(v["allocated_single_supplier_value"])):raise AssertionError("competition reconciliation failed")
     reported=sum(x["reported_count"] for x in rows)
     return {"accepted_processes":len(processes),"process_coverage":dict(sorted(coverage.items())),
             "reported_tenderer_count_processes":reported,"reporting_fraction_all_processes":ratio(reported,len(processes)),

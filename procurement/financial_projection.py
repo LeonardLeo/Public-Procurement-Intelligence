@@ -91,7 +91,7 @@ def compare(packages,cutoff):
         categories[category]+=1
         if old:totals[old[0]]["explicit"]+=old[1]
         if new:totals[new[0]]["projection"]+=new[1]
-    assert sum(categories.values())==len(set(explicit)|set(reconstructed))
+    if not (sum(categories.values())==len(set(explicit)|set(reconstructed))):raise AssertionError("financial_projection reconciliation failed")
     return {"kind":"experimental_financial_projection_comparison","as_of":cutoff,
             "accepted_releases":inventory.get("accepted_releases",0),
             "withheld_processes":len(blocked),"withheld_reasons":reasons,

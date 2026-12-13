@@ -68,7 +68,7 @@ def merge(out,patch,schema,root,depth=0):
         else:out[key]=copy.deepcopy(value)
     return out
 
-def ordered_history(releases,as_of):
+def ordered_history(releases,as_of,*,reviewed_equal_date_order=False):
     cutoff=instant(as_of);seen={};history=[];process=None
     if not isinstance(releases,list) or len(releases)>MAX_RELEASES:raise ValueError("Release budget exceeded")
     for r in releases:
@@ -85,12 +85,13 @@ def ordered_history(releases,as_of):
             continue
         seen[rid]=digest;history.append((date,rid,r))
     if not history:raise ValueError("No releases by cutoff")
-    history.sort(key=lambda x:(x[0],x[1]))
-    if len({x[0] for x in history})!=len(history):raise ValueError("Ambiguous release timestamp")
+    # Stable time sort preserves an explicitly reviewed order only when opted in.
+    history.sort(key=lambda x:x[0])
+    if not reviewed_equal_date_order and len({x[0] for x in history})!=len(history):raise ValueError("Ambiguous release timestamp")
     return process,history
 
-def compile_process(releases,schema,as_of):
-    process,history=ordered_history(releases,as_of)
+def compile_process(releases,schema,as_of,*,reviewed_equal_date_order=False):
+    process,history=ordered_history(releases,as_of,reviewed_equal_date_order=reviewed_equal_date_order)
     state={}
     for _,_,r in history:merge(state,r,schema,schema)
     latest=history[-1][2]
@@ -125,10 +126,10 @@ def version_merge(out,patch,schema,root,release,array_entry=False,top=False):
                 values.append({"releaseID":release["id"],"releaseDate":release["date"],"releaseTag":copy.deepcopy(release["tag"]),"value":copy.deepcopy(value)})
     return out
 
-def version_process(releases,schema,as_of):
+def version_process(releases,schema,as_of,*,reviewed_equal_date_order=False):
     # Use the strict compiled pass as the precondition for versioned history.
-    compile_process(releases,schema,as_of)
-    _,history=ordered_history(releases,as_of);state={}
+    compile_process(releases,schema,as_of,reviewed_equal_date_order=reviewed_equal_date_order)
+    _,history=ordered_history(releases,as_of,reviewed_equal_date_order=reviewed_equal_date_order);state={}
     for _,_,r in history:version_merge(state,r,schema,schema,r,top=True)
     return state
 

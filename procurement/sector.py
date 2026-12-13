@@ -78,9 +78,9 @@ def study(packages,cutoff):
         sectors.append({"currency":c,"cpv_division":cpv,"award_count":b["awards"],"value":str(b["amount"]),
                         "allocated_value":str(total),"allocated_hhi":float(sum((x/total)**2 for x in v)) if total else None,
                         "identified_suppliers":len(v)})
-    assert sum(x["award_count"] for x in sectors)==base["included_awards"]
+    if not (sum(x["award_count"] for x in sectors)==base["included_awards"]):raise AssertionError("sector reconciliation failed")
     for c,v in base["currency_summary"].items():
-        assert sum((Decimal(x["value"]) for x in sectors if x["currency"]==c),Decimal(0))==Decimal(v["observed_award_value"])
+        if not (sum((Decimal(x["value"]) for x in sectors if x["currency"]==c),Decimal(0))==Decimal(v["observed_award_value"])):raise AssertionError("sector reconciliation failed")
     return {"explicit_tender_processes":len(latest)-len(ties),"ambiguous_tender_processes":len(ties),
             "tender_fields":{k:dict(v) for k,v in counts.items()},"valid_duration_count":len(days),
             "median_valid_duration_days":median(days) if days else None,"award_sectors":sectors,

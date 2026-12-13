@@ -48,3 +48,11 @@ class CompilerTests(unittest.TestCase):
         a=r(1,tender={"title":"a"});b=r(2,tender=None)
         self.assertNotIn("tender",merge(a,b))
         with self.assertRaisesRegex(ValueError,"structured null"):version_process([a,b],SCHEMA,b["date"])
+
+    def test_reviewed_reference_tie_order_is_explicit(self):
+        a=r(1,tender={"title":"a"});b=r(1,tender={"title":"b"});b["id"]="b"
+        with self.assertRaisesRegex(ValueError,"timestamp"):compile_process([a,b],SCHEMA,a["date"])
+        d=compile_process([a,b],SCHEMA,a["date"],reviewed_equal_date_order=True)
+        self.assertEqual(d["tender"]["title"],"b")
+        v=version_process([a,b],SCHEMA,a["date"],reviewed_equal_date_order=True)
+        self.assertEqual([x["value"] for x in v["tender"]["title"]],["a","b"])

@@ -12,5 +12,5 @@ def main():
             "scope":"Automated local code and Python dependency checks only; all findings retained in separate artifacts. Not independent penetration testing."}
     (p/"security-summary.json").write_text(json.dumps(report,indent=2))
     print("Security scanner summary:",json.dumps(report))
-    if high or vulnerabilities or skipped or report["scanner_errors"]:raise SystemExit("Security findings require review")
+    if findings or vulnerabilities or skipped or report["scanner_errors"]:raise SystemExit("Security findings require review")
 if __name__=="__main__":main()
