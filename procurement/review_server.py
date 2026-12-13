@@ -6,6 +6,7 @@ from decimal import Decimal
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from .core import identifier,instant,money
 from .server import STATIC
+from .source import unique_pairs,invalid_constant
 
 MAX_LEDGER=32*1024*1024
 MAX_AWARDS=10000
@@ -44,7 +45,7 @@ def project(doc):
             r={"release_id":rid,"date":d.isoformat(),"sha256":h,"tags":tags}
             clean.append(r);index[(ocid,rid)]=r;last=d
         projected[ocid]=clean
-    awards=[];seen=set();totals=defaultdict(Decimal)
+    awards=[];seen=set();totals=defaultdict(Decimal);allocated_totals=defaultdict(Decimal)
     for x in observations:
         if not isinstance(x,dict):raise ValueError("Invalid observation")
         ocid,aid,rid=map(technical,(x["ocid"],x["award_id"],x["release_id"]))
@@ -60,10 +61,12 @@ def project(doc):
         if x["observed_release_count"]!=len(projected[ocid]):raise ValueError("Invalid history count")
         awards.append({"ocid":ocid,"award_id":aid,"release_id":rid,"release_date":d.isoformat(),"release_sha256":h,"amount":str(v),"currency":c,"supplier_allocated":allocated,"review_reasons":flags})
         totals[c]+=v
+        if allocated:allocated_totals[c]+=v
     base=doc["baseline"]
     if base["included_awards"]!=len(awards) or set(totals)!=set(base["currency_summary"]):raise ValueError("Award reconciliation failure")
     for c,v in totals.items():
         if Decimal(base["currency_summary"][c]["observed_award_value"])!=v:raise ValueError("Financial reconciliation failure")
+        if Decimal(base["currency_summary"][c]["allocated_single_supplier_value"])!=allocated_totals[c]:raise ValueError("Allocated value reconciliation failure")
     return {"cutoff":cutoff.isoformat(),"observations":awards,"histories":projected,"summary":{"included_awards":len(awards),"observed_processes":len(projected),"release_count":n,"currency_totals":{c:str(v) for c,v in totals.items()}}}
 
 def load(path):
@@ -71,7 +74,7 @@ def load(path):
     if root not in p.parents:raise ValueError("Ledger must be inside ignored runs directory")
     with p.open("rb") as f:raw=f.read(MAX_LEDGER+1)
     if len(raw)>MAX_LEDGER:raise ValueError("Ledger exceeds byte limit")
-    doc=project(json.loads(raw));doc["ledger_sha256"]=hashlib.sha256(raw).hexdigest()
+    doc=project(json.loads(raw,object_pairs_hook=unique_pairs,parse_constant=invalid_constant));doc["ledger_sha256"]=hashlib.sha256(raw).hexdigest()
     return json.dumps(doc,separators=(",",":"),allow_nan=False).encode()
 
 def make_review_server(path,port=8001):
@@ -80,7 +83,7 @@ def make_review_server(path,port=8001):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             allowed={"127.0.0.1:"+str(self.server.server_port),"localhost:"+str(self.server.server_port)}
-            if self.headers.get("Host") not in allowed or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
+            if len(self.headers.get_all("Host",[]))!=1 or self.headers.get("Host") not in allowed or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
                 self.send_error(403);return
             if self.path=="/api/ledger":body,kind=data,"application/json"
             elif self.path in files:
