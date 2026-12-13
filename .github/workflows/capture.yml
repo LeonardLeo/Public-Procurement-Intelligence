@@ -1,5 +1,5 @@
 name: Publish aggregate-only research screenshots
-# Phase 5: include the unavailable competition and opt-in fictional states.
+# Phase 6: capture the lifecycle inspector and recovered historical identity table.
 on:
   push:
     branches: ["portfolio/procurement-research"]
