@@ -5,6 +5,7 @@ still read the selected viewer; never bind either viewer to a network address.
 """
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from threading import BoundedSemaphore
+import sys
 
 def allowed_request(handler):
     headers=handler.headers
@@ -54,6 +55,12 @@ class LocalServer(ThreadingHTTPServer):
     def process_request_thread(self,request,client_address):
         try:super().process_request_thread(request,client_address)
         finally:self._slots.release()
+
+    def handle_error(self,request,client_address):
+        # Expected peer disconnects are not application errors. Preserve all
+        # other diagnostic tracebacks rather than suppressing arbitrary errors.
+        if isinstance(sys.exc_info()[1],(BrokenPipeError,ConnectionResetError)):return
+        super().handle_error(request,client_address)
 
     def get_request(self):
         sock,addr=super().get_request()

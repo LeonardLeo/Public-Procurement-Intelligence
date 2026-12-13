@@ -58,3 +58,7 @@ Following owner direction, develop core schema-driven compilation, conditional f
 ## Technical follow-up
 
 Run 49174071786 passed all four jobs and published captures. Working assessment 17.50/20. The next batch strengthens schema validation, tender-time prediction eligibility and independent metric calculation, and actively tests both loopback viewers under concurrent reads and saturation. No source pause or evidence freeze change. See REOPENED_RESEARCH.md. Reassess only after consolidated verification; external source, independent security and screen-reader review remain open.
+
+## Empirical handoff and practical access
+
+Run 49174961766 passed 161 tests in both Python modes, official comparisons and six schema checks, all library integrations, 110 active loopback checks, zero static findings and reported vulnerabilities, 32 browser checks, 20 axe checks and capture publication. Provisional score 17.75/20. Registry bulk files are compiled snapshots; identified Scottish and Welsh publisher documentation as separate possible studies, not approved acquisitions. Implemented an offline record/release preflight, aggregate publisher-reference comparison, strict aggregate CLI input and expected peer-disconnect handling. Current batch requires verification. See EMPIRICAL_VALIDATION.md. No new procurement data acquisition, licence grant, main merge or source/evidence change.

@@ -28,3 +28,14 @@ class SecurityInputTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):server.process_request_thread(object(),("127.0.0.1",1))
             for _ in range(16):self.assertTrue(server._slots.acquire(blocking=False))
             for _ in range(16):server._slots.release()
+
+    def test_expected_disconnect_only_suppressed(self):
+        from http.server import ThreadingHTTPServer
+        with LocalServer(("127.0.0.1",0),BaseHTTPRequestHandler) as server:
+            with patch.object(ThreadingHTTPServer,"handle_error") as parent:
+                try:raise BrokenPipeError()
+                except BrokenPipeError:server.handle_error(None,None)
+                parent.assert_not_called()
+                try:raise RuntimeError()
+                except RuntimeError:server.handle_error(None,None)
+                parent.assert_called_once()

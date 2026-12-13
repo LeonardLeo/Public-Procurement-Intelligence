@@ -120,3 +120,11 @@ python -m scripts.predictive_check
 This is a fictional temporal validation, not historical model performance. The local research CLI accepts supplied release packages with mature followup and an explicit temporal split. See [reopened workstreams](docs/REOPENED_RESEARCH.md) for methods and security verification.
 
 For optional Draft 4 validation of compiled records against the supplied local schema, install `'jsonschema[format-nongpl]==4.25.1'` and pass `--validate-output`. The validation does not fetch remote references or certify publisher conformance. The predictive study separately compares BuildML metrics with a fixed sklearn reference pipeline. Active security tests run against ephemeral loopback viewers using only fictional inputs; see the research notes for limitations.
+
+### Research preflight and publisher reference checks
+
+```sh
+python -m procurement.research --as-of 2025-01-01T00:00:00Z --split 2024-07-01T00:00:00Z runs/records.json
+```
+
+Accept embedded record histories or release packages. Reports sample eligibility and exclusions before training. Use `--schema runs/release-schema.json` to compare supplied compiled/versioned references without exporting raw diffs; `--evaluate` runs the fixed model only on eligible inputs. See [empirical validation handoff](docs/EMPIRICAL_VALIDATION.md). The source pause remains in place.
