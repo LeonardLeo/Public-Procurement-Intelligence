@@ -29,3 +29,5 @@ Both viewers share strict loopback host, origin and fetch metadata validation, e
 ## Release blockers
 
 The source-specific rate guidance and complete 12-window research are unresolved. Raw historic record packages are not available for a new comparison. Manual screen-reader assessment and the two earlier axe-core incomplete results are outstanding. Source pause, software licensing, owner approval, minimum 18/20 and three final independent critical reviews remain unchanged. No main merge or release.
+
+A subsequent conservative edge-case correction also withholds a new currency on a retained amount when the previous currency was explicitly removed or never observed. A fresh amount may accompany the new currency. This prevents relabelling a retained number through a null intermediate state; it does not establish publisher-specific compilation semantics.

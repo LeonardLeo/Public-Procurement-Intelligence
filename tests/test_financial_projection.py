@@ -72,3 +72,15 @@ class FinancialProjectionTests(unittest.TestCase):
         before=json.dumps([a,b])
         evaluate(a,b)
         self.assertEqual(json.dumps([a,b]),before)
+
+    def test_currency_removed_then_reintroduced_requires_fresh_amount(self):
+        a=row("p","1",1,[base()])
+        b=row("p","2",2,[award(value={"currency":None})])
+        c=row("p","3",3,[award(value={"currency":"EUR"})])
+        self.assertEqual(evaluate(a,b,c)["withheld_reasons"],{"invalid_financial_patch":1})
+        c=row("p","3",3,[award(value={"currency":"EUR","amount":120})])
+        self.assertEqual(evaluate(a,b,c)["currency_comparison"],{"EUR":{"explicit":"0","projection":"120"}})
+    def test_preexisting_amount_without_currency_requires_fresh_amount(self):
+        a=row("p","1",1,[award(status="active",value={"amount":100})])
+        b=row("p","2",2,[award(value={"currency":"GBP"})])
+        self.assertEqual(evaluate(a,b)["withheld_reasons"],{"invalid_financial_patch":1})
