@@ -7,6 +7,7 @@ from .competition import study_competition
 from .core import instant
 from .network import analyse_network
 from .sector import study
+from .lifecycle import aggregate as lifecycle
 from .source import MAX_BYTES,MAX_TOTAL
 
 def unique_pairs(pairs):
@@ -41,6 +42,7 @@ def export(paths,cutoff):
     return {"kind":"local_unverified_aggregate","as_of":cutoff,"inputs":manifest,
             "competition":study_competition(packages,cutoff),"sector":study(packages,cutoff),
             "identity":analyse_network(packages,cutoff)["identity_diagnostics"],
+            "lifecycle":lifecycle(packages,cutoff),
             "scope":"Local supplied files only; fingerprints verify byte identity, not source authenticity, date coverage or rights. Review before sharing. No raw releases or party identifiers exported."}
 
 def main():
