@@ -19,6 +19,10 @@ def allowed_request(handler):
 
 class LocalServer(ThreadingHTTPServer):
     """Loopback-only server; bound idle connection time for local use."""
+    def __init__(self,address,handler):
+        if address[0]!="127.0.0.1":raise ValueError("Local viewer requires IPv4 loopback")
+        super().__init__(address,handler)
+
     def get_request(self):
         sock,addr=super().get_request()
         sock.settimeout(10)
