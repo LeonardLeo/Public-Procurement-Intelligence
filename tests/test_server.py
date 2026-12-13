@@ -42,4 +42,17 @@ class ServerTests(unittest.TestCase):
         code,headers,data=self.request("/competition.js")
         self.assertEqual(code,200)
         self.assertIn(b"synthetic_demonstration",data)
+    def test_fictional_lifecycle_route(self):
+        import json
+        code,headers,data=self.request("/api/lifecycle-demo")
+        self.assertEqual(code,200)
+        result=json.loads(data)
+        self.assertEqual(result["kind"],"synthetic_lifecycle_demonstration")
+        lifecycle=result["lifecycle"]
+        self.assertEqual(lifecycle["accepted_processes"],3)
+        self.assertEqual(lifecycle["contract_version_count"],4)
+        self.assertEqual(lifecycle["contract_award_reference"],{"earlier_observed_key":1,"missing_or_invalid_award_reference":1,"not_observed_by_release":1,"same_release_unique_key":1})
+        self.assertNotIn(b"fiction-",data)
+        self.assertEqual(self.request("/api/lifecycle-demo?file=runs/export.json")[0],404)
+        self.assertEqual(self.request("/api/lifecycle-demo",host="external.example")[0],403)
 if __name__=="__main__":unittest.main()
