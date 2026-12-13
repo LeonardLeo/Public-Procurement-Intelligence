@@ -8,10 +8,10 @@ class ServerTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.s.shutdown();cls.s.server_close();cls.t.join()
-    def request(self,path,host="localhost"):
+    def request(self,path,host=None,extra=None):
         c=HTTPConnection("127.0.0.1",self.s.server_port,timeout=3)
         try:
-            c.request("GET",path,headers={"Host":host});r=c.getresponse();return r.status,r.getheaders(),r.read()
+            c.request("GET",path,headers={"Host":host or "localhost:"+str(self.s.server_port),**(extra or {})});r=c.getresponse();return r.status,r.getheaders(),r.read()
         finally:c.close()
     def test_aggregate(self):
         code,headers,data=self.request("/api/initial")
@@ -55,4 +55,16 @@ class ServerTests(unittest.TestCase):
         self.assertNotIn(b"fiction-",data)
         self.assertEqual(self.request("/api/lifecycle-demo?file=runs/export.json")[0],404)
         self.assertEqual(self.request("/api/lifecycle-demo",host="external.example")[0],403)
+    def test_loopback_origin_boundary(self):
+        for host in ("localhost","127.0.0.1:1","localhost:invalid","localhost.evil.test"):
+            self.assertEqual(self.request("/api/initial",host=host)[0],403)
+        for site in ("cross-site","same-site"):
+            self.assertEqual(self.request("/api/initial",extra={"Sec-Fetch-Site":site})[0],403)
+        code,headers,_=self.request("/api/initial",extra={"Sec-Fetch-Site":"same-origin"})
+        self.assertEqual(code,200)
+        self.assertEqual(dict(headers)["Cross-Origin-Resource-Policy"],"same-origin")
+        self.assertEqual(dict(headers)["Referrer-Policy"],"no-referrer")
+    def test_literal_route_only(self):
+        for path in ("/api/initial?","/api/initial#","http://localhost/api/initial","/api/%69nitial"):
+            self.assertEqual(self.request(path)[0],404)
 if __name__=="__main__":unittest.main()
