@@ -4,15 +4,85 @@ on:
     branches: ["portfolio/procurement-research"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   tests:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: python -m unittest discover -s tests -v
+      - run: python -m pip install xplora==0.1.0 xplora-automated-eda==0.1.0
+      - run: python -m pip check
+      - run: python -m scripts.readiness_check
+      - run: python -m scripts.eda_profile_check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-integration-results
+          path: |
+            runs/readiness-check.json
+            runs/eda-profile-check.json
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_check.py
+      - run: python scripts/browser_review.py
+      - run: python -m scripts.accessibility_check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-accessibility-findings
+          path: runs/accessibility.json
+          if-no-files-found: warn
+      - run: python scripts/capture_manifest.py
+      - run: python -m unittest discover -s tests -p test_provenance.py -v
+      - run: git diff --exit-code -- docs/evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-research-captures
+          path: docs/screenshots/
+          if-no-files-found: error
+  publish:
+    needs: [tests, browser]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/portfolio/procurement-research'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-research-captures
+          path: docs/screenshots/
+      - run: python -m unittest discover -s tests -p test_provenance.py -v
+      - run: |
+          set -eu
+          git fetch origin portfolio/procurement-research
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record consolidated aggregate-only browser evidence"
+          git push origin HEAD:refs/heads/portfolio/procurement-research

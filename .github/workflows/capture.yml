@@ -1,13 +1,12 @@
 name: Publish aggregate-only research screenshots
 # Phase 8: verify frozen evidence, native keyboard operation and capture integrity.
 on:
-  push:
-    branches: ["portfolio/procurement-research"]
-    paths: [".github/workflows/capture.yml"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   capture:
+    if: github.ref == 'refs/heads/portfolio/procurement-research'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

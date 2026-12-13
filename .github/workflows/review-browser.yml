@@ -1,8 +1,5 @@
 name: Local synthetic evidence desk verification
 on:
-  push:
-    branches: ["portfolio/procurement-research"]
-    paths: ["procurement/review_server.py","procurement/web/review*","scripts/browser_review.py","scripts/review_fixture.py",".github/workflows/review-browser.yml"]
   workflow_dispatch:
 permissions:
   contents: read

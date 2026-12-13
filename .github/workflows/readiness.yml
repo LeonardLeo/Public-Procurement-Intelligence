@@ -1,8 +1,5 @@
 name: Optional Xplora aggregate readiness verification
 on:
-  push:
-    branches: ["portfolio/procurement-research"]
-    paths: ["procurement/readiness.py","procurement/lifecycle.py","scripts/readiness_check.py",".github/workflows/readiness.yml"]
   workflow_dispatch:
 permissions:
   contents: read

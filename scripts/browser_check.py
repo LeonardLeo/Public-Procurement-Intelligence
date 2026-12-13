@@ -62,7 +62,11 @@ try:
         assert region.evaluate("(e)=>e.scrollWidth>e.clientWidth")
         region.focus()
         page.keyboard.press("ArrowRight")
-        page.wait_for_function("document.querySelector(\"[aria-label=\\\"Tender reporting table\\\"]\").scrollLeft > 0")
+        # Poll the read-only scroll position; do not relax CSP or set scrollLeft.
+        for _ in range(60):
+            if region.evaluate("(e)=>e.scrollLeft")>0:break
+            time.sleep(.05)
+        else:raise AssertionError("Native keyboard scrolling did not move the table")
         expect(page.locator("#competition-methods-note")).to_be_visible()
         page.locator("#competition-demo-toggle").click()
         expect(page.locator("#competition-demo")).to_be_hidden()

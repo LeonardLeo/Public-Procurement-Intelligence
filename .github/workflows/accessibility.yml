@@ -1,8 +1,5 @@
 name: Local research accessibility verification
 on:
-  push:
-    branches: ["portfolio/procurement-research"]
-    paths: ["procurement/web/**","procurement/server.py","procurement/review_server.py","scripts/accessibility_check.py",".github/workflows/accessibility.yml"]
   workflow_dispatch:
 permissions:
   contents: read

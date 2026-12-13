@@ -93,3 +93,7 @@ The offline competition exporter now includes a restricted comparison of selecte
 The competition desk also displays verified top-level field-presence counts from the three frozen search windows. These do not establish actual tenderer counts, valid tender objects or competition measurements.
 
 Both local viewers share stricter loopback request checks. Frozen aggregate bytes and screenshot manifests are checked in the regression suite. These controls do not make the viewers authenticated network services or certify source authenticity.
+
+## Consolidated verification
+
+The default development-branch and pull-request checks run the numerical contracts, both optional integration checks, both browser suites, automated accessibility checks and screenshot provenance against one commit. Captures are published to the development branch only after all automated checks pass and only if the branch still points to that commit. The original individual diagnostic workflows remain available for targeted manual testing where GitHub permits dispatch. This does not replace independent accessibility/security review or empirical validation.

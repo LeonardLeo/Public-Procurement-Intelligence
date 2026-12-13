@@ -1,8 +1,5 @@
 name: Editorial evidence viewer browser verification
 on:
-  push:
-    branches: ["portfolio/procurement-research"]
-    paths: ["procurement/web/**","procurement/server.py","scripts/browser_check.py",".github/workflows/browser.yml","docs/evidence/**"]
   workflow_dispatch:
 permissions:
   contents: read

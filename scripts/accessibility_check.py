@@ -17,7 +17,7 @@ def audit(page,axe,results,state,width):
     page.add_script_tag(content=axe)
     report=page.evaluate("""async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})""")
     results.append({"state":state,"width":width,"passes":len(report["passes"]),
-        "incomplete":[{"id":r["id"],"nodes":len(r["nodes"])} for r in report["incomplete"]],
+        "incomplete":[{"id":r["id"],"nodes":len(r["nodes"]),"targets":[n["target"] for n in r["nodes"]]} for r in report["incomplete"]],
         "violations":[{"id":r["id"],"impact":r["impact"],"targets":[n["target"] for n in r["nodes"]]} for r in report["violations"]]})
 
 def main():
@@ -64,6 +64,8 @@ def main():
     failures=[r for r in results if r["violations"]]
     print(f"Accessibility: {len(results)} state/viewport checks; {len(failures)} with violations; {sum(len(r['incomplete']) for r in results)} manual-review rule results")
     for r in failures:print(r["state"],r["width"],r["violations"])
+    for r in results:
+        if r["incomplete"]:print("Manual review:",r["state"],r["width"],r["incomplete"])
     assert not failures,"Automated accessibility violations"
 
 if __name__=="__main__":main()

@@ -1,8 +1,5 @@
 name: Optional Xplora EDA profile verification
 on:
-  push:
-    branches: ["portfolio/procurement-research"]
-    paths: ["procurement/eda_profile.py","procurement/competition_export.py","scripts/eda_profile_check.py",".github/workflows/eda-profile.yml"]
   workflow_dispatch:
 permissions:
   contents: read
