@@ -128,3 +128,5 @@ python -m procurement.research --as-of 2025-01-01T00:00:00Z --split 2024-07-01T0
 ```
 
 Accept embedded record histories or release packages. Reports sample eligibility and exclusions before training. Use `--schema runs/release-schema.json` to compare supplied compiled/versioned references without exporting raw diffs; `--evaluate` runs the fixed model only on eligible inputs. See [empirical validation handoff](docs/EMPIRICAL_VALIDATION.md). The source pause remains in place.
+
+For compilation comparison alone, omit `--split` and supply `--schema` and a local record package. The schema fingerprint is recorded. For a verified fictional CLI walkthrough, install BuildML and the optional JSON Schema format dependencies above, then run `python -m scripts.local_workflow_check`. It creates temporary local fixtures and removes them afterwards; the aggregate integration report stays in runs. It exercises compilation, preflight, model evaluation and both analytics/ledger commands without contacting a procurement source.

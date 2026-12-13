@@ -52,3 +52,24 @@ class ResearchTests(unittest.TestCase):
     def test_empty_preflight_is_ineligible(self):
         report,_=preflight([{"releases":[]}],ASOF,SPLIT)
         self.assertFalse(report["training_eligible"])
+
+    def test_reference_only_cli_and_schema_fingerprint(self):
+        rows=[r(1,tender={"title":"a"}),r(2,tender={"title":"b"})]
+        record={"ocid":"p","releases":rows,"compiledRelease":merge(*rows)}
+        p=self.write("records.json",{"version":"1.1","records":[record]})
+        schema=self.write("schema.json",SCHEMA)
+        out=subprocess.run([sys.executable,"-m","procurement.research","--as-of",ASOF,"--schema",str(schema),str(p)],capture_output=True,text=True,check=True)
+        d=json.loads(out.stdout)
+        self.assertNotIn("preflight",d);self.assertNotIn("evaluation",d)
+        self.assertEqual(d["reference_comparison"]["counts"]["compiled_exact_match"],1)
+        import hashlib
+        self.assertEqual(d["schema_sha256"],hashlib.sha256(schema.read_bytes()).hexdigest())
+    def test_mixed_package_populations_refused(self):
+        a=self.write("records.json",{"records":[{"ocid":"p","releases":[r(1)]}]})
+        b=self.write("releases.json",{"releases":[r(1)]})
+        with self.assertRaisesRegex(ValueError,"populations"):load_histories([a,b])
+    def test_json_boolean_not_equal_to_number_in_reference(self):
+        rows=[r(1,awards=[{"id":"a","amount":1}])]
+        d=merge(*rows);d["awards"][0]["amount"]=True
+        record={"ocid":"p","releases":rows,"compiledRelease":d}
+        self.assertEqual(compare_records([(record,"1.1",False)],SCHEMA,ASOF)["counts"]["compiled_difference"],1)

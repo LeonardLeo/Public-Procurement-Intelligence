@@ -11,6 +11,9 @@ from .competition_export import read_local_packages
 
 FEATURES=("open_method","method_reported","buyer_resolved","gbp_value_reported","log_gbp_value","items_reported")
 HORIZON=timedelta(days=90)
+MIN_PARTITION=30
+MIN_PER_CLASS=10
+POST_TENDER=frozenset(("award","awardUpdate","awardCancellation","contract","contractUpdate","contractAmendment","implementation","implementationUpdate","contractTermination"))
 TAGS=frozenset(("planning","planningUpdate","tender","tenderUpdate","tenderAmendment","tenderCancellation","award","awardUpdate","awardCancellation","contract","contractUpdate","contractAmendment","implementation","implementationUpdate","contractTermination"))
 
 def extract(packages,as_of):
@@ -26,7 +29,7 @@ def extract(packages,as_of):
         tenders=[(t,r) for t,r in history if 'tender' in r['tag'] and isinstance(r.get('tender'),dict)]
         if not tenders:excluded["no_tender"]+=1;continue
         start,r=tenders[0]
-        if sum(t==start for t,_ in history)!=1 or any(t<=start and "awards" in a for t,a in history):
+        if sum(t==start for t,_ in history)!=1 or any(t<=start and ("awards" in a or POST_TENDER.intersection(a["tag"]) or "contracts" in a) for t,a in history):
             excluded["ambiguous_or_award_already_observed"]+=1;continue
         if start+HORIZON>cutoff:excluded["immature_horizon"]+=1;continue
         follow=[(t,a) for t,a in history if start<t<=start+HORIZON and "awards" in a]
@@ -57,7 +60,8 @@ def partition(rows,split):
             else:purged+=1
         else:test.append(i)
     for indices in (train,test):
-        if len(indices)<30 or {rows[i]["y"] for i in indices}!={0,1}:raise ValueError("Insufficient labelled temporal partition")
+        labels=Counter(rows[i]["y"] for i in indices)
+        if len(indices)<MIN_PARTITION or set(labels)!={0,1} or min(labels.values())<MIN_PER_CLASS:raise ValueError("Insufficient labelled temporal partition")
     return train,test,purged
 
 def evaluate(rows,split,kind):

@@ -29,6 +29,7 @@ jobs:
       - run: python -m scripts.schema_check
       - run: python -m scripts.predictive_check
         if: ${{ !cancelled() }}
+      - run: python -m scripts.local_workflow_check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -38,6 +39,7 @@ jobs:
             runs/eda-profile-check.json
             runs/compiler-reference.json
             runs/predictive-check.json
+            runs/local-workflow-check.json
           if-no-files-found: error
   browser:
     runs-on: ubuntu-24.04

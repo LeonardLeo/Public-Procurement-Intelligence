@@ -44,3 +44,14 @@ class PredictiveTests(unittest.TestCase):
         _,excluded=extract(p,ASOF)
         self.assertEqual(excluded["unknown_or_compiled_release_type"],1)
         self.assertEqual(excluded["conflicting_release_process"],1)
+
+    def test_post_tender_stage_tag_without_awards_is_not_prediction_input(self):
+        p=fixture();p[0]["releases"][0]["tag"]=["tender","award"]
+        _,excluded=extract(p,ASOF)
+        self.assertEqual(excluded["ambiguous_or_award_already_observed"],1)
+    def test_rare_class_is_ineligible(self):
+        rows,_=extract(fixture(),ASOF)
+        train,test,_=partition(rows,SPLIT)
+        for i in train:rows[i]["y"]=0
+        rows[train[0]]["y"]=1
+        with self.assertRaisesRegex(ValueError,"Insufficient"):partition(rows,SPLIT)

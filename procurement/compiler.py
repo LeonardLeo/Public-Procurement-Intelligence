@@ -3,7 +3,7 @@
 Schema is supplied locally. No remote reference resolution, extensions fetched,
 or claims about a particular publisher's implementation.
 """
-import argparse,copy,json,os
+import argparse,copy,hashlib,json,os
 from pathlib import Path
 from .core import instant,canonical,identifier
 from .source import strict_json,MAX_BYTES
@@ -186,7 +186,7 @@ def main():
         if a.validate_output:
             from .schema_validation import validate_compiled
             for record in records:validate_compiled(record["compiledRelease"],schema)
-        result={"schema_validation":"compiled_records_checked" if a.validate_output else "not_requested","kind":"local_unverified_core_compilation","as_of":a.as_of,"inputs":manifest,"records":records}
+        result={"schema_sha256":hashlib.sha256(raw).hexdigest(),"schema_validation":"compiled_records_checked" if a.validate_output else "not_requested","kind":"local_unverified_core_compilation","as_of":a.as_of,"inputs":manifest,"records":records}
         data=json.dumps(result,allow_nan=False,indent=2)
         if len(data.encode())>128*1024*1024:raise ValueError("Output budget exceeded")
         out.parent.mkdir(parents=True,exist_ok=True)

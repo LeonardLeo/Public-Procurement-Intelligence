@@ -6,7 +6,7 @@ import argparse,hashlib,json
 from collections import Counter
 from pathlib import Path
 from .source import strict_json,MAX_BYTES,MAX_TOTAL
-from .core import identifier,instant,release_inventory
+from .core import identifier,instant,release_inventory,canonical
 from .compiler import compile_process,version_process
 from .predictive import extract,partition,evaluate,HORIZON
 
@@ -45,6 +45,7 @@ def load_histories(paths):
             package_kind="release_package"
         packages.append({"releases":rows})
         manifest.append({"index":len(manifest)+1,"sha256":digest,"bytes":len(raw),"kind":package_kind,"releases":len(rows)})
+    if len({m['kind'] for m in manifest})>1:raise ValueError('Do not combine release and record package populations')
     return packages,records,manifest
 
 def preflight(packages,cutoff,split):
@@ -85,29 +86,35 @@ def compare_records(records,schema,cutoff):
             actual=compile_process(record["releases"],schema,expected["date"])
         except (ValueError,TypeError,KeyError,OverflowError):
             counts["strict_compilation_rejected"]+=1;continue
-        counts["compiled_exact_match" if actual==expected else "compiled_difference"]+=1
+        counts["compiled_exact_match" if canonical(actual)==canonical(expected) else "compiled_difference"]+=1
         expected_versioned=record.get("versionedRelease")
         if not isinstance(expected_versioned,dict):
             counts["missing_versioned_reference"]+=1;continue
         try:actual_versioned=version_process(record["releases"],schema,expected["date"])
         except (ValueError,TypeError,KeyError,OverflowError):
             counts["versioned_rejected"]+=1;continue
-        counts["versioned_exact_match" if actual_versioned==expected_versioned else "versioned_difference"]+=1
+        counts["versioned_exact_match" if canonical(actual_versioned)==canonical(expected_versioned) else "versioned_difference"]+=1
     return {"counts":dict(counts),"scope":"Exact equality against supplied publisher reference objects at matching cutoff. No field values or identities exported; agreement is not proof of standards conformance or authenticity."}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--as-of",required=True);p.add_argument("--split",required=True)
+    p.add_argument("--as-of",required=True);p.add_argument("--split",help="Required for predictive preflight or evaluation")
     p.add_argument("--schema",type=Path);p.add_argument("--evaluate",action="store_true")
     p.add_argument("packages",nargs="+",type=Path);a=p.parse_args()
+    if not a.split and (not a.schema or a.evaluate):p.error("Provide --split for predictive preflight or --schema for compiler comparison")
     try:
+        instant(a.as_of)
         packages,records,manifest=load_histories(a.packages)
-        report,rows=preflight(packages,a.as_of,a.split)
-        result={"kind":"local_unverified_research_preflight","as_of":a.as_of,"split":a.split,"inputs":manifest,"preflight":report}
+        result={"kind":"local_unverified_research_preflight","as_of":a.as_of,"inputs":manifest}
+        if a.split:
+            report,rows=preflight(packages,a.as_of,a.split)
+            result.update(split=a.split,preflight=report)
         if a.schema:
             if not a.schema.is_file():raise ValueError("Expected local schema")
             with a.schema.open("rb") as f:raw=f.read(MAX_BYTES+1)
             if len(raw)>MAX_BYTES:raise ValueError("Schema too large")
+            if not records:raise ValueError("Reference comparison requires record packages")
+            result["schema_sha256"]=hashlib.sha256(raw).hexdigest()
             result["reference_comparison"]=compare_records(records,strict_json(raw),a.as_of)
         if a.evaluate:
             if not report["training_eligible"]:raise ValueError("Insufficient temporal population")

@@ -13,7 +13,7 @@ Owner approval: 13 December 2026. This document governs the initial edition; the
 
 ## Deferred research
 
-The twelve-window historical study, complete publisher-specific OCDS compilation, new empirical lifecycle and competition measurements, and any predictive modelling are future milestones. They are not requirements for the initial edition and are not claimed as completed. The original acquisition pause remains. No workaround or alternate source is authorised.
+The twelve-window historical study, complete publisher-specific OCDS compilation, new empirical lifecycle and competition measurements, and empirical predictive modelling are future milestones; the core compiler and local predictive implementation were subsequently reopened and verified as technical tools. They are not requirements for the initial edition and are not claimed as completed. The original acquisition pause remains. No workaround for Contracts Finder is authorised. The separately approved Scottish two-request format pilot stopped on a network error; no wider acquisition is authorised.
 
 ## Initial-edition acceptance
 
