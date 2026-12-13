@@ -20,3 +20,6 @@
 @media(max-width:480px){.lifecycle-panel .editorial-grid .panel{padding:12px}.lifecycle-panel .table-wrap{overflow-x:auto}.lifecycle-panel #lifecycle-kind{width:100%}.lifecycle-panel table{font-size:12px}}
 
 .lifecycle-panel h4{font:400 23px/1.2 Georgia,serif;margin:0 0 12px}.table-wrap:focus-visible,main:focus-visible{outline:2px solid #762e3e;outline-offset:3px}nav button{min-height:44px}button:disabled{cursor:default}
+
+/* Preserve short quantitative headers on narrow lifecycle tables. */
+.lifecycle-panel th:last-child,.lifecycle-panel td:last-child{white-space:nowrap;overflow-wrap:normal}
