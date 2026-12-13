@@ -2,12 +2,12 @@ from pathlib import Path
 import hashlib,json,os,struct,shutil
 dst=Path("docs/screenshots");dst.mkdir(parents=True,exist_ok=True)
 records=[]
-for view in ("overview","history","network","source","competition","competition-demo"):
+for view in ("overview","history","network","source","competition","competition-demo","lifecycle-demo"):
     for w in (390,1440):
         name=f"{view}-{w}.png";p=Path("runs/screenshots")/name;data=p.read_bytes()
         assert data[:8]==b"\x89PNG\r\n\x1a\n"
         width,height=struct.unpack(">II",data[16:24]);assert width==w
-        shutil.copyfile(p,dst/name);records.append({"file":name,"sha256":hashlib.sha256(data).hexdigest(),"width":width,"height":height,"mode":"fictional competition demonstration" if view=="competition-demo" else "historical aggregate unavailable" if view=="competition" else "frozen historical aggregate viewer"})
+        shutil.copyfile(p,dst/name);records.append({"file":name,"sha256":hashlib.sha256(data).hexdigest(),"width":width,"height":height,"mode":"fictional lifecycle demonstration" if view=="lifecycle-demo" else "fictional competition demonstration" if view=="competition-demo" else "historical aggregate unavailable" if view=="competition" else "frozen historical aggregate viewer"})
 for w in (390,1440):
     name=f"synthetic-review-{w}.png";p=Path("runs/review-captures")/name;data=p.read_bytes()
     assert data[:8]==b"\x89PNG\r\n\x1a\n"
