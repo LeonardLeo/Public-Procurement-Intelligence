@@ -38,3 +38,32 @@ def assess_rows(rows):
     if not frame.equals(original):raise AssertionError("Assessment modified input")
     return {"engine":"xplora","version":version("xplora"),"assessment":result,
             "scope":"Read-only declared count identities, not evidence authenticity, completeness or publication approval."}
+
+def cohort_rows(cohorts):
+    """Separate GBP cohort rows, exact pence, no sum across days."""
+    from decimal import Decimal
+    def pence(value):
+        amount=Decimal(value)*100
+        if not amount.is_finite() or amount!=amount.to_integral_value() or not 0<=amount<=2**53-1:
+            raise ValueError("Expected bounded exact GBP pence")
+        return int(amount)
+    def row(key,total,a,b=0,c=0):
+        return {"population":key,"total":total,"part_a":a,"part_b":b,"part_c":c}
+    count_rows=[];money_rows=[]
+    for cohort in cohorts:
+        day=cohort["day"];network=cohort["network"];base=network["baseline"]
+        if set(base["currency_summary"])!={"GBP"} or set(network["network_by_currency"])!={"GBP"}:
+            raise ValueError("Frozen GBP-only assessment requires exactly GBP")
+        g=network["network_by_currency"]["GBP"];b=base["currency_summary"]["GBP"]
+        reasons=g["allocation_reason_value"];counts=network["supplier_resolution_counts"]
+        resolved="single_supplier_identifier_resolved"
+        count_rows.append(row(day+" / all awards",base["included_awards"],sum(counts.values())))
+        count_rows.append(row(day+" / unallocated awards",base["quality_flags"].get("unallocated_supplier_award",0),
+                              sum(v for k,v in counts.items() if k!=resolved)))
+        money_rows.append(row(day+" / award value",pence(b["observed_award_value"]),sum(pence(v) for v in reasons.values())))
+        money_rows.append(row(day+" / allocated value",pence(b["allocated_single_supplier_value"]),pence(reasons.get(resolved,"0"))))
+        money_rows.append(row(day+" / graph baseline",pence(b["observed_award_value"]),pence(g["observed_value"])))
+        money_rows.append(row(day+" / graph allocation",pence(b["allocated_single_supplier_value"]),pence(g["supplier_allocated_value"])))
+        if not pence(g["both_identified_value"])<=pence(g["supplier_allocated_value"])<=pence(g["observed_value"]):
+            raise ValueError("Nested graph coverage mismatch")
+    return count_rows,money_rows
