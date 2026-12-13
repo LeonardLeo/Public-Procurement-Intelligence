@@ -1,5 +1,5 @@
 import unittest,json
-from procurement.source import acquire,checked_url,BASE,first_url,schema_inventory
+from procurement.source import acquire,checked_url,BASE,first_url,schema_inventory,decode_package,MIN_REQUEST_INTERVAL
 def fake(doc):
     return doc,json.dumps(doc).encode()
 class SourceTests(unittest.TestCase):
@@ -23,4 +23,23 @@ class SourceTests(unittest.TestCase):
     def test_schema_counts_no_names(self):
         d=schema_inventory([{"releases":[{"buyer":{"name":"Private fixture"},"tag":["award"],"awards":[{"status":"active","value":{"currency":"GBP"}}]}]}])
         self.assertEqual(d["award_statuses"],{"active":1});self.assertNotIn("Private fixture",json.dumps(d))
+    def test_strict_package_decoding(self):
+        for raw in (b'{"releases":[],"releases":[]}',b'{"releases":[NaN]}',b'{"releases":[Infinity]}',b'[]'):
+            with self.assertRaises(ValueError):decode_package(raw)
+    def test_malformed_next_rejected(self):
+        for link in (0,False,[],{},""," "):
+            with self.assertRaises(ValueError):
+                acquire("2024-06-03",fetch=lambda _:fake({"releases":[],"links":{"next":link}}))
+    def test_live_fetch_spacing_and_throttle_stop(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        calls=[];pauses=[]
+        def request(url):
+            calls.append(url)
+            if len(calls)==1:return fake({"releases":[],"links":{"next":BASE+"?cursor=next"}})
+            raise HTTPError(url,429,"",{},None)
+        with patch("procurement.source.request_page",request):
+            with self.assertRaises(HTTPError):acquire("2024-06-03",pause=pauses.append)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(pauses,[MIN_REQUEST_INTERVAL])
 if __name__=="__main__":unittest.main()
