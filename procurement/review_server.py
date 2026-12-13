@@ -3,7 +3,8 @@ import argparse,hashlib,json,re
 from pathlib import Path
 from collections import defaultdict
 from decimal import Decimal
-from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler
+from .http_boundary import LocalServer,allowed_request
 from .core import identifier,instant,money
 from .server import STATIC
 from .source import unique_pairs,invalid_constant
@@ -82,8 +83,7 @@ def make_review_server(path,port=8001):
     files={"/":("review.html","text/html; charset=utf-8"),"/app.css":("app.css","text/css; charset=utf-8"),"/review.css":("review.css","text/css; charset=utf-8"),"/review.js":("review.js","text/javascript; charset=utf-8")}
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            allowed={"127.0.0.1:"+str(self.server.server_port),"localhost:"+str(self.server.server_port)}
-            if len(self.headers.get_all("Host",[]))!=1 or self.headers.get("Host") not in allowed or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
+            if not allowed_request(self):
                 self.send_error(403);return
             if self.path=="/api/ledger":body,kind=data,"application/json"
             elif self.path in files:
@@ -96,7 +96,7 @@ def make_review_server(path,port=8001):
             self.send_header("Referrer-Policy","no-referrer");self.send_header("Cross-Origin-Resource-Policy","same-origin")
             self.end_headers();self.wfile.write(body)
         def log_message(self,*args):pass
-    return ThreadingHTTPServer(("127.0.0.1",port),Handler)
+    return LocalServer(("127.0.0.1",port),Handler)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("ledger",type=Path);a=p.parse_args()
