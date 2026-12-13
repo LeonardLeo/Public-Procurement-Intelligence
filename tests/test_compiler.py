@@ -56,3 +56,9 @@ class CompilerTests(unittest.TestCase):
         self.assertEqual(d["tender"]["title"],"b")
         v=version_process([a,b],SCHEMA,a["date"],reviewed_equal_date_order=True)
         self.assertEqual([x["value"] for x in v["tender"]["title"]],["a","b"])
+
+    def test_literal_arrays_validate_nested_fields_and_types(self):
+        for fields in ({"whole":[{"id":1,"amount":"bad"}]},{"whole":[{"id":1,"unknown":True}]},{"tender":{"methods":[123]}}):
+            with self.assertRaises(ValueError):merge(r(1,**fields))
+    def test_empty_package_still_checks_cutoff(self):
+        with self.assertRaises(ValueError):compile_packages([],SCHEMA,"2024-01-01")

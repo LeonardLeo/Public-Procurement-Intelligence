@@ -1,6 +1,5 @@
 """Loopback-only, read-only aggregate evidence viewer."""
-from http.server import BaseHTTPRequestHandler
-from .http_boundary import LocalServer,allowed_request
+from .http_boundary import LocalServer,LocalHandler,allowed_request
 from pathlib import Path
 import json
 from .competition_demo import report as competition_demo
@@ -11,7 +10,7 @@ STATIC=ROOT/"procurement"/"web"
 EVIDENCE=ROOT/"docs"/"evidence"
 FILES={"/":(STATIC/"index.html","text/html; charset=utf-8"),"/app.css":(STATIC/"app.css","text/css; charset=utf-8"),"/app.js":(STATIC/"app.js","text/javascript; charset=utf-8"),"/competition.js":(STATIC/"competition.js","text/javascript; charset=utf-8"),"/lifecycle.js":(STATIC/"lifecycle.js","text/javascript; charset=utf-8"),
        "/api/initial":(EVIDENCE/"initial-source-probe.json","application/json"),"/api/history":(EVIDENCE/"record-history.json","application/json"),"/api/cohorts":(EVIDENCE/"cohort-network.json","application/json"),"/api/reference":(EVIDENCE/"reference-merge.json","application/json"),"/api/identity-recovered":(EVIDENCE/"identity-diagnostics-recovered.json","application/json")}
-class Handler(BaseHTTPRequestHandler):
+class Handler(LocalHandler):
     def do_GET(self):
         if not allowed_request(self):
             self.send_error(403);return
@@ -29,11 +28,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type",content_type)
         self.send_header("Content-Length",str(len(data)))
-        self.send_header("Content-Security-Policy","default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
-        self.send_header("X-Content-Type-Options","nosniff")
-        self.send_header("Cache-Control","no-store")
-        self.send_header("Referrer-Policy","no-referrer")
-        self.send_header("Cross-Origin-Resource-Policy","same-origin")
         self.end_headers();self.wfile.write(data)
     def log_message(self,*args):pass
 def make_server(port=8000):

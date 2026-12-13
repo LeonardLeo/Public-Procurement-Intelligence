@@ -54,3 +54,7 @@ The owner accepted the recommended Bounded Research Edition. This is an explicit
 ## Reopened technical workstreams
 
 Following owner direction, develop core schema-driven compilation, conditional future attribution modelling and tool-assisted security assessment rather than deferring them wholesale. The bounded historical scope and source pause remain. See REOPENED_RESEARCH.md. The previous provisional 18.05 is withdrawn; working score 16.50/20. Consolidated verification of the new batch is required; no empirical prediction or publisher-specific conformance claimed.
+
+## Technical follow-up
+
+Run 49174071786 passed all four jobs and published captures. Working assessment 17.50/20. The next batch strengthens schema validation, tender-time prediction eligibility and independent metric calculation, and actively tests both loopback viewers under concurrent reads and saturation. No source pause or evidence freeze change. See REOPENED_RESEARCH.md. Reassess only after consolidated verification; external source, independent security and screen-reader review remain open.

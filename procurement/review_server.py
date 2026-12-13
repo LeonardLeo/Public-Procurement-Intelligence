@@ -3,8 +3,7 @@ import argparse,hashlib,json,re
 from pathlib import Path
 from collections import defaultdict
 from decimal import Decimal
-from http.server import BaseHTTPRequestHandler
-from .http_boundary import LocalServer,allowed_request
+from .http_boundary import LocalServer,LocalHandler,allowed_request
 from .core import identifier,instant,money
 from .server import STATIC
 from .source import strict_json
@@ -84,7 +83,7 @@ def load(path):
 def make_review_server(path,port=8001):
     data=load(path)
     files={"/":("review.html","text/html; charset=utf-8"),"/app.css":("app.css","text/css; charset=utf-8"),"/review.css":("review.css","text/css; charset=utf-8"),"/review.js":("review.js","text/javascript; charset=utf-8")}
-    class Handler(BaseHTTPRequestHandler):
+    class Handler(LocalHandler):
         def do_GET(self):
             if not allowed_request(self):
                 self.send_error(403);return
@@ -94,9 +93,6 @@ def make_review_server(path,port=8001):
             else:self.send_error(404);return
             self.send_response(200)
             self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)))
-            self.send_header("Content-Security-Policy","default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
-            self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff")
-            self.send_header("Referrer-Policy","no-referrer");self.send_header("Cross-Origin-Resource-Policy","same-origin")
             self.end_headers();self.wfile.write(body)
         def log_message(self,*args):pass
     return LocalServer(("127.0.0.1",port),Handler)

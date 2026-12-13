@@ -22,3 +22,17 @@ class PredictiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):partition([],SPLIT)
         rows,_=extract(fixture(),ASOF)
         with self.assertRaisesRegex(ValueError,"overlap"):partition(rows+[rows[0]],SPLIT)
+
+    def test_compiled_and_non_tender_snapshots_excluded(self):
+        p=fixture();p[0]["releases"][0]["tag"]=["compiled"]
+        p[0]["releases"][2]["tag"]=["tenderUpdate"]
+        _,excluded=extract(p,ASOF)
+        self.assertEqual(excluded["unknown_or_compiled_release_type"],1)
+        self.assertEqual(excluded["no_tender"],1)
+    def test_malformed_inventory_and_duplicate_award_keys(self):
+        p=fixture();p[0]["releases"][0]["date"]="invalid"
+        with self.assertRaisesRegex(ValueError,"Malformed release inventory"):extract(p,ASOF)
+        p=fixture();award=p[0]["releases"][1]["awards"][0]
+        p[0]["releases"][1]["awards"].append(dict(award))
+        _,excluded=extract(p,ASOF)
+        self.assertEqual(excluded["invalid_award_keys"],1)

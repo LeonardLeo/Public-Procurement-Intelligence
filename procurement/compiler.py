@@ -29,6 +29,25 @@ def keyed_array(schema,root):
     typ=item.get("type")
     return not schema.get("wholeListMerge",False) and (typ=="object" or isinstance(typ,list) and "object" in typ) and "id" in item.get("properties",{})
 
+def validate_value(value,schema,root,depth=0):
+    """Validate nested fields in literal arrays without requiring complete patches."""
+    if depth>MAX_DEPTH:raise ValueError("Validation depth exceeded")
+    field=resolve(schema,root)
+    if value is None:return
+    kinds=field.get("type",[])
+    kinds=[kinds] if isinstance(kinds,str) else kinds
+    actual=("object" if isinstance(value,dict) else "array" if isinstance(value,list) else "boolean" if type(value) is bool else "integer" if type(value) is int else "number" if type(value) is float else "string" if isinstance(value,str) else "invalid")
+    if actual=="invalid" or (kinds and actual not in kinds and not(actual=="integer" and "number" in kinds)):
+        raise ValueError("Inconsistent field type")
+    if isinstance(value,dict):
+        for key,v in value.items():
+            if key not in field.get("properties",{}):raise ValueError("Unknown schema field; extension schema required")
+            validate_value(v,field["properties"][key],root,depth+1)
+    elif isinstance(value,list):
+        item=field.get("items",{})
+        if not isinstance(item,dict):raise ValueError("Unsupported array schema")
+        for v in value:validate_value(v,item,root,depth+1)
+
 def merge(out,patch,schema,root,depth=0):
     if depth>MAX_DEPTH:raise ValueError("Merge depth exceeded")
     schema=resolve(schema,root)
@@ -64,6 +83,7 @@ def merge(out,patch,schema,root,depth=0):
                 merge(byid[ident],v,item,root,depth+1)
         elif isinstance(value,list):
             # Whole-list replacement, including an explicitly empty array.
+            validate_value(value,field,root,depth+1)
             out[key]=copy.deepcopy(value)
         else:out[key]=copy.deepcopy(value)
     return out
@@ -134,6 +154,7 @@ def version_process(releases,schema,as_of,*,reviewed_equal_date_order=False):
     return state
 
 def compile_packages(packages,schema,as_of,versioned=False):
+    cutoff=instant(as_of)
     grouped={};n=0
     for p in packages:
         if p.get("version")!="1.1" or p.get("extensions"):raise ValueError("Core OCDS 1.1 packages only; declared extensions unsupported")
@@ -141,7 +162,7 @@ def compile_packages(packages,schema,as_of,versioned=False):
             if not isinstance(r,dict) or not identifier(r.get("ocid")):raise ValueError("Invalid process")
             n+=1
             if n>MAX_RELEASES:raise ValueError("Release budget exceeded")
-            if instant(r.get("date"))<=instant(as_of):grouped.setdefault(r["ocid"],[]).append(r)
+            if instant(r.get("date"))<=cutoff:grouped.setdefault(r["ocid"],[]).append(r)
     records=[]
     for k,v in sorted(grouped.items()):
         record={"ocid":k,"compiledRelease":compile_process(v,schema,as_of)}
@@ -152,7 +173,7 @@ def compile_packages(packages,schema,as_of,versioned=False):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--schema",required=True,type=Path);p.add_argument("--as-of",required=True)
-    p.add_argument("--versioned",action="store_true");p.add_argument("--output",required=True,type=Path);p.add_argument("packages",nargs="+",type=Path)
+    p.add_argument("--validate-output",action="store_true",help="Validate compiled records with local Draft 4 schema (requires jsonschema)");p.add_argument("--versioned",action="store_true");p.add_argument("--output",required=True,type=Path);p.add_argument("packages",nargs="+",type=Path)
     a=p.parse_args()
     try:
         root=Path("runs").resolve();out=a.output.resolve()
@@ -162,13 +183,16 @@ def main():
         if len(raw)>MAX_BYTES:raise ValueError("Schema too large")
         schema=strict_json(raw);packages,manifest=read_local_packages(a.packages)
         records=compile_packages(packages,schema,a.as_of,versioned=a.versioned)
-        result={"kind":"local_unverified_core_compilation","as_of":a.as_of,"inputs":manifest,"records":records}
+        if a.validate_output:
+            from .schema_validation import validate_compiled
+            for record in records:validate_compiled(record["compiledRelease"],schema)
+        result={"schema_validation":"compiled_records_checked" if a.validate_output else "not_requested","kind":"local_unverified_core_compilation","as_of":a.as_of,"inputs":manifest,"records":records}
         data=json.dumps(result,allow_nan=False,indent=2)
         if len(data.encode())>128*1024*1024:raise ValueError("Output budget exceeded")
         out.parent.mkdir(parents=True,exist_ok=True)
         fd=os.open(out,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
         with os.fdopen(fd,"w",encoding="utf-8") as f:f.write(data)
-    except (OSError,ValueError,TypeError,KeyError,RecursionError,OverflowError):
+    except (OSError,ValueError,TypeError,KeyError,RecursionError,OverflowError,ImportError):
         p.exit(2,"Compilation rejected: incompatible schema, release history or output.\n")
     print(json.dumps({"records_compiled":len(records),"private_output_written":True}))
 if __name__=="__main__":main()
