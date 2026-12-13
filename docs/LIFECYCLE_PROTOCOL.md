@@ -24,3 +24,7 @@ The existing local competition exporter now also returns a lifecycle aggregate, 
 ## Optional Xplora assessment
 
 Install xplora==0.1.0 and run python -m scripts.readiness_check. The separate CI workflow validates exact integer count identities and uniqueness on a fixed projection of synthetic lifecycle summaries and the five groups in the frozen record-history aggregate. These are declared arithmetic checks, not verification of source authenticity or data fitness. No changes are proposed or applied. Corrupted count, duplicated population and empty-table cases must be blocked. The frozen aggregate is not recomputed from raw records. The core has no Xplora dependency. BuildML is deferred: no predictive target or independently validated label exists.
+
+## Exact-pence extension
+
+The frozen three June cohorts use GBP only. The separate Xplora projection compares two count identities and four exact monetary identities per day (six count rows and twelve pence rows total): included awards against all supplier outcomes, unallocated awards against unresolved outcomes, observed and allocated values against reason partitions, and graph baseline/allocation values against the conservative engine. Require exact integral pence within the declared integer bound; do not round, convert currencies or sum across days. Independently check both-identified value is no greater than supplier-allocated value, which is no greater than observed value. No raw data was used. The expanded verification workflow is separate from the earlier verified count-only run.
