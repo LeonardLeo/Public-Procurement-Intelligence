@@ -27,6 +27,10 @@ try:
         page.locator("nav button[data-view=competition]").click()
         expect(page.locator("#competition-demo")).to_be_hidden()
         expect(page.locator("#competition-status")).to_contain_text("unavailable")
+        assert page.locator("#historical-presence tr").count()==3
+        for i,expected in enumerate(("338 / 338","274 / 274","361 / 361")):
+            expect(page.locator("#historical-presence tr").nth(i)).to_contain_text(expected)
+        expect(page.locator("#historical-presence-note")).to_contain_text("not evidence")
         page.locator("#competition-demo-toggle").click()
         expect(page.locator("#competition-demo")).to_be_visible()
         expect(page.locator("#competition-demo .fiction-band")).to_contain_text("FICTIONAL DATA")
