@@ -1,7 +1,6 @@
 """Loopback-only, read-only aggregate evidence viewer."""
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from pathlib import Path
-from urllib.parse import urlsplit
 import json
 from .competition_demo import report as competition_demo
 from .lifecycle_demo import report as lifecycle_demo
@@ -13,17 +12,18 @@ FILES={"/":(STATIC/"index.html","text/html; charset=utf-8"),"/app.css":(STATIC/"
        "/api/initial":(EVIDENCE/"initial-source-probe.json","application/json"),"/api/history":(EVIDENCE/"record-history.json","application/json"),"/api/cohorts":(EVIDENCE/"cohort-network.json","application/json"),"/api/reference":(EVIDENCE/"reference-merge.json","application/json"),"/api/identity-recovered":(EVIDENCE/"identity-diagnostics-recovered.json","application/json")}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.headers.get("Host","").split(":")[0] not in ("localhost","127.0.0.1"):
+        allowed={"localhost:"+str(self.server.server_port),"127.0.0.1:"+str(self.server.server_port)}
+        if len(self.headers.get_all("Host",[]))!=1 or self.headers.get("Host") not in allowed or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
+
             self.send_error(403);return
-        u=urlsplit(self.path)
-        if u.query or u.fragment or (u.path not in FILES and u.path not in DEMOS):
+        if self.path not in FILES and self.path not in DEMOS:
             self.send_error(404);return
         try:
-            if u.path in DEMOS:
+            if self.path in DEMOS:
                 content_type="application/json"
-                data=json.dumps(DEMOS[u.path](),allow_nan=False).encode()
+                data=json.dumps(DEMOS[self.path](),allow_nan=False).encode()
             else:
-                p,content_type=FILES[u.path]
+                p,content_type=FILES[self.path]
                 with p.open("rb") as src:data=src.read(4*1024*1024+1)
             if len(data)>4*1024*1024:raise ValueError()
         except (OSError,ValueError):self.send_error(503);return
@@ -33,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy","default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("Cache-Control","no-store")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("Cross-Origin-Resource-Policy","same-origin")
         self.end_headers();self.wfile.write(data)
     def log_message(self,*args):pass
 def make_server(port=8000):
