@@ -1,5 +1,5 @@
 name: Publish aggregate-only research screenshots
-# Phase 7: capture the hardened and accessibility-reviewed research viewer.
+# Phase 8: verify frozen evidence, native keyboard operation and capture integrity.
 on:
   push:
     branches: ["portfolio/procurement-research"]
@@ -21,6 +21,7 @@ jobs:
       - run: python scripts/browser_check.py
       - run: python scripts/browser_review.py
       - run: python scripts/capture_manifest.py
+      - run: python -m unittest discover -s tests -p test_provenance.py -v
       - run: |
           set -eu
           git fetch origin portfolio/procurement-research
