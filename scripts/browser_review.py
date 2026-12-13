@@ -15,6 +15,7 @@ try:
         p.on("pageerror",lambda e:errors.append(str(e)))
         p.on("request",lambda r:external.append(r.url) if not r.url.startswith("http://127.0.0.1:8001/") else None)
         p.goto("http://127.0.0.1:8001/")
+        expect(p.locator("#ledger-kind")).to_contain_text("FICTIONAL FIXTURE")
         expect(p.locator("#result-count")).to_have_text("45 matching observations")
         assert p.locator(".queue-entry").count()==20
         p.locator("#next").click();expect(p.locator("#page")).to_have_text("2 / 3")

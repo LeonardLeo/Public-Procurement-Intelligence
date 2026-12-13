@@ -2,7 +2,7 @@
 
 ## Decision
 
-Hold release against the existing master plan. The current workbench is useful as a bounded, offline research instrument, but the full empirical study and publisher-specific compilation remain incomplete. A narrower first release would need explicit owner approval to amend the scope; it must not be represented as completing the original plan.
+The owner approved the Bounded Research Edition on 13 December 2026. Assess the initial edition against [its approved scope](RELEASE_SCOPE.md), not the deferred research milestones. Release is still subject to the existing quality, independent review, licence and owner acceptance gates. The earlier review below is preserved as historical context; the current assessment follows it.
 
 ## Three preparatory review rounds
 
@@ -50,3 +50,20 @@ See [source recovery instructions](SOURCE_RECOVERY.md). Do not retry the service
 ## Manual review handoff
 
 Use a clean local checkout. Run both viewers as documented in the README. Test keyboard-only navigation and focus order, skip-link and visible focus, native scrolling in named table regions, zoom/reflow, and screen-reader announcements for view changes, selections and empty results. Record browser and assistive technology versions, state, expected/actual behaviour and failure evidence. Examine the outstanding axe-core targets from the consolidated artifact. Review the local server trust boundary, dependency integrity, data handling and provenance separately. The final reviewers must use the same verified commit and explicitly record their findings before owner acceptance.
+
+## Current bounded-edition assessment — 13 December 2026
+
+The consolidated run 49171900504 completed successfully for commit 14695bc182641f784328da8c6d1877eeccf0c8f3; the publication job produced the sixteen-capture manifest in commit d2f42b864f7a90d0741b7fcbb9f155e2ec267e49. 138 regression tests, two integration checks, 32 responsive browser checks, native keyboard navigation, provenance verification and 20 axe-core checks passed. Three axe incomplete colour-contrast results remain: mobile network, competition and fictional competition horizontally clipped table cells. A separate CSS contrast calculation gives 14.99:1 for #26251f on #fffcf5 and 6.58:1 for #655a4a on #fffcf5. Both exceed the 4.5:1 threshold; an additional computed-style browser assertion is included in the scope-alignment batch and awaits execution. Manual screen-reader testing remains outstanding.
+
+Reviewed the actual current overview desktop, competition mobile, network desktop, lifecycle mobile and local review desktop captures. The historical field-presence table is now visible, with a scroll affordance; the opt-in fictional lifecycle remains visibly separate. The local fixture needed an explicit in-interface fictional label rather than relying on its filename; that correction is included in this batch. The approved bounded scope is fully documented but the latest changes await verification and independent review.
+
+| Dimension | Provisional bounded-edition score /4 | Basis |
+| --- | ---: | --- |
+| Analytical depth | 3.65 | Three empirical cohorts, bounded history comparison, exact attribution and sensitivity, 77 separate aggregate assertions; original raw inputs unavailable |
+| Engineering | 3.65 | 138 verified regressions, both integration gates, local boundary and provenance tests; independent security review pending |
+| Practical usefulness | 3.55 | Offline empirical viewer and usable local evidence desk; detailed competition remains demonstration only |
+| Visual design and accessibility | 3.50 | Distinctive editorial design, 32 viewport checks, native keyboard operation and 20 axe checks; remaining manual accessibility review |
+| Documentation | 3.70 | Clear quick start, evidence provenance, protocols, recovery and explicit edition scope; licence pending |
+| Total | 18.05 | Provisional assessment of the previously verified implementation against the newly approved scope, not final independent acceptance |
+
+The 18/20 threshold is unchanged. This provisional assessment does not award credit for new unexecuted tests or establish final release approval. Remaining initial-edition gates: consolidated verification of scope/label/contrast changes, independent security and accessibility review, final owner acceptance and software licensing. Wider research is deferred, not completed. Do not merge main or tag a release yet.

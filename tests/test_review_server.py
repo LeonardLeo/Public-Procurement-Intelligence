@@ -36,3 +36,11 @@ class ReviewProjectionTests(unittest.TestCase):
         d["observations"][0]["supplier_allocated"]=False
         d["observations"][0]["review_reasons"].append("multiple_supplier_entries")
         with self.assertRaisesRegex(ValueError,"Allocated value"):project(d)
+
+    def test_evidence_kind_explicit_and_unverified_default(self):
+        d=self.fixture()
+        self.assertEqual(project(d)["evidence_kind"],"local_unverified")
+        d["evidence_kind"]="fictional_fixture"
+        self.assertEqual(project(d)["evidence_kind"],"fictional_fixture")
+        d["evidence_kind"]="verified_historical"
+        with self.assertRaisesRegex(ValueError,"Unknown evidence kind"):project(d)

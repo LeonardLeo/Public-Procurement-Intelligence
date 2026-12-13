@@ -30,4 +30,4 @@ The same procedure supports 4 and 5 June. The frozen cohort manifests give the e
 
 Original record histories, if separately available, must be validated through a source-specific record-history comparison and explicit version/extension review before claiming full compilation. Do not treat a search release package as a complete record.
 
-If recovery is impossible, a bounded research release can be proposed for owner approval, with wider study and full compiler explicitly excluded from that release. The current master plan is unchanged until such approval.
+The owner approved the Bounded Research Edition on 13 December 2026. Wider study and full compilation are deferred to future research; this protocol remains the recovery path for those milestones. The approval does not authorise renewed source access or publication of local inputs.

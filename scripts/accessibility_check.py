@@ -16,7 +16,21 @@ def audit(page,axe,results,state,width):
     page.set_viewport_size({"width":width,"height":1000})
     page.add_script_tag(content=axe)
     report=page.evaluate("""async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})""")
-    results.append({"state":state,"width":width,"passes":len(report["passes"]),
+    contrast=None
+    if width==390 and state in ("network","competition","fictional-competition"):
+        contrast=page.locator(".view:not([hidden]) .competition-panel table th, .view:not([hidden]) .competition-panel table td").evaluate_all("""cells=>{
+            const rgb=s=>{const m=s.match(/^rgb\\((\\d+),\\s*(\\d+),\\s*(\\d+)\\)$/);return m?m.slice(1).map(Number):null};
+            const L=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+            let min=Infinity,n=0;
+            for(const cell of cells){if(!cell.getClientRects().length)continue;let fg=rgb(getComputedStyle(cell).color),bg=null;
+                for(let e=cell;e&&!bg;e=e.parentElement)bg=rgb(getComputedStyle(e).backgroundColor);
+                if(!fg||!bg)throw Error("Unresolved table colour");
+                const a=L(fg),b=L(bg);min=Math.min(min,(Math.max(a,b)+.05)/(Math.min(a,b)+.05));n++;
+            }return {cells:n,minimum_ratio:min};
+        }""")
+        assert contrast["cells"]>0 and contrast["minimum_ratio"]>=4.5,contrast
+        print("Computed mobile table contrast:",state,contrast)
+    results.append({"state":state,"width":width,"passes":len(report["passes"]),"computed_table_contrast":contrast,
         "incomplete":[{"id":r["id"],"nodes":len(r["nodes"]),"targets":[n["target"] for n in r["nodes"]]} for r in report["incomplete"]],
         "violations":[{"id":r["id"],"impact":r["impact"],"targets":[n["target"] for n in r["nodes"]]} for r in report["violations"]]})
 

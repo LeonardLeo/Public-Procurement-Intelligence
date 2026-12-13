@@ -10,4 +10,6 @@ for i in range(45):
     rows.append({"ocid":key,"id":f"{key}-tender","date":"2024-06-01T12:00:00Z","tag":["tender"]})
     rows.append({"ocid":key,"id":f"{key}-award","date":"2024-06-03T12:00:00Z","tag":["award"],"buyer":buyer,"awards":[{"id":f"fixture-award-{i:03}","status":"active","value":{"amount":1000+i*100,"currency":currency},"suppliers":suppliers}]})
 p=Path("runs/synthetic-review.json");p.parent.mkdir(exist_ok=True)
-p.write_text(json.dumps(build_ledger([{"releases":rows}],"2024-06-03T23:59:59Z"),indent=2))
+doc=build_ledger([{"releases":rows}],"2024-06-03T23:59:59Z")
+doc["evidence_kind"]="fictional_fixture"
+p.write_text(json.dumps(doc,indent=2))

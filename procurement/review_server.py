@@ -26,6 +26,8 @@ def digest(v):
 def project(doc):
     """Strict projection; extra fields are never sent to the browser."""
     if not isinstance(doc,dict) or doc.get("schema")!=1:raise ValueError("Unknown ledger schema")
+    kind=doc.get("evidence_kind","local_unverified")
+    if kind not in ("local_unverified","fictional_fixture"):raise ValueError("Unknown evidence kind")
     cutoff=instant(doc["cutoff"])
     histories=doc["histories"];observations=doc["observations"]
     if not isinstance(histories,dict) or not isinstance(observations,list) or len(observations)>MAX_AWARDS or len(histories)>MAX_RELEASES:raise ValueError("Ledger exceeds limits")
@@ -68,7 +70,7 @@ def project(doc):
     for c,v in totals.items():
         if Decimal(base["currency_summary"][c]["observed_award_value"])!=v:raise ValueError("Financial reconciliation failure")
         if Decimal(base["currency_summary"][c]["allocated_single_supplier_value"])!=allocated_totals[c]:raise ValueError("Allocated value reconciliation failure")
-    return {"cutoff":cutoff.isoformat(),"observations":awards,"histories":projected,"summary":{"included_awards":len(awards),"observed_processes":len(projected),"release_count":n,"currency_totals":{c:str(v) for c,v in totals.items()}}}
+    return {"evidence_kind":kind,"cutoff":cutoff.isoformat(),"observations":awards,"histories":projected,"summary":{"included_awards":len(awards),"observed_processes":len(projected),"release_count":n,"currency_totals":{c:str(v) for c,v in totals.items()}}}
 
 def load(path):
     root=Path("runs").resolve();p=path.resolve()

@@ -4,7 +4,7 @@ An offline research workbench for examining published UK procurement notices, tr
 
 ![Research overview: frozen historical evidence, captured in Chromium](docs/screenshots/overview-1440.png)
 
-**Status:** development branch, not yet released. The empirical study covers three observed search windows and a bounded record-history sample. The wider twelve-window study is incomplete.
+**Bounded Research Edition — release candidate.** The empirical study covers three observed search windows and a bounded record-history sample. The wider twelve-window study, additional empirical competition/lifecycle analysis and full publisher-specific compilation are deferred research. See [approved edition scope](docs/RELEASE_SCOPE.md). Not yet released.
 
 ## Start locally
 
@@ -24,7 +24,7 @@ python -m scripts.review_fixture
 python -m procurement.review_server runs/synthetic-review.json
 ```
 
-Open http://127.0.0.1:8001. This example is fictional, not a historical finding. Neither viewer is an authenticated network service; keep both on loopback.
+Open http://127.0.0.1:8001. The evidence desk identifies this example as fictional; locally supplied ledgers are labelled unverified. Neither constitutes a historical finding without further verification. Neither viewer is an authenticated network service; keep both on loopback.
 
 ## What the research establishes
 
