@@ -1,0 +1,24 @@
+name: Optional Xplora aggregate readiness verification
+on:
+  push:
+    branches: ["portfolio/procurement-research"]
+    paths: ["procurement/readiness.py","procurement/lifecycle.py","scripts/readiness_check.py",".github/workflows/readiness.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install xplora==0.1.0
+      - run: python -m scripts.readiness_check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xplora-readiness-check
+          path: runs/readiness-check.json
+          if-no-files-found: error
