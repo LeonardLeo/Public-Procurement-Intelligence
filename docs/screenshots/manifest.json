@@ -1,7 +1,7 @@
 {
-  "source_commit": "47ba2cc9cf9630dbf1e1d921d99e39a7ec18f0bf",
-  "workflow_run": "49169956085",
-  "mode": "verified historical aggregates, unavailable historical competition view and explicitly synthetic demonstrations",
+  "source_commit": "14695bc182641f784328da8c6d1877eeccf0c8f3",
+  "workflow_run": "49171900504",
+  "mode": "verified historical aggregates, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
   "captures": [
     {
       "file": "overview-390.png",
@@ -61,37 +61,37 @@
     },
     {
       "file": "competition-390.png",
-      "sha256": "40855cc5ad6621c453f2d6115d6742e227e257d873fec72005e0a0c4f148a8ef",
+      "sha256": "d8f5c69d5f077e94fb488aef1ebcd175f2dd209b5c5d50fe4389bd6c7a93911e",
       "width": 390,
-      "height": 1302,
-      "mode": "historical aggregate unavailable"
+      "height": 1793,
+      "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-1440.png",
-      "sha256": "2371e2c6d8d77567479e09462d10fcf70821f25da9f55e31830a572f6bd46d29",
+      "sha256": "044cc91c54f5fd9a90ef502dab7dc0aba23a3046c54ee53fc2b2e756c92675e6",
       "width": 1440,
-      "height": 1000,
-      "mode": "historical aggregate unavailable"
+      "height": 1336,
+      "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-demo-390.png",
-      "sha256": "0620bddf5ce58c0b31388fd42d544511d2f11b366074405fa7a4b102c5f8708f",
+      "sha256": "0f16bb347a5912d7b2bc4ebef38f7a7ce7f17071c9282cf2a070f9874f0dcfd8",
       "width": 390,
-      "height": 3689,
+      "height": 4180,
       "mode": "fictional competition demonstration"
     },
     {
       "file": "competition-demo-1440.png",
-      "sha256": "13642dea0a647ad45402d03dbcc0edf3cad5a836ee0d319456da5d5a87e6126f",
+      "sha256": "8be1f2743458e93bb102381dfcffea2a948a6ff80a02f1c90b7bfd18efc3a210",
       "width": 1440,
-      "height": 2738,
+      "height": 3162,
       "mode": "fictional competition demonstration"
     },
     {
       "file": "lifecycle-demo-390.png",
-      "sha256": "73faadf7082b8f0b6115e08e8847f1839c41f4cc4fabf66052386dd8e37054ed",
+      "sha256": "cdd6c3963d663361395eef97ca1bbfe9940c572e88e66c16b430c9e60e8b9074",
       "width": 390,
-      "height": 4597,
+      "height": 4561,
       "mode": "fictional lifecycle demonstration"
     },
     {
