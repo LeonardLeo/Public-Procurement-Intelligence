@@ -1,6 +1,6 @@
 {
-  "source_commit": "c8f1c4bcdafc25e5eff05b49c4fc43ae7bd3b4fc",
-  "workflow_run": "49177067594",
+  "source_commit": "664bbfbb0e3f44d97590a164fddfe9a0a0546b3c",
+  "workflow_run": "49218719902",
   "mode": "verified historical aggregates, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
   "captures": [
     {
