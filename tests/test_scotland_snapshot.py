@@ -38,3 +38,30 @@ class ScottishSnapshotTests(unittest.TestCase):
         self.assertEqual(Decimal(d["reported_gbp_sum"])-Decimal(d["largest_reported_gbp_value"]),Decimal(d["reported_gbp_sum_excluding_largest"]))
         self.assertEqual(d["quality"]["missing_or_invalid_gbp_value"]+d["reported_gbp_values"],d["notice_count"])
         self.assertEqual(d["predictive_labelled_processes"],0)
+
+    def test_separate_revalidation_paths(self):
+        from scripts.revalidate_scotland import verify
+        raw=json.dumps(self.fixture()).encode()
+        expected=json.dumps(profile(raw)).encode()
+        d=verify(raw,expected)
+        self.assertEqual(d["reported_gbp_pence"],1234)
+        self.assertEqual(d["labelled_processes"],0)
+        self.assertEqual(d["excluded_processes"],{"immature_horizon":2})
+        self.assertTrue(all(d["checks"].values()))
+        self.assertNotIn("PRIVATE_SENTINEL",json.dumps(d))
+        changed=bytearray(raw);changed.extend(b" ")
+        with self.assertRaisesRegex(ValueError,"does not match"):verify(bytes(changed),expected)
+
+    def test_real_snapshot_revalidation_record_matches_preserved_profile(self):
+        import hashlib
+        p=Path("docs/research/scotland-tender-snapshot-2026-12-14.json")
+        expected=json.loads(p.read_text())
+        d=json.loads(Path("docs/research/scotland-snapshot-revalidation-2026-12-18.json").read_text())
+        self.assertEqual(d["committed_profile_sha256"],hashlib.sha256(p.read_bytes()).hexdigest())
+        self.assertEqual(d["source_sha256"],expected["sha256"])
+        self.assertEqual(d["source_bytes"],expected["bytes"])
+        self.assertEqual(d["release_count"],expected["notice_count"])
+        self.assertEqual(d["reported_gbp_pence"],int(Decimal(expected["reported_gbp_sum"])*100))
+        self.assertEqual(d["gbp_reported_count"],expected["reported_gbp_values"])
+        self.assertEqual(d["excluded_processes"],{"immature_horizon":32})
+        self.assertEqual(d["labelled_processes"],0)

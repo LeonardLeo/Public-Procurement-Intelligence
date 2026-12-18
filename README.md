@@ -130,3 +130,15 @@ python -m procurement.research --as-of 2025-01-01T00:00:00Z --split 2024-07-01T0
 Accept embedded record histories or release packages. Reports sample eligibility and exclusions before training. Use `--schema runs/release-schema.json` to compare supplied compiled/versioned references without exporting raw diffs; `--evaluate` runs the fixed model only on eligible inputs. See [empirical validation handoff](docs/EMPIRICAL_VALIDATION.md). The source pause remains in place.
 
 For compilation comparison alone, omit `--split` and supply `--schema` and a local record package. The schema fingerprint is recorded. For a verified fictional CLI walkthrough, install BuildML and the optional JSON Schema format dependencies above, then run `python -m scripts.local_workflow_check`. It creates temporary local fixtures and removes them afterwards; the aggregate integration report stays in runs. It exercises compilation, preflight, model evaluation and both analytics/ledger commands without contacting a procurement source.
+
+### Scottish tender snapshot and historical cohort intake
+
+The owner-supplied 14 December 2026 Scottish export contains 32 distinct tender-only releases. It is separate from the frozen Contracts Finder viewer and contains no observed predictive outcomes. See the [Scottish snapshot analysis](docs/research/SCOTTISH_TENDER_SNAPSHOT.md) and [original-file revalidation](docs/research/scotland-snapshot-revalidation-2026-12-18.json).
+
+If you have the exact original export, revalidate it offline:
+
+```sh
+python -m scripts.revalidate_scotland "runs/Notices 2026-12-14.json"
+```
+
+For the planned two-year historical study, the [January cohort intake protocol](docs/research/HISTORICAL_COHORT_INTAKE.md) shows the ten input slots and a complete command. The intake checks exact OCID matching, source profile consistency, publication months, separate 90-day observation cutoffs and temporal partition support. It does not train a model or establish complete publication coverage. The historical exports are still required.

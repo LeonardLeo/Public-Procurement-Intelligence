@@ -14,6 +14,8 @@ HORIZON=timedelta(days=90)
 MIN_PARTITION=30
 MIN_PER_CLASS=10
 POST_TENDER=frozenset(("award","awardUpdate","awardCancellation","contract","contractUpdate","contractAmendment","implementation","implementationUpdate","contractTermination"))
+TENDER_CHANGES=frozenset(("tenderUpdate","tenderAmendment","tenderCancellation"))
+AWARD_TAGS=frozenset(("award","awardUpdate","awardCancellation"))
 TAGS=frozenset(("planning","planningUpdate","tender","tenderUpdate","tenderAmendment","tenderCancellation","award","awardUpdate","awardCancellation","contract","contractUpdate","contractAmendment","implementation","implementationUpdate","contractTermination"))
 
 def extract(packages,as_of):
@@ -24,15 +26,19 @@ def extract(packages,as_of):
     rows=[];excluded=Counter()
     if inventory.get('quarantined_processes',0):excluded['conflicting_release_process']=inventory['quarantined_processes']
     for key,history in sorted(grouped.items()):
-        if any(not isinstance(r.get('tag'),list) or not r['tag'] or not all(isinstance(x,str) and x in TAGS for x in r['tag']) for _,r in history):
+        if any(not isinstance(r.get('tag'),list) or not r['tag'] or not all(isinstance(x,str) and x in TAGS for x in r['tag']) or len(set(r['tag']))!=len(r['tag']) for _,r in history):
             excluded['unknown_or_compiled_release_type']+=1;continue
         tenders=[(t,r) for t,r in history if 'tender' in r['tag'] and isinstance(r.get('tender'),dict)]
         if not tenders:excluded["no_tender"]+=1;continue
         start,r=tenders[0]
         if sum(t==start for t,_ in history)!=1 or any(t<=start and ("awards" in a or POST_TENDER.intersection(a["tag"]) or "contracts" in a) for t,a in history):
             excluded["ambiguous_or_award_already_observed"]+=1;continue
+        if any(t<=start and TENDER_CHANGES.intersection(a["tag"]) for t,a in history):
+            excluded["prior_or_simultaneous_tender_revision"]+=1;continue
         if start+HORIZON>cutoff:excluded["immature_horizon"]+=1;continue
         follow=[(t,a) for t,a in history if start<t<=start+HORIZON and "awards" in a]
+        if any(not AWARD_TAGS.intersection(a["tag"]) for _,a in follow):
+            excluded["award_object_without_award_stage"]+=1;continue
         if any(not isinstance(a["awards"],list) or any(not isinstance(x,dict) for x in a["awards"]) for _,a in follow):
             excluded["invalid_followup"]+=1;continue
         if any(any(not identifier(x.get('id')) for x in a['awards']) or len({x['id'] for x in a['awards']})!=len(a['awards']) for _,a in follow):

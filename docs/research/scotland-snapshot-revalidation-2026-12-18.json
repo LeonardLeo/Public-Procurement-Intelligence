@@ -1,0 +1,21 @@
+{
+  "kind": "local_scottish_snapshot_revalidation",
+  "source_sha256": "ef30871b93fd4de751074884c580928d15902298f1f890e114a012e0e05e98bf",
+  "committed_profile_sha256": "d23ef2e344b1562ab404fa8de6bf13f4ed8f5fb7dd9ba570556ef53bd3ea95b4",
+  "source_bytes": 313521,
+  "checks": {
+    "exact_profile_match": true,
+    "independent_integer_pence_reconciliation": true,
+    "generic_inventory_reconciliation": true,
+    "predictive_exclusion_reconciliation": true
+  },
+  "release_count": 32,
+  "gbp_reported_count": 19,
+  "reported_gbp_pence": 84893500000,
+  "largest_reported_gbp_pence": 70800000000,
+  "labelled_processes": 0,
+  "excluded_processes": {
+    "immature_horizon": 32
+  },
+  "scope": "Local original-file comparison only. Not schema certification, publisher authentication, source coverage, actual spending or model performance. Raw data and identifiers are not included."
+}
