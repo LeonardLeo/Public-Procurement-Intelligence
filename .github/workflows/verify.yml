@@ -1,0 +1,127 @@
+name: Procurement numerical contracts
+on:
+  push:
+    branches: ["portfolio/procurement-research"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install 'jsonschema[format-nongpl]==4.25.1'
+      - run: python -m unittest discover -s tests -v
+      - run: python -O -m unittest discover -s tests -v
+      - run: python -m pip install xplora==0.1.0 xplora-automated-eda==0.1.0 buildml==2.7.1 'jsonschema[format-nongpl]==4.25.1'
+      - run: python -m pip check
+      - run: python -m scripts.readiness_check
+      - run: python -m scripts.eda_profile_check
+      - run: python -m scripts.compiler_reference_check
+      - run: python -m scripts.schema_check
+      - run: python -m scripts.predictive_check
+      - run: python -m scripts.local_workflow_check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-integration-results
+          path: |
+            runs/readiness-check.json
+            runs/eda-profile-check.json
+            runs/compiler-reference.json
+            runs/predictive-check.json
+            runs/local-workflow-check.json
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_check.py
+      - run: python scripts/browser_review.py
+      - run: python -m scripts.accessibility_check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-accessibility-findings
+          path: runs/accessibility.json
+          if-no-files-found: warn
+      - run: python scripts/capture_manifest.py
+      - run: python -m unittest discover -s tests -p test_provenance.py -v
+      - run: git diff --exit-code -- docs/evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-research-captures
+          path: docs/screenshots/
+          if-no-files-found: error
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install bandit==1.8.6 pip-audit==2.9.0
+      - run: |
+          mkdir -p runs
+          bandit -r procurement -f json -o runs/bandit.json --exit-zero
+          python -m venv runs/audit-env
+          runs/audit-env/bin/python -m pip install xplora==0.1.0 xplora-automated-eda==0.1.0 buildml==2.7.1 'jsonschema[format-nongpl]==4.25.1'
+          runs/audit-env/bin/python -m pip freeze > runs/audit-requirements.txt
+          pip-audit -r runs/audit-requirements.txt --no-deps --disable-pip --format json --output runs/dependency-audit.json || test -s runs/dependency-audit.json
+          python -m scripts.security_audit
+      - run: python -m scripts.dynamic_security_check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-assessment
+          path: |
+            runs/bandit.json
+            runs/dependency-audit.json
+            runs/security-summary.json
+            runs/dynamic-security.json
+            runs/audit-requirements.txt
+          if-no-files-found: warn
+  publish:
+    needs: [tests, browser, security]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/portfolio/procurement-research'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-research-captures
+          path: docs/screenshots/
+      - run: python -m unittest discover -s tests -p test_provenance.py -v
+      - run: |
+          set -eu
+          git fetch origin portfolio/procurement-research
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record consolidated aggregate-only browser evidence"
+          git push origin HEAD:refs/heads/portfolio/procurement-research
