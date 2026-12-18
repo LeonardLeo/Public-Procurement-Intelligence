@@ -84,3 +84,5 @@ Separate explicit active contract observations from award status, require a uniq
 ## Stabilisation
 
 Contract adapter run 50396155439 succeeded. Historical intake now includes separate contract observation aggregates for each candidate cohort. Corrected Draft 4 traversal to visit schema positions rather than arbitrary annotation and property maps; four regressions cover the format property collision and nested restrictions. No source acquisition, model training or scope expansion. New verification required.
+
+Run 50400197462: browser and security passed; four new schema regressions failed because the optional schema dependency was installed after unittest discovery. Install the same pinned audited schema dependency before both unittest modes; remove unconditional predictive execution after failed prerequisites. No test assertions removed. Reverification required.
