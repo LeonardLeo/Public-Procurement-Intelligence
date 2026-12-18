@@ -13,6 +13,7 @@ from pathlib import Path
 from .core import canonical, identifier, instant, release_inventory
 from .predictive import extract, partition, HORIZON, TAGS, POST_TENDER
 from .source import MAX_BYTES, MAX_TOTAL, strict_json
+from .scottish_contracts import analyse_contracts
 
 YEARS = (2024, 2025)
 MONTHS = (1, 2, 3, 4)
@@ -138,6 +139,7 @@ def intake(slots):
             "award_only_processes": len(award_ids - candidates),
             "cross_cohort_tender_processes": len(candidates & overlapping),
             "exact_ocid_matches_after_cross_cohort_exclusion": len(kept & award_ids),
+            "observed_contracts": analyse_contracts(packages, as_of),
             "candidate_history_inventory": {
                 **{k: inventory.get(k, 0) for k in ("input_releases", "accepted_releases",
                      "exact_duplicate", "conflicting_release_keys", "quarantined_processes",

@@ -80,3 +80,7 @@ Run 49218719902 completed all four consolidated jobs and published the sixteen c
 ## Scottish contract observation adapter
 
 Separate explicit active contract observations from award status, require a unique same-release award link, withhold ambiguous contract keys and malformed histories, and reconcile currency-specific values without adding lots. Six regression cases added; consolidated verification required. No new empirical claim, source access, release scope change or model training.
+
+## Stabilisation
+
+Contract adapter run 50396155439 succeeded. Historical intake now includes separate contract observation aggregates for each candidate cohort. Corrected Draft 4 traversal to visit schema positions rather than arbitrary annotation and property maps; four regressions cover the format property collision and nested restrictions. No source acquisition, model training or scope expansion. New verification required.
