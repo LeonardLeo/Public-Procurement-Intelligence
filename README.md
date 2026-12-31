@@ -102,7 +102,7 @@ Published award observations are not government expenditure. Identity gaps do no
 
 [Master plan](docs/MASTER_PLAN.md) · [Network](docs/NETWORK_PROTOCOL.md) · [Concentration](docs/CONCENTRATION_PROTOCOL.md) · [Competition](docs/COMPETITION_PROTOCOL.md) · [Lifecycle](docs/LIFECYCLE_PROTOCOL.md) · [Financial projection](docs/FINANCIAL_PROJECTION_PROTOCOL.md)
 
-Source: [GOV.UK Open Contracting](https://www.gov.uk/government/publications/open-contracting). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable. Third-party data retains its own terms. Software licence pending owner approval.
+Source: [GOV.UK Open Contracting](https://www.gov.uk/government/publications/open-contracting). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable. Third-party data retains its own terms. Original project software is licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) for separate source-data and third-party terms.
 
 ## Reopened research tools
 
@@ -142,3 +142,7 @@ python -m scripts.revalidate_scotland "runs/Notices 2026-12-14.json"
 ```
 
 For the planned two-year historical study, the [January cohort intake protocol](docs/research/HISTORICAL_COHORT_INTAKE.md) shows the ten input slots and a complete command. The intake checks exact OCID matching, source profile consistency, publication months, separate 90-day observation cutoffs and temporal partition support. It does not train a model or establish complete publication coverage. The historical exports are still required.
+
+### Separate Scottish historical study
+
+Start the same loopback viewer and open http://127.0.0.1:8000/scottish. Choose year and award population independently. The viewer serves only the fingerprint-pinned aggregate, never raw input records. See [study protocol](docs/research/SCOTTISH_HISTORICAL_STUDY.md).

@@ -67,4 +67,23 @@ class ServerTests(unittest.TestCase):
     def test_literal_route_only(self):
         for path in ("/api/initial?","/api/initial#","http://localhost/api/initial","/api/%69nitial"):
             self.assertEqual(self.request(path)[0],404)
+    def test_scottish_aggregate_and_literal_boundaries(self):
+        import json
+        code,headers,body=self.request("/api/scottish-history")
+        self.assertEqual(code,200)
+        self.assertEqual(dict(headers)["Cache-Control"],"no-store")
+        self.assertEqual(json.loads(body)["publisher_study"],"scottish_declared_eu_extension")
+        for key in (b'"ocid"',b'"release_id"',b'"suppliers"',b'"parties"'):
+            self.assertNotIn(key,body)
+        for path in ("/api/scottish-history?year=2024","/api/scottish-history/","/docs/research/scottish-history-2024-2025.json","/private-input/"):
+            self.assertEqual(self.request(path)[0],404)
+        self.assertEqual(self.request("/api/scottish-history",extra={"Sec-Fetch-Site":"cross-site"})[0],403)
+        self.assertEqual(self.request("/scottish")[0],200)
+        self.assertEqual(self.request("/scottish.js")[0],200)
+
+    def test_scottish_tamper_fails_closed(self):
+        from unittest.mock import patch
+        with patch("procurement.server.SCOTTISH_SHA256","0"*64):
+            self.assertEqual(self.request("/api/scottish-history")[0],503)
+
 if __name__=="__main__":unittest.main()

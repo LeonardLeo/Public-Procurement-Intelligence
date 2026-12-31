@@ -19,9 +19,27 @@ def resolve(schema,root):
         if not isinstance(ref,str) or not ref.startswith("#/") or ref in visited:
             raise ValueError("Unsupported schema reference")
         visited.add(ref);schema=root
-        for segment in ref[2:].split("/"):
-            schema=schema[segment.replace("~1","/").replace("~0","~")]
-        if not isinstance(schema,dict):raise ValueError("Invalid schema reference")
+        # Only reviewed schema positions, never annotations or property maps.
+        parts=[segment.replace("~1","/").replace("~0","~") for segment in ref[2:].split("/")]
+        try:
+            while parts:
+                keyword=parts.pop(0)
+                if keyword in ("properties","patternProperties","definitions","dependencies"):
+                    schema=schema[keyword][parts.pop(0)]
+                elif keyword in ("items","additionalProperties","additionalItems","not"):
+                    schema=schema[keyword]
+                    if isinstance(schema,list):
+                        index=parts.pop(0)
+                        if not index.isdecimal() or str(int(index))!=index:raise ValueError("Invalid schema index")
+                        schema=schema[int(index)]
+                elif keyword in ("allOf","anyOf","oneOf"):
+                    index=parts.pop(0)
+                    if not index.isdecimal() or str(int(index))!=index:raise ValueError("Invalid schema index")
+                    schema=schema[keyword][int(index)]
+                else:raise ValueError("Reference outside schema positions")
+                if not isinstance(schema,dict):raise ValueError("Invalid schema reference")
+        except (KeyError,IndexError,TypeError) as exc:
+            raise ValueError("Invalid schema reference") from exc
     return schema
 
 def keyed_array(schema,root):
@@ -94,7 +112,7 @@ def ordered_history(releases,as_of,*,reviewed_equal_date_order=False):
     for r in releases:
         if not isinstance(r,dict):raise ValueError("Invalid release")
         ocid,rid=identifier(r.get("ocid")),identifier(r.get("id"))
-        if not ocid or not rid or not isinstance(r.get("tag"),list) or not r["tag"] or not all(isinstance(t,str) for t in r["tag"]) or "compiled" in r["tag"]:raise ValueError("Invalid release metadata")
+        if not ocid or not rid or not isinstance(r.get("tag"),list) or not r["tag"] or not all(isinstance(t,str) for t in r["tag"]) or len(set(r["tag"]))!=len(r["tag"]) or "compiled" in r["tag"]:raise ValueError("Invalid release metadata")
         if process is None:process=ocid
         if process!=ocid:raise ValueError("Mixed process history")
         date=instant(r.get("date"))

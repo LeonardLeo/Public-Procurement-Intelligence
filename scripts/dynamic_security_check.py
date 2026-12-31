@@ -62,10 +62,13 @@ def main():
         servers=[make_server(0),make_review_server(path,0)]
         threads=[threading.Thread(target=s.serve_forever,daemon=True) for s in servers]
         for t in threads:t.start()
-        try:results=[audit(s,v,f) for s,v,f in zip(servers,("/api/initial","/api/ledger"),("/api/ledger","/api/initial"))]
+        try:
+            results=[audit(s,v,f) for s,v,f in zip(servers,("/api/initial","/api/ledger"),("/api/ledger","/api/initial"))]
+            results.append(audit(servers[0],"/api/scottish-history","/api/ledger"))
+            
         finally:
             for s,t in zip(servers,threads):s.shutdown();s.server_close();t.join()
-    report={"aggregate_viewer":results[0],"local_review":results[1],"scope":"Local synthetic inputs and bounded active checks only; not independent penetration testing."}
+    report={"aggregate_viewer":results[0],"local_review":results[1],"scottish_aggregate":results[2],"scope":"Local synthetic inputs and bounded active checks only; not independent penetration testing."}
     (root/"dynamic-security.json").write_text(json.dumps(report,indent=2))
     print("Dynamic security:",json.dumps(report))
 if __name__=="__main__":main()

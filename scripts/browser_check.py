@@ -109,8 +109,28 @@ try:
         with page.expect_download() as dl:page.get_by_text("Download aggregate JSON").first.click()
         import json
         assert json.loads(Path(dl.value.path()).read_text())["workflow_run"]==48357802592
+        page.locator("nav button[data-view=competition]").click()
+        page.get_by_role("link",name="Explore the separate Scottish historical study").click()
+        expect(page.locator("#scotland-study")).to_be_visible()
+        expect(page.locator("#scotland-values")).to_contain_text("6,344,802,661.64")
+        expect(page.locator("#scotland-bids")).to_contain_text("210")
+        page.locator("#scotland-year").select_option("2025")
+        expect(page.locator("#scotland-values")).to_contain_text("7,620,371,482.93")
+        expect(page.locator("#scotland-values")).to_contain_text("USN")
+        page.locator("#scotland-population").select_option("candidate")
+        expect(page.locator("#scotland-values")).to_contain_text("14,766,342.74")
+        expect(page.locator("#scotland-values")).not_to_contain_text("USN")
+        expect(page.locator("#scotland-bids")).to_contain_text("9")
+        expect(page.locator("#scotland-cohort")).to_contain_text("2025-01-30")
+        page.locator("#scotland-population").select_option("full")
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":1000})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),("scottish",width)
+            if width in (390,1440):page.screenshot(path=out/f"scottish-{width}.png",full_page=True)
+        with page.expect_download() as dl:page.get_by_role("link",name="Download aggregate JSON").click()
+        assert json.loads(Path(dl.value.path()).read_text())["source_coverage_verified"] is False
         assert not errors,errors
         assert not external,external
         b.close()
-    print("Five research views plus two fictional states, 28 viewport checks, lifecycle object filter, mobile table scrolling, currency filtering, history filter, aggregate download, no browser errors or external requests")
+    print("Five research views plus Scottish study and two fictional states, 32 viewport checks, lifecycle object filter, mobile table scrolling, currency filtering, history filter, aggregate download, no browser errors or external requests")
 finally:s.terminate();s.wait(timeout=10)

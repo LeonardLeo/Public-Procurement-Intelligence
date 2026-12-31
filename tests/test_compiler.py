@@ -62,3 +62,15 @@ class CompilerTests(unittest.TestCase):
             with self.assertRaises(ValueError):merge(r(1,**fields))
     def test_empty_package_still_checks_cutoff(self):
         with self.assertRaises(ValueError):compile_packages([],SCHEMA,"2024-01-01")
+
+    def test_annotation_ref_and_missing_ref_rejected(self):
+        for ref in ("#/default", "#/definitions/missing", "#/properties", "#/definitions/Item/properties"):
+            schema=copy.deepcopy(SCHEMA)
+            schema["default"]={"type":"string"}
+            schema["properties"]["extension"]={"$ref":ref}
+            with self.subTest(ref=ref), self.assertRaises(ValueError):
+                compile_process([r(1,extension="test")],schema,"2024-01-31T00:00:00Z")
+
+    def test_duplicate_release_tags_refused(self):
+        with self.assertRaises(ValueError):
+            merge(r(1,tag=["tender","tender"]))
