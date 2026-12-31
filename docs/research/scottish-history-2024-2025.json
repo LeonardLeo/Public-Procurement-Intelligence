@@ -1,0 +1,408 @@
+{
+  "kind": "local_unverified_january_cohort_intake",
+  "publisher_study": "scottish_declared_eu_extension",
+  "protocol": "january-2024-2025-tender-april-award-v1",
+  "inputs": [
+    {
+      "year": 2024,
+      "month": 1,
+      "role": "award",
+      "bytes": 662653,
+      "sha256": "5ae39d0f454b613888020b1ec83800945102fe2c5af64225afb4593a2c7be1f5",
+      "release_count": 103,
+      "distinct_processes": 101,
+      "first_release_utc": "2024-01-03",
+      "last_release_utc": "2024-01-31"
+    },
+    {
+      "year": 2024,
+      "month": 1,
+      "role": "tender",
+      "bytes": 944494,
+      "sha256": "f142e4825e1a7489d6daf771de5ba5d92f50c0a4f72f0ddeb6c8724b8af2a0ee",
+      "release_count": 81,
+      "distinct_processes": 80,
+      "first_release_utc": "2024-01-03",
+      "last_release_utc": "2024-01-31"
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "role": "award",
+      "bytes": 1107199,
+      "sha256": "028023bbadd4c7957c19c1ad6ecfdde4509c671f6923404862dda0be649113d6",
+      "release_count": 151,
+      "distinct_processes": 145,
+      "first_release_utc": "2024-02-01",
+      "last_release_utc": "2024-02-29"
+    },
+    {
+      "year": 2024,
+      "month": 3,
+      "role": "award",
+      "bytes": 1279551,
+      "sha256": "79fcc54633f91c0cbe242bff289797b0785319e0b6baab4e7e2cc500ea6dbcaa",
+      "release_count": 163,
+      "distinct_processes": 157,
+      "first_release_utc": "2024-03-01",
+      "last_release_utc": "2024-03-29"
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "role": "award",
+      "bytes": 1005922,
+      "sha256": "53caa30cd151ea2f31194bdb1fac6a597bafbd19ff0871211ba7c586d2ea5213",
+      "release_count": 125,
+      "distinct_processes": 124,
+      "first_release_utc": "2024-04-02",
+      "last_release_utc": "2024-04-30"
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "role": "award",
+      "bytes": 1121338,
+      "sha256": "78c248be3b53a50364420e2d3519f8dc99b3745cb39c7ce2267829647ec8a7a9",
+      "release_count": 121,
+      "distinct_processes": 119,
+      "first_release_utc": "2025-01-06",
+      "last_release_utc": "2025-01-31"
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "role": "tender",
+      "bytes": 1011427,
+      "sha256": "99c91f822ebf5b091c3fa77b4a6ba14ee3c6a5a029037a6af74dd20d7b25bcfd",
+      "release_count": 97,
+      "distinct_processes": 97,
+      "first_release_utc": "2025-01-02",
+      "last_release_utc": "2025-01-31"
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "role": "award",
+      "bytes": 961026,
+      "sha256": "4841e16a5f93ff343709300579306eb215d4e9c0530486d617a724c6ff5c75b1",
+      "release_count": 105,
+      "distinct_processes": 103,
+      "first_release_utc": "2025-02-03",
+      "last_release_utc": "2025-02-28"
+    },
+    {
+      "year": 2025,
+      "month": 3,
+      "role": "award",
+      "bytes": 898209,
+      "sha256": "74fae71778fa4d63b5d35a72b2fda23aa571d0be0c7545605a822b1f6adee927",
+      "release_count": 126,
+      "distinct_processes": 123,
+      "first_release_utc": "2025-03-03",
+      "last_release_utc": "2025-03-31"
+    },
+    {
+      "year": 2025,
+      "month": 4,
+      "role": "award",
+      "bytes": 966011,
+      "sha256": "f4c6af64e8d0f12e4326c1486f71d8ef313cec9e8a1fb7f0ac89bbd1d3a4fd1b",
+      "release_count": 135,
+      "distinct_processes": 134,
+      "first_release_utc": "2025-04-01",
+      "last_release_utc": "2025-04-30"
+    }
+  ],
+  "declared_profile_consistent": true,
+  "empty_slots": 0,
+  "cross_cohort_processes": 7,
+  "cohorts": {
+    "2024": {
+      "tender_processes": 80,
+      "exact_ocid_matches_before_quarantine": 30,
+      "award_only_processes": 493,
+      "cross_cohort_tender_processes": 5,
+      "exact_ocid_matches_after_cross_cohort_exclusion": 30,
+      "observed_contracts": {
+        "inventory": {
+          "input_releases": 106,
+          "conflicting_release_keys": 0,
+          "quarantined_processes": 0,
+          "accepted_releases": 106
+        },
+        "distinct_contract_keys": 42,
+        "counts": {
+          "active_with_unique_same_release_award": 42,
+          "linked_active_missing_or_invalid_value": 5
+        },
+        "linked_award_status": {
+          "missing_or_other": 42
+        },
+        "supplier_reference_counts": {
+          "unresolved": 108
+        },
+        "currency_summary": {
+          "GBP": {
+            "contract_count": 37,
+            "observed_contract_value": "53210241.77"
+          }
+        },
+        "scope": "Latest explicit active contracts with unique same-release award link; not award values, expenditure, or inferred award status. No lot values added."
+      },
+      "candidate_history_inventory": {
+        "input_releases": 106,
+        "accepted_releases": 106,
+        "exact_duplicate": 0,
+        "conflicting_release_keys": 0,
+        "quarantined_processes": 0,
+        "invalid_release": 0,
+        "after_cutoff": 0,
+        "accepted_processes": 75
+      },
+      "observation_end_utc_inclusive": "2024-04-30T23:59:59.999999+00:00",
+      "last_fully_observable_january_day_utc": "2024-01-31",
+      "labelled_processes": 0,
+      "class_counts": {
+        "0": 0,
+        "1": 0
+      },
+      "excluded_processes": {
+        "ambiguous_or_award_already_observed": 4,
+        "cross_cohort_process": 5,
+        "invalid_award_keys": 1,
+        "no_observed_active_award": 70
+      },
+      "scottish_award_list": {
+        "population": "All supplied January\u2013April award-stage releases; not restricted to January tender matches.",
+        "contracts": {
+          "inventory": {
+            "input_releases": 542,
+            "conflicting_release_keys": 0,
+            "quarantined_processes": 0,
+            "accepted_releases": 542
+          },
+          "distinct_contract_keys": 891,
+          "counts": {
+            "active_with_unique_same_release_award": 884,
+            "ambiguous_or_malformed": 7,
+            "linked_active_missing_or_invalid_value": 40
+          },
+          "linked_award_status": {
+            "missing_or_other": 884
+          },
+          "supplier_reference_counts": {
+            "unresolved": 2382
+          },
+          "currency_summary": {
+            "GBP": {
+              "contract_count": 842,
+              "observed_contract_value": "6344802661.64"
+            },
+            "USD": {
+              "contract_count": 2,
+              "observed_contract_value": "494322.24"
+            }
+          },
+          "scope": "Latest explicit active contracts with unique same-release award link; not award values, expenditure, or inferred award status. No lot values added."
+        },
+        "bids": {
+          "inventory": {
+            "input_releases": 542,
+            "conflicting_release_keys": 0,
+            "quarantined_processes": 0,
+            "accepted_releases": 542
+          },
+          "accepted_release_coverage": {
+            "bid_count_measure_present": 486,
+            "no_statistics": 56
+          },
+          "bid_count_observations": {
+            "multiple": 694,
+            "one": 215
+          },
+          "distinct_process_lot_keys": 892,
+          "repeated_process_lot_keys": 10,
+          "latest_lot_counts": {
+            "multiple": 675,
+            "one": 210,
+            "ambiguous_or_malformed": 7
+          },
+          "scope": "Accepted release observations and latest explicit process-lot counts through cutoff. Missing counts are not zero. Same-release unique tender lot required. Repeated or tied observations are not independent. No distinct bidder, market or compliance inference."
+        }
+      },
+      "scottish_candidate_award_bids": {
+        "inventory": {
+          "input_releases": 30,
+          "conflicting_release_keys": 0,
+          "quarantined_processes": 0,
+          "accepted_releases": 30
+        },
+        "accepted_release_coverage": {
+          "no_statistics": 11,
+          "bid_count_measure_present": 19
+        },
+        "bid_count_observations": {
+          "one": 10,
+          "multiple": 32
+        },
+        "distinct_process_lot_keys": 42,
+        "repeated_process_lot_keys": 0,
+        "latest_lot_counts": {
+          "one": 10,
+          "multiple": 32
+        },
+        "scope": "Accepted release observations and latest explicit process-lot counts through cutoff. Missing counts are not zero. Same-release unique tender lot required. Repeated or tied observations are not independent. No distinct bidder, market or compliance inference."
+      }
+    },
+    "2025": {
+      "tender_processes": 97,
+      "exact_ocid_matches_before_quarantine": 30,
+      "award_only_processes": 445,
+      "cross_cohort_tender_processes": 0,
+      "exact_ocid_matches_after_cross_cohort_exclusion": 30,
+      "observed_contracts": {
+        "inventory": {
+          "input_releases": 127,
+          "conflicting_release_keys": 0,
+          "quarantined_processes": 0,
+          "accepted_releases": 127
+        },
+        "distinct_contract_keys": 39,
+        "counts": {
+          "active_with_unique_same_release_award": 39
+        },
+        "linked_award_status": {
+          "missing_or_other": 39
+        },
+        "supplier_reference_counts": {
+          "unresolved": 44
+        },
+        "currency_summary": {
+          "GBP": {
+            "contract_count": 39,
+            "observed_contract_value": "14766342.74"
+          }
+        },
+        "scope": "Latest explicit active contracts with unique same-release award link; not award values, expenditure, or inferred award status. No lot values added."
+      },
+      "candidate_history_inventory": {
+        "input_releases": 127,
+        "accepted_releases": 127,
+        "exact_duplicate": 0,
+        "conflicting_release_keys": 0,
+        "quarantined_processes": 0,
+        "invalid_release": 0,
+        "after_cutoff": 0,
+        "accepted_processes": 97
+      },
+      "observation_end_utc_inclusive": "2025-04-30T23:59:59.999999+00:00",
+      "last_fully_observable_january_day_utc": "2025-01-30",
+      "labelled_processes": 0,
+      "class_counts": {
+        "0": 0,
+        "1": 0
+      },
+      "excluded_processes": {
+        "cross_cohort_process": 0,
+        "immature_horizon": 11,
+        "invalid_award_keys": 1,
+        "no_observed_active_award": 85
+      },
+      "scottish_award_list": {
+        "population": "All supplied January\u2013April award-stage releases; not restricted to January tender matches.",
+        "contracts": {
+          "inventory": {
+            "input_releases": 487,
+            "conflicting_release_keys": 0,
+            "quarantined_processes": 0,
+            "accepted_releases": 487
+          },
+          "distinct_contract_keys": 920,
+          "counts": {
+            "active_with_unique_same_release_award": 916,
+            "ambiguous_or_malformed": 4
+          },
+          "linked_award_status": {
+            "missing_or_other": 916
+          },
+          "supplier_reference_counts": {
+            "unresolved": 3091
+          },
+          "currency_summary": {
+            "EUR": {
+              "contract_count": 2,
+              "observed_contract_value": "1453016.0"
+            },
+            "GBP": {
+              "contract_count": 910,
+              "observed_contract_value": "7620371482.93"
+            },
+            "USD": {
+              "contract_count": 3,
+              "observed_contract_value": "5579350.84"
+            },
+            "USN": {
+              "contract_count": 1,
+              "observed_contract_value": "284600.0"
+            }
+          },
+          "scope": "Latest explicit active contracts with unique same-release award link; not award values, expenditure, or inferred award status. No lot values added."
+        },
+        "bids": {
+          "inventory": {
+            "input_releases": 487,
+            "conflicting_release_keys": 0,
+            "quarantined_processes": 0,
+            "accepted_releases": 487
+          },
+          "accepted_release_coverage": {
+            "bid_count_measure_present": 435,
+            "no_statistics": 52
+          },
+          "bid_count_observations": {
+            "multiple": 729,
+            "one": 207
+          },
+          "distinct_process_lot_keys": 924,
+          "repeated_process_lot_keys": 10,
+          "latest_lot_counts": {
+            "multiple": 716,
+            "one": 205,
+            "ambiguous_or_malformed": 3
+          },
+          "scope": "Accepted release observations and latest explicit process-lot counts through cutoff. Missing counts are not zero. Same-release unique tender lot required. Repeated or tied observations are not independent. No distinct bidder, market or compliance inference."
+        }
+      },
+      "scottish_candidate_award_bids": {
+        "inventory": {
+          "input_releases": 30,
+          "conflicting_release_keys": 0,
+          "quarantined_processes": 0,
+          "accepted_releases": 30
+        },
+        "accepted_release_coverage": {
+          "no_statistics": 5,
+          "bid_count_measure_present": 25
+        },
+        "bid_count_observations": {
+          "one": 9,
+          "multiple": 30
+        },
+        "distinct_process_lot_keys": 39,
+        "repeated_process_lot_keys": 0,
+        "latest_lot_counts": {
+          "one": 9,
+          "multiple": 30
+        },
+        "scope": "Accepted release observations and latest explicit process-lot counts through cutoff. Missing counts are not zero. Same-release unique tender lot required. Repeated or tied observations are not independent. No distinct bidder, market or compliance inference."
+      }
+    }
+  },
+  "temporal_split_utc": "2025-01-01T00:00:00+00:00",
+  "minimum_label_support_met": false,
+  "nonempty_slots_and_minimum_label_support": false,
+  "model_training_authorised": false,
+  "source_coverage_verified": false,
+  "scope": "Exact OCID matches within each January tender cohort and supplied January\u2013April award files. Assigned months and declared metadata are checked, not independently authenticated. Empty or incomplete feeds do not establish negative outcomes. The first observed active award within 90 days is conditional on observation; no population or model claim. No identifiers, file paths, raw fields or individual outcomes exported."
+}

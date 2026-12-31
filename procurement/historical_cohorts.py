@@ -14,6 +14,7 @@ from .core import canonical, identifier, instant, release_inventory
 from .predictive import extract, partition, HORIZON, TAGS, POST_TENDER
 from .source import MAX_BYTES, MAX_TOTAL, strict_json
 from .scottish_contracts import analyse_contracts
+from .scottish_bids import analyse_bids
 
 YEARS = (2024, 2025)
 MONTHS = (1, 2, 3, 4)
@@ -79,7 +80,7 @@ def checked_slot(raw, year, month, role):
         "last_release_utc": max(dates).date().isoformat() if dates else None,
     }
 
-def intake(slots):
+def intake(slots, *, scottish=False):
     """All ten declared slots required; no file names or source identities returned."""
     expected = {(y, 1, "tender") for y in YEARS} | {
         (y, m, "award") for y in YEARS for m in MONTHS}
@@ -108,6 +109,15 @@ def intake(slots):
         manifest.append(entry)
         collected[year][role].extend(rows)
         collected[year][role + "_ids"].update(ids)
+
+    publisher, licence, extensions = json.loads(profile)
+    is_scottish = publisher.get("name") == "The Scottish Government"
+    if scottish:
+        if (not is_scottish or licence != "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+                or extensions != ["https://standard.open-contracting.org/profiles/eu/master/en/extension.json"]):
+            raise ValueError("Expected declared Scottish EU-extension OGL v3 profile")
+    elif is_scottish:
+        raise ValueError("Use the separate Scottish study explicitly")
 
     # A process seen in both cohorts cannot contribute to either model partition.
     overlapping = ((collected[2024]["tender_ids"] | collected[2024]["award_ids"])
@@ -155,6 +165,15 @@ def intake(slots):
             "class_counts": {k: counts[k] for k in ("0", "1")},
             "excluded_processes": dict(sorted(excluded.items())),
         }
+        if scottish:
+            award_packages = [{"releases": batch["award"]}]
+            candidate_awards = [{"releases": [r for r in batch["award"] if r["ocid"] in kept]}]
+            cohorts[str(year)]["scottish_award_list"] = {
+                "population": "All supplied January–April award-stage releases; not restricted to January tender matches.",
+                "contracts": analyse_contracts(award_packages, as_of),
+                "bids": analyse_bids(award_packages, as_of),
+            }
+            cohorts[str(year)]["scottish_candidate_award_bids"] = analyse_bids(candidate_awards, as_of)
     split = month_start(2025, 1).isoformat()
     try:
         train, test, purged = partition(all_rows, split)
@@ -167,6 +186,7 @@ def intake(slots):
     empty_slots = sum(m["release_count"] == 0 for m in manifest)
     return {
         "kind": "local_unverified_january_cohort_intake",
+        "publisher_study": "scottish_declared_eu_extension" if scottish else "generic_declared_profile",
         "protocol": "january-2024-2025-tender-april-award-v1",
         "inputs": manifest,
         "declared_profile_consistent": True,
@@ -190,6 +210,7 @@ def intake(slots):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scottish", action="store_true", help="Separate declared Scottish EU-extension study")
     for year in YEARS:
         parser.add_argument(f"--tender-{year}", required=True, type=Path)
         parser.add_argument(f"--awards-{year}", required=True, nargs=4, type=Path,
@@ -201,7 +222,7 @@ def main():
         for month, path in zip(MONTHS, getattr(args, f"awards_{year}")):
             slots[year, month, "award"] = path
     try:
-        report = intake(slots)
+        report = intake(slots, scottish=args.scottish)
     except (ValueError, OSError, TypeError, KeyError, OverflowError):
         parser.exit(2, "Historical intake rejected: invalid slot, date, metadata, size or history.\n")
     print(json.dumps(report, indent=2, allow_nan=False))

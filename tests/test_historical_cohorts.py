@@ -89,6 +89,25 @@ class CohortTests(unittest.TestCase):
         self.assertNotIn(PRIVATE, json.dumps(report))
         self.assertNotIn(self.folder.name, json.dumps(report))
 
+    def test_scottish_explicit_profile_and_separate_populations(self):
+        for doc in self.documents.values():
+            doc.update(publisher={"name": "The Scottish Government"},
+                       license="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+                       extensions=["https://standard.open-contracting.org/profiles/eu/master/en/extension.json"])
+        slots = self.write()
+        with self.assertRaisesRegex(ValueError, "separate Scottish"):
+            intake(slots)
+        report = intake(slots, scottish=True)
+        for cohort in report["cohorts"].values():
+            self.assertEqual(cohort["scottish_award_list"]["bids"]["inventory"]["input_releases"], 44)
+            self.assertEqual(cohort["scottish_candidate_award_bids"]["inventory"]["input_releases"], 41)
+        self.assertFalse(report["model_training_authorised"])
+        self.assertNotIn(PRIVATE, json.dumps(report))
+
+    def test_scottish_mode_rejects_other_profile(self):
+        with self.assertRaisesRegex(ValueError, "Scottish EU-extension"):
+            intake(self.write(), scottish=True)
+
     def test_same_ocid_across_cohorts_withheld(self):
         a = self.documents[2024, 1, "tender"]["releases"][0]["ocid"]
         self.documents[2025, 1, "tender"]["releases"][0]["ocid"] = a
