@@ -1,7 +1,7 @@
 {
-  "source_commit": "ddc8f60908af1345bd2098368455804ef94f2ca9",
-  "workflow_run": "52867361875",
-  "mode": "verified historical aggregates, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
+  "source_commit": "8fa474b454dc1694d6dd0c36bd5345d61cb2d877",
+  "workflow_run": "52939106426",
+  "mode": "verified historical aggregates, separate Scottish study, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
   "captures": [
     {
       "file": "overview-390.png",
@@ -61,28 +61,28 @@
     },
     {
       "file": "competition-390.png",
-      "sha256": "4dc5694c376a11413360ef7a64e6842a6b854da13e5d91a1a1b5f09388ab7694",
+      "sha256": "1124b66eb0a6ad53cfb576b620c224c2670c2b40ecd5884f9041c13d3cecc3fb",
       "width": 390,
-      "height": 1793,
+      "height": 1811,
       "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-1440.png",
-      "sha256": "144814f3bf7c6f8e8eeeb056debda4030f8d8033ef98e0a987f2e0555f7e1429",
+      "sha256": "556f596038c53d49db10949ce59b1c5fb270991deabcd486dadff72e44bdfae5",
       "width": 1440,
       "height": 1336,
       "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-demo-390.png",
-      "sha256": "e8fc64f9c2883dd05732b7e754a3edba8ca9a76b4eabec6fe138999e10a4245f",
+      "sha256": "af2c65dde4ff5232063b79ae5facd8529f31456f6a85b40a20371e3d68507eb6",
       "width": 390,
-      "height": 4180,
+      "height": 4198,
       "mode": "fictional competition demonstration"
     },
     {
       "file": "competition-demo-1440.png",
-      "sha256": "e60859dab77aae38f6be5cb4231df641c7079c2e51e8cb31c221ffea954a9776",
+      "sha256": "09d729cb32530cb08ce55a95d1623fe297fde35263928947220de038198819b1",
       "width": 1440,
       "height": 3162,
       "mode": "fictional competition demonstration"
@@ -100,6 +100,20 @@
       "width": 1440,
       "height": 3217,
       "mode": "fictional lifecycle demonstration"
+    },
+    {
+      "file": "scottish-390.png",
+      "sha256": "5acc434d612f6b6787ff82cfe8acae285af96a60ded99175daa6029cc0a11370",
+      "width": 390,
+      "height": 3262,
+      "mode": "separate Scottish historical aggregate"
+    },
+    {
+      "file": "scottish-1440.png",
+      "sha256": "a9de4ebd02c4c69decc71e41bddbcbe1f144e012890818b4d04d63b684c71253",
+      "width": 1440,
+      "height": 2085,
+      "mode": "separate Scottish historical aggregate"
     },
     {
       "file": "synthetic-review-390.png",
