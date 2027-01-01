@@ -30,3 +30,11 @@
 .scotland-comparison th:first-child{width:50%;text-align:left}
 .scotland-comparison td{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(max-width:800px){.mast nav .study-link{margin-left:0}}
+
+.scotland-controls #scotland-year{width:115px}
+.scotland-controls #scotland-population{width:270px;max-width:100%}
+@media(max-width:480px){
+  .scotland-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+  .scotland-controls #scotland-year,.scotland-controls #scotland-population{width:100%;max-width:100%}
+  .scotland-controls select{margin-bottom:8px}
+}

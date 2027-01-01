@@ -42,3 +42,10 @@ The previous run 52939106426 succeeded in all four jobs against 8fa474b454dc1694
 3. Product/documentation: verified 18 capture file hashes and dimensions and inspected desktop/mobile contact sheets. Direct access to the Scottish study was previously buried; the new direct link and reporting comparison replace prediction-focused cards. Fresh visual inspection and assistive-technology testing still required. Local Chromium wrapper exists but the executable is missing; CI is the fresh browser execution route.
 
 No independent completion or score increase claimed. Provisional prior score 17.90/20 retained until current visual and consolidation checks are available.
+
+
+## First consolidated result and visual repair
+
+Run 53062064137 completed all four jobs on 8599437b64edb891d1571b2f5fc85ccf2f384304. Both 236-test runs, four official references, six schema checks, eight offline integration checks, 220 active security checks, scanner results (zero findings/known vulnerable dependencies), 36 viewport checks and 24 axe checks (zero violations, three incomplete) passed. CI benchmark: 0.4299s compilation with tracing, 3,431,004 peak traced bytes; 64 loopback reads p95 8.99ms. Six fresh-venv routes passed.
+
+Published capture commit bf7ab8dc4c28f76fd3369349beac319a017304db was independently retrieved; all eighteen PNG hashes and dimensions matched the manifest. Contact-sheet inspection of every capture and full-size review of both Scottish captures revealed a visually clipped population selector label even though the page had no horizontal overflow. The follow-up repair widens the desktop control, stacks the mobile controls, uses a more precise bid-measure label, and tests every population option's measured text width at four viewport sizes. No other visual redesign. Reverification required on this follow-up commit. Independent security, manual assistive-technology work, three final independent reviews and owner acceptance remain open.

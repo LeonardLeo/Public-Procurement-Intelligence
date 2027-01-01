@@ -133,6 +133,14 @@ try:
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":1000})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),("scottish",width)
+            # Native selects can clip choice labels even when the page has no overflow.
+            readable=page.locator("#scotland-population").evaluate("""el=>{
+                const style=getComputedStyle(el),ctx=document.createElement("canvas").getContext("2d");
+                ctx.font=style.fontWeight+" "+style.fontSize+" "+style.fontFamily;
+                const available=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-30;
+                return [...el.options].every(o=>ctx.measureText(o.textContent).width<=available);
+            }""")
+            assert readable,("Scottish population option clipped",width)
             if width in (390,1440):page.screenshot(path=out/f"scottish-{width}.png",full_page=True)
         with page.expect_download() as dl:page.get_by_role("link",name="Download aggregate JSON").click()
         downloaded=json.loads(Path(dl.value.path()).read_text())
