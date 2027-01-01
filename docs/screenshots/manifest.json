@@ -1,118 +1,118 @@
 {
-  "source_commit": "8fa474b454dc1694d6dd0c36bd5345d61cb2d877",
-  "workflow_run": "52939106426",
+  "source_commit": "8599437b64edb891d1571b2f5fc85ccf2f384304",
+  "workflow_run": "53062064137",
   "mode": "verified historical aggregates, separate Scottish study, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
   "captures": [
     {
       "file": "overview-390.png",
-      "sha256": "87d15242b69ded49f144d74f1ca12331480c27009f5a7f6116b24b9a8879a208",
+      "sha256": "d6173ce3cea46b0ee1f4563522017dc5f705cb320547c63a35a9b0116ee74b56",
       "width": 390,
       "height": 2027,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "overview-1440.png",
-      "sha256": "5b977abe1e43e8c59912d2fc56be30c760f19f87f704e4b39e8f963f11c04e4b",
+      "sha256": "c372311cefadb55be14ef5e8dce9a932f335a9ba98ec5ea6c7d2ff5b2a585ae5",
       "width": 1440,
       "height": 1321,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "history-390.png",
-      "sha256": "e4829739d3e5384834d9dd101986771dd1af0733526ac70ecab556b710817772",
+      "sha256": "289a4b93ea13fad62d35db10dfdda7365ddef68c49cbc61efc98218a83c99e15",
       "width": 390,
       "height": 2888,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "history-1440.png",
-      "sha256": "1635331edd477f8fde2248fb00aa33be9038dbe35cee5469f9cd2fbec272fb3f",
+      "sha256": "67dc7ce334ba1e794933d3a3fd564682b7af5230667a16e6dd6a93c637e77cab",
       "width": 1440,
       "height": 2047,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "network-390.png",
-      "sha256": "6c6674d73b6abb1075587f073d78f229b21babf657afbe09ac5aa91b7516d93c",
+      "sha256": "2de3df743712fcc5918a8dddcf2a96e336a39d49e195d2d2b8828a59878a5ed9",
       "width": 390,
       "height": 3398,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "network-1440.png",
-      "sha256": "12be7bec5474db5c33218bb8fe3a45f58959eb7bdc682dd21def2b6f8e8c2f6a",
+      "sha256": "bf12ee21237e38e8eb299be3025db38d5ad9b2dc0b9c173b1c4841fee5184d0c",
       "width": 1440,
       "height": 2604,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "source-390.png",
-      "sha256": "179ce99b76dbfb69b1c224b501a548006504e50d6fe7935336e0c2fba1f53e43",
+      "sha256": "4c60d74be0c6c0a8649e544b76050b6376c6f94b8522e4f5990c6e6ade844ffd",
       "width": 390,
       "height": 2193,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "source-1440.png",
-      "sha256": "74bc8d941414dc0038fb2d46cefe4671276d985a4e710be880e60e0821f7aa46",
+      "sha256": "7f5d2a5e73fa31e73386e63c1cf098430027da4d29c2151c4750f30be50e5c2f",
       "width": 1440,
       "height": 1556,
       "mode": "frozen historical aggregate viewer"
     },
     {
       "file": "competition-390.png",
-      "sha256": "1124b66eb0a6ad53cfb576b620c224c2670c2b40ecd5884f9041c13d3cecc3fb",
+      "sha256": "781d6e166236bb325837350ab7233c5b584703ad173bd5950e424f54c4908a9a",
       "width": 390,
       "height": 1811,
       "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-1440.png",
-      "sha256": "556f596038c53d49db10949ce59b1c5fb270991deabcd486dadff72e44bdfae5",
+      "sha256": "3b005a0afdfb8b51b8fd1db33c3a8e2667e9a9213a479cb1b6811cb441ed543c",
       "width": 1440,
       "height": 1336,
       "mode": "frozen field presence; detailed competition unavailable"
     },
     {
       "file": "competition-demo-390.png",
-      "sha256": "af2c65dde4ff5232063b79ae5facd8529f31456f6a85b40a20371e3d68507eb6",
+      "sha256": "a2e97b919040e28fd79e62e050961ff52fb9de4d8d97de8ac05b155bf66d56ec",
       "width": 390,
       "height": 4198,
       "mode": "fictional competition demonstration"
     },
     {
       "file": "competition-demo-1440.png",
-      "sha256": "09d729cb32530cb08ce55a95d1623fe297fde35263928947220de038198819b1",
+      "sha256": "130b8e529b5260a70137bb2cc297093a81543259d6961251e7f6d98d90531bdb",
       "width": 1440,
       "height": 3162,
       "mode": "fictional competition demonstration"
     },
     {
       "file": "lifecycle-demo-390.png",
-      "sha256": "88a5c301a73d5212fb9ccc9c426218216488f713f796f5fa3a00a9f1a4d59b6a",
+      "sha256": "71d1c50e638a7bc41fc5139e984dcb8451b47ccc03eca3c5a786c341fd71499e",
       "width": 390,
       "height": 4561,
       "mode": "fictional lifecycle demonstration"
     },
     {
       "file": "lifecycle-demo-1440.png",
-      "sha256": "41cd93bb7facd89a5dac0d99fa9606d264342104d27b705758f98f5a682afccf",
+      "sha256": "c5f2b0a87671745493e55496afaeb4bc6d18125d6e8ea193e598617b187b90e9",
       "width": 1440,
       "height": 3217,
       "mode": "fictional lifecycle demonstration"
     },
     {
       "file": "scottish-390.png",
-      "sha256": "5acc434d612f6b6787ff82cfe8acae285af96a60ded99175daa6029cc0a11370",
+      "sha256": "27ddf3b524c20c3190c92ae0ea1b7e609687bcf473a68676ea3eaccba253e08b",
       "width": 390,
-      "height": 3262,
+      "height": 3658,
       "mode": "separate Scottish historical aggregate"
     },
     {
       "file": "scottish-1440.png",
-      "sha256": "a9de4ebd02c4c69decc71e41bddbcbe1f144e012890818b4d04d63b684c71253",
+      "sha256": "87d12270eefbb987ae272247a5c929f7bb94617ab397ca8108485e3646882994",
       "width": 1440,
-      "height": 2085,
+      "height": 2384,
       "mode": "separate Scottish historical aggregate"
     },
     {
