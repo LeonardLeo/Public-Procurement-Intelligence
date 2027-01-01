@@ -9,9 +9,8 @@ Owner approval: 13 December 2026. This document governs the initial edition; the
 - Historical top-level field presence; clearly labelled fictional competition and lifecycle demonstrations. Local-input analytical tools are experimental where stated and do not imply additional empirical results.
 - Separate loopback-only evidence desk, with explicit fictional fixture or unverified local ledger labelling. No publication of technical identifiers or raw input data.
 - Optional Xplora arithmetic/readiness and Xplora Automated EDA field-presence checks, reproducible offline workflows and source fingerprints.
-- Distinctive editorial interface, actual browser captures and documented accessibility/security limitations.
-
-- Separate Scottish descriptive historical study of the ten owner-supplied January tender and January–April award exports for 2024/2025; explicit contract and bid-count observation denominators, independent aggregate reconciliation and no claim of market-wide coverage. No combination with Contracts Finder figures.
+- Browser interface, captures and documented accessibility and security limitations.
+- Separate Scottish descriptive historical study of the ten owner-supplied January tender and January to April award exports for 2024/2025; explicit contract and bid-count observation denominators, independent aggregate reconciliation and no claim of market-wide coverage. No combination with Contracts Finder figures.
 
 ## Deferred research
 

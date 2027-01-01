@@ -15,12 +15,12 @@
    function detail(){
      const h=d.histories[$("lifecycle-kind").value];
      for(const id of ["lifecycle-status","lifecycle-transitions","lifecycle-changes"])$(id).replaceChildren();
-     $("lifecycle-summary").textContent=h.distinct_keys+" distinct keys · "+h.repeated_keys+" repeated keys · "+(h.version_counts.ambiguous_groups||0)+" ambiguous timestamp groups";
+     $("lifecycle-summary").textContent=h.distinct_keys+" distinct keys, "+h.repeated_keys+" repeated keys, "+(h.version_counts.ambiguous_groups||0)+" ambiguous timestamp groups";
      for(const [status,n] of Object.entries(h.latest_explicit_status))row("lifecycle-status",[label(status),n]);
      for(const r of h.status_pairs)row("lifecycle-transitions",[label(r.from),label(r.to),r.count]);
-     if(!h.status_pairs.length)row("lifecycle-transitions",["No comparable pairs","—","—"]);
+     if(!h.status_pairs.length)row("lifecycle-transitions",["No comparable pairs","Not available","Not available"]);
      for(const r of h.field_changes)row("lifecycle-changes",[r.field,label(r.change),r.count]);
-     if(!h.field_changes.length)row("lifecycle-changes",["No comparable changes","—","—"]);
+     if(!h.field_changes.length)row("lifecycle-changes",["No comparable changes","Not available","Not available"]);
    }
    $("lifecycle-kind").onchange=detail;detail();
  }

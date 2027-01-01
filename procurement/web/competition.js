@@ -2,7 +2,7 @@
 (()=>{
  const $=id=>document.getElementById(id);
  const element=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=String(text);return node};
- const names={open:"Open",limited:"Limited",direct:"Direct",selective:"Selective",not_observed:"Not observed",missing_or_other:"Missing / other",missing:"Missing",incomplete:"Incomplete",multiple:"Multiple divisions",zero:"Zero",one:"One",two_or_more:"Two or more",invalid:"Invalid",observed_tender_object:"Observed tender object",no_explicit_tender:"No explicit tender",invalid_explicit_tender:"Invalid tender object",ambiguous_latest_tender:"Tied latest tender",under_7:"Under 7 days", "7_to_under_30":"7–29 days", "30_to_under_90":"30–89 days", "90_or_more":"90 days or more"};
+ const names={open:"Open",limited:"Limited",direct:"Direct",selective:"Selective",not_observed:"Not observed",missing_or_other:"Missing / other",missing:"Missing",incomplete:"Incomplete",multiple:"Multiple divisions",zero:"Zero",one:"One",two_or_more:"Two or more",invalid:"Invalid",observed_tender_object:"Observed tender object",no_explicit_tender:"No explicit tender",invalid_explicit_tender:"Invalid tender object",ambiguous_latest_tender:"Tied latest tender",under_7:"Under 7 days", "7_to_under_30":"7 to 29 days", "30_to_under_90":"30 to 89 days", "90_or_more":"90 days or more"};
  const label=x=>names[x]||x.replaceAll("_"," ");
  const pct=x=>x==null?"Not available":(x*100).toFixed(1)+"%";
  const count=x=>Number(x).toLocaleString("en-GB");
@@ -37,7 +37,7 @@
      const currency=$("competition-currency").value,summary=c.currency_summary[currency];
      for(const id of ["competition-awards","competition-identity","competition-currency-totals"])$(id).replaceChildren();
      if(!summary)return;
-     $("competition-currency-totals").textContent="Observed value: "+amount(summary.observed_award_value,currency)+" · Allocated value: "+amount(summary.allocated_single_supplier_value,currency);
+     $("competition-currency-totals").textContent="Observed value: "+amount(summary.observed_award_value,currency)+"; allocated value: "+amount(summary.allocated_single_supplier_value,currency);
      for(const row of c.award_context.filter(r=>r.currency===currency)){
        tableRow("competition-awards",[label(row.method),label(row.cpv_division),label(row.tenderers),count(row.award_count),amount(row.value,currency),amount(row.allocated_value,currency)]);
      }
