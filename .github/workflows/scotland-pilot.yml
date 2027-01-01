@@ -1,0 +1,25 @@
+name: Scottish publication format pilot
+on:
+  push:
+    branches: ["portfolio/procurement-research"]
+    paths: ["docs/SCOTLAND_PILOT_AUTHORIZATION.md"]
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s tests -p test_scotland_pilot.py -v
+      - run: python -m scripts.scotland_pilot --confirm-scottish-source-terms
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scottish-format-pilot-aggregate
+          path: runs/scotland-pilot.json
+          if-no-files-found: warn

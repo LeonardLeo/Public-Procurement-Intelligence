@@ -1,0 +1,170 @@
+{
+  "source_commit": "32ca228f41b0a7c128be67ea5b61520f3d22a3a6",
+  "workflow_run": 48366154616,
+  "aggregate": {
+    "null_characterization": {
+      "object": {
+        "compared_records": 1,
+        "as_of_releases": 2,
+        "explicit_awards": 0,
+        "compiled_awards": 1,
+        "warnings": 0,
+        "only_explicit": 0,
+        "only_compiled": 1,
+        "matched_award_keys": 0
+      },
+      "scalar": {
+        "compared_records": 1,
+        "as_of_releases": 2,
+        "explicit_awards": 0,
+        "compiled_awards": 0,
+        "warnings": 0,
+        "only_explicit": 0,
+        "only_compiled": 0,
+        "matched_award_keys": 0
+      }
+    },
+    "source": {
+      "source": "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search",
+      "requested_day": "2024-06-03",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "b7581fb98f1893bf09d92fc488a21a86ca712caac0d05f1b87392480d522ddee",
+          "bytes": 571858,
+          "release_count": 100,
+          "package_keys": [
+            "extensions",
+            "license",
+            "links",
+            "publicationPolicy",
+            "publishedDate",
+            "publisher",
+            "releases",
+            "uri",
+            "version"
+          ],
+          "has_links_object": true
+        },
+        {
+          "page": 2,
+          "sha256": "618801e76fb29b96564a4310675d26f58666e1bbedc914a05a7e4d5aac60c7ef",
+          "bytes": 568742,
+          "release_count": 100,
+          "package_keys": [
+            "extensions",
+            "license",
+            "links",
+            "publicationPolicy",
+            "publishedDate",
+            "publisher",
+            "releases",
+            "uri",
+            "version"
+          ],
+          "has_links_object": true
+        },
+        {
+          "page": 3,
+          "sha256": "51733c6ce60f2325fdff02bc18c98014621af2bc23040708b0684e1d316e9ed5",
+          "bytes": 637070,
+          "release_count": 100,
+          "package_keys": [
+            "extensions",
+            "license",
+            "links",
+            "publicationPolicy",
+            "publishedDate",
+            "publisher",
+            "releases",
+            "uri",
+            "version"
+          ],
+          "has_links_object": true
+        },
+        {
+          "page": 4,
+          "sha256": "a389dc87b98104bb0ae66c1b938b9ed6b634de5ec8b34fb196e794ff8710fb56",
+          "bytes": 229330,
+          "release_count": 38,
+          "package_keys": [
+            "extensions",
+            "license",
+            "publicationPolicy",
+            "publishedDate",
+            "publisher",
+            "releases",
+            "uri",
+            "version"
+          ],
+          "has_links_object": false
+        }
+      ],
+      "total_bytes": 2007000,
+      "stop_reason": "links_absent_unverified",
+      "scope": "Observed search response sequence only. No population completeness or historical publication-time guarantee."
+    },
+    "reference_library": "ocdsmerge==0.8.0",
+    "schema": "OCDS core 1.1.5 (no extension schema patches)",
+    "record_response_bytes": 1136802,
+    "groups": {
+      "awardUpdate": {
+        "requested": 4,
+        "compared_records": 4,
+        "as_of_releases": 10,
+        "explicit_awards": 6,
+        "compiled_awards": 6,
+        "warnings": 0,
+        "only_explicit": 0,
+        "only_compiled": 0,
+        "matched_award_keys": 6
+      },
+      "tenderAmendment": {
+        "requested": 4,
+        "compared_records": 4,
+        "as_of_releases": 21,
+        "explicit_awards": 0,
+        "compiled_awards": 0,
+        "warnings": 0,
+        "only_explicit": 0,
+        "only_compiled": 0,
+        "matched_award_keys": 0
+      },
+      "award": {
+        "requested": 4,
+        "compared_records": 4,
+        "as_of_releases": 4,
+        "explicit_awards": 4,
+        "compiled_awards": 4,
+        "warnings": 0,
+        "only_explicit": 0,
+        "only_compiled": 0,
+        "matched_award_keys": 4
+      },
+      "tender": {
+        "requested": 4,
+        "compared_records": 3,
+        "as_of_releases": 3,
+        "explicit_awards": 0,
+        "compiled_awards": 0,
+        "warnings": 0,
+        "only_explicit": 0,
+        "only_compiled": 0,
+        "matched_award_keys": 0,
+        "validation_or_merge_failure": 1
+      },
+      "planning": {
+        "requested": 4,
+        "compared_records": 4,
+        "as_of_releases": 6,
+        "explicit_awards": 0,
+        "compiled_awards": 0,
+        "warnings": 0,
+        "only_explicit": 0,
+        "only_compiled": 0,
+        "matched_award_keys": 0
+      }
+    },
+    "scope": "Same bounded deterministic process sample; only as-of releases used, same-time histories withheld. Compare award inclusion, amount/currency and allocation eligibility against core-schema reference compilation. No proof of publisher completeness or extension conformity. No compiled record or identifier exported."
+  }
+}

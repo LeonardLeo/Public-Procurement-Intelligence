@@ -1,0 +1,67 @@
+{
+  "kind": "owner_supplied_scottish_tender_snapshot",
+  "sha256": "ef30871b93fd4de751074884c580928d15902298f1f890e114a012e0e05e98bf",
+  "bytes": 313521,
+  "declared_version": "1.1",
+  "published_at": "2026-12-14T05:15:36.0116376Z",
+  "declared_extension_count": 1,
+  "notice_count": 32,
+  "distinct_processes": 32,
+  "repeated_process_histories": 0,
+  "date_range": [
+    "2026-12-01",
+    "2026-12-11"
+  ],
+  "release_day_counts": {
+    "2026-12-01": 3,
+    "2026-12-02": 2,
+    "2026-12-03": 5,
+    "2026-12-07": 6,
+    "2026-12-08": 6,
+    "2026-12-09": 4,
+    "2026-12-10": 3,
+    "2026-12-11": 3
+  },
+  "methods": {
+    "open": 24,
+    "selective": 8
+  },
+  "categories": {
+    "goods": {
+      "notices": 3,
+      "valued": 1,
+      "gbp_total": "350000.00"
+    },
+    "services": {
+      "notices": 24,
+      "valued": 14,
+      "gbp_total": "123450000.00"
+    },
+    "works": {
+      "notices": 5,
+      "valued": 4,
+      "gbp_total": "725135000.00"
+    }
+  },
+  "reported_gbp_values": 19,
+  "reported_gbp_sum": "848935000.00",
+  "largest_reported_gbp_value": "708000000.00",
+  "reported_gbp_sum_excluding_largest": "140935000.00",
+  "quality": {
+    "active_tender": 32,
+    "buyer_exact_identifier_resolved": 0,
+    "deadline_before_release": 1,
+    "immature_90_day_horizon": 32,
+    "lot_objects": 55,
+    "missing_or_invalid_gbp_value": 13,
+    "multi_lot_notices": 6,
+    "tender_deadline_present": 32,
+    "tender_start_absent": 32,
+    "tenderer_count_absent": 32
+  },
+  "repeated_local_buyer_tender_key_groups": 1,
+  "predictive_labelled_processes": 0,
+  "predictive_training_eligible": false,
+  "publisher_reference_comparison_available": false,
+  "scope": "One supplied tender-only export. Reported tender values, not spending or awards; potentially overlapping notices are not merged. No longitudinal model, publisher conformance, population inference or personal data export."
+}

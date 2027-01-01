@@ -1,0 +1,504 @@
+{
+  "source_commit": "45cd50de9c431bae12a639183ec006e4eb873145",
+  "workflow_run": 48363535486,
+  "aggregate": {
+    "cohorts": [
+      {
+        "day": "2024-06-03",
+        "acquisition": {
+          "source": "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search",
+          "requested_day": "2024-06-03",
+          "pages": [
+            {
+              "page": 1,
+              "sha256": "b7581fb98f1893bf09d92fc488a21a86ca712caac0d05f1b87392480d522ddee",
+              "bytes": 571858,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 2,
+              "sha256": "618801e76fb29b96564a4310675d26f58666e1bbedc914a05a7e4d5aac60c7ef",
+              "bytes": 568742,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 3,
+              "sha256": "51733c6ce60f2325fdff02bc18c98014621af2bc23040708b0684e1d316e9ed5",
+              "bytes": 637070,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 4,
+              "sha256": "a389dc87b98104bb0ae66c1b938b9ed6b634de5ec8b34fb196e794ff8710fb56",
+              "bytes": 229330,
+              "release_count": 38,
+              "package_keys": [
+                "extensions",
+                "license",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": false
+            }
+          ],
+          "total_bytes": 2007000,
+          "stop_reason": "links_absent_unverified",
+          "scope": "Observed search response sequence only. No population completeness or historical publication-time guarantee."
+        },
+        "metadata": {
+          "ogl_v3_packages": 4,
+          "version_1_1_packages": 4,
+          "release_date_matches_window": 338
+        },
+        "schema": {
+          "counts": {
+            "releases": 338,
+            "award_objects": 229
+          },
+          "release_field_presence": {
+            "buyer": 338,
+            "tender": 338,
+            "awards": 224,
+            "parties": 338,
+            "date": 338,
+            "ocid": 338,
+            "id": 338
+          },
+          "tags": {
+            "award": 197,
+            "tender": 73,
+            "planning": 15,
+            "awardUpdate": 27,
+            "tenderAmendment": 26
+          },
+          "award_statuses": {
+            "active": 229
+          },
+          "award_currencies": {
+            "GBP": 229
+          }
+        },
+        "network": {
+          "baseline": {
+            "as_of": "2024-06-03T23:59:59Z",
+            "inventory": {
+              "input_releases": 338,
+              "conflicting_release_keys": 0,
+              "quarantined_processes": 0,
+              "accepted_releases": 338
+            },
+            "distinct_award_keys_seen": 221,
+            "included_awards": 221,
+            "quality_flags": {
+              "unallocated_supplier_award": 147
+            },
+            "currency_summary": {
+              "GBP": {
+                "observed_award_value": "488714422.81",
+                "allocated_single_supplier_value": "221644084.60",
+                "allocation_coverage": 0.4535247462630537,
+                "supplier_count": 71,
+                "hhi_allocated_subset": 0.7757256653644053
+              }
+            },
+            "scope": "Latest explicit active award observations, not actual spending, legal compliance or corruption findings. Concentration applies only to allocated single-supplier subset. No currency conversion or fuzzy identity merging."
+          },
+          "supplier_resolution_counts": {
+            "single_supplier_identifier_unresolved": 142,
+            "single_supplier_identifier_resolved": 74,
+            "multiple_supplier_entries": 5
+          },
+          "buyer_resolution_counts": {
+            "unresolved": 128,
+            "resolved": 93
+          },
+          "network_by_currency": {
+            "GBP": {
+              "observed_value": "488714422.81",
+              "supplier_allocated_value": "221644084.60",
+              "both_identified_value": "209283831.88",
+              "both_identified_value_fraction": 0.42823338561744134,
+              "identified_buyers_in_graph": 32,
+              "identified_suppliers_in_graph": 62,
+              "edges": 63,
+              "graph_award_count": 64,
+              "max_buyer_degree": 8,
+              "top_supplier_share_allocated": 0.8797888757189959,
+              "allocation_reason_value": {
+                "single_supplier_identifier_unresolved": "256982026.38",
+                "single_supplier_identifier_resolved": "221644084.60",
+                "multiple_supplier_entries": "10088311.83"
+              }
+            }
+          },
+          "scope": "Graph edges require exact explicit buyer and single-supplier identifiers within the same observed release. No name matching, cross-scheme merging, fractional joint allocation, or inference of market-wide competition. Nodes and edges are not exported."
+        }
+      },
+      {
+        "day": "2024-06-04",
+        "acquisition": {
+          "source": "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search",
+          "requested_day": "2024-06-04",
+          "pages": [
+            {
+              "page": 1,
+              "sha256": "8ab105953809e96657f389f7e3fcb111a305a70a8b51685f3da321285ebb44fa",
+              "bytes": 567571,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 2,
+              "sha256": "8fa4192d08cdb83ae9a9678aeacbe2d1061aedad07ec6c29ce263911c6f9caaf",
+              "bytes": 611089,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 3,
+              "sha256": "044cebcb773608d7f7518c47b997f6dfab5e0febcba1fbc5cebc06cecb9c8045",
+              "bytes": 577270,
+              "release_count": 74,
+              "package_keys": [
+                "extensions",
+                "license",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": false
+            }
+          ],
+          "total_bytes": 1755930,
+          "stop_reason": "links_absent_unverified",
+          "scope": "Observed search response sequence only. No population completeness or historical publication-time guarantee."
+        },
+        "metadata": {
+          "ogl_v3_packages": 3,
+          "version_1_1_packages": 3,
+          "release_date_matches_window": 274
+        },
+        "schema": {
+          "counts": {
+            "releases": 274,
+            "award_objects": 187
+          },
+          "release_field_presence": {
+            "buyer": 274,
+            "tender": 274,
+            "awards": 186,
+            "parties": 274,
+            "date": 274,
+            "ocid": 274,
+            "id": 274
+          },
+          "tags": {
+            "award": 178,
+            "tender": 66,
+            "planning": 7,
+            "tenderAmendment": 15,
+            "awardUpdate": 8
+          },
+          "award_statuses": {
+            "active": 187
+          },
+          "award_currencies": {
+            "GBP": 187
+          }
+        },
+        "network": {
+          "baseline": {
+            "as_of": "2024-06-04T23:59:59Z",
+            "inventory": {
+              "input_releases": 274,
+              "conflicting_release_keys": 0,
+              "quarantined_processes": 0,
+              "accepted_releases": 274
+            },
+            "distinct_award_keys_seen": 184,
+            "included_awards": 184,
+            "quality_flags": {
+              "unallocated_supplier_award": 122
+            },
+            "currency_summary": {
+              "GBP": {
+                "observed_award_value": "279479479.38",
+                "allocated_single_supplier_value": "176220721.35",
+                "allocation_coverage": 0.6305318792668777,
+                "supplier_count": 60,
+                "hhi_allocated_subset": 0.6919189819427939
+              }
+            },
+            "scope": "Latest explicit active award observations, not actual spending, legal compliance or corruption findings. Concentration applies only to allocated single-supplier subset. No currency conversion or fuzzy identity merging."
+          },
+          "supplier_resolution_counts": {
+            "single_supplier_identifier_unresolved": 114,
+            "single_supplier_identifier_resolved": 62,
+            "multiple_supplier_entries": 8
+          },
+          "buyer_resolution_counts": {
+            "unresolved": 110,
+            "resolved": 74
+          },
+          "network_by_currency": {
+            "GBP": {
+              "observed_value": "279479479.38",
+              "supplier_allocated_value": "176220721.35",
+              "both_identified_value": "170776025.66",
+              "both_identified_value_fraction": 0.6110503212574003,
+              "identified_buyers_in_graph": 28,
+              "identified_suppliers_in_graph": 54,
+              "edges": 55,
+              "graph_award_count": 56,
+              "max_buyer_degree": 9,
+              "top_supplier_share_allocated": 0.829249811716311,
+              "allocation_reason_value": {
+                "single_supplier_identifier_unresolved": "102754549.61",
+                "single_supplier_identifier_resolved": "176220721.35",
+                "multiple_supplier_entries": "504208.42"
+              }
+            }
+          },
+          "scope": "Graph edges require exact explicit buyer and single-supplier identifiers within the same observed release. No name matching, cross-scheme merging, fractional joint allocation, or inference of market-wide competition. Nodes and edges are not exported."
+        }
+      },
+      {
+        "day": "2024-06-05",
+        "acquisition": {
+          "source": "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search",
+          "requested_day": "2024-06-05",
+          "pages": [
+            {
+              "page": 1,
+              "sha256": "3cb6a5c884067fbc7aaf71b13e94e13906b454dadc1b684723d8b1decb35ed75",
+              "bytes": 630405,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 2,
+              "sha256": "ae427a5b69693d808625ad0e6b113094ab9908123d5c77e7f1dfe9869e95b775",
+              "bytes": 592304,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 3,
+              "sha256": "61a3dc451417dac179d211700f8e7fb91dfcba12d127e2d51212d3145b37fcf9",
+              "bytes": 566622,
+              "release_count": 100,
+              "package_keys": [
+                "extensions",
+                "license",
+                "links",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": true
+            },
+            {
+              "page": 4,
+              "sha256": "46073ab2f77dfb5d2a8ada756fda29297b7338ffbb12b8a9c79a5c98c46951de",
+              "bytes": 477570,
+              "release_count": 61,
+              "package_keys": [
+                "extensions",
+                "license",
+                "publicationPolicy",
+                "publishedDate",
+                "publisher",
+                "releases",
+                "uri",
+                "version"
+              ],
+              "has_links_object": false
+            }
+          ],
+          "total_bytes": 2266901,
+          "stop_reason": "links_absent_unverified",
+          "scope": "Observed search response sequence only. No population completeness or historical publication-time guarantee."
+        },
+        "metadata": {
+          "ogl_v3_packages": 4,
+          "version_1_1_packages": 4,
+          "release_date_matches_window": 361
+        },
+        "schema": {
+          "counts": {
+            "releases": 361,
+            "award_objects": 235
+          },
+          "release_field_presence": {
+            "buyer": 361,
+            "tender": 361,
+            "parties": 361,
+            "date": 361,
+            "ocid": 361,
+            "id": 361,
+            "awards": 232
+          },
+          "tags": {
+            "tender": 84,
+            "tenderAmendment": 29,
+            "award": 213,
+            "planning": 16,
+            "awardUpdate": 19
+          },
+          "award_statuses": {
+            "active": 235
+          },
+          "award_currencies": {
+            "GBP": 235
+          }
+        },
+        "network": {
+          "baseline": {
+            "as_of": "2024-06-05T23:59:59Z",
+            "inventory": {
+              "input_releases": 361,
+              "conflicting_release_keys": 0,
+              "quarantined_processes": 0,
+              "accepted_releases": 361
+            },
+            "distinct_award_keys_seen": 233,
+            "included_awards": 233,
+            "quality_flags": {
+              "unallocated_supplier_award": 148
+            },
+            "currency_summary": {
+              "GBP": {
+                "observed_award_value": "1263971555.90",
+                "allocated_single_supplier_value": "377429555.46",
+                "allocation_coverage": 0.29860605145600333,
+                "supplier_count": 74,
+                "hhi_allocated_subset": 0.3573766406384529
+              }
+            },
+            "scope": "Latest explicit active award observations, not actual spending, legal compliance or corruption findings. Concentration applies only to allocated single-supplier subset. No currency conversion or fuzzy identity merging."
+          },
+          "supplier_resolution_counts": {
+            "single_supplier_identifier_resolved": 85,
+            "single_supplier_identifier_unresolved": 135,
+            "multiple_supplier_entries": 13
+          },
+          "buyer_resolution_counts": {
+            "resolved": 116,
+            "unresolved": 117
+          },
+          "network_by_currency": {
+            "GBP": {
+              "observed_value": "1263971555.90",
+              "supplier_allocated_value": "377429555.46",
+              "both_identified_value": "164951770.56",
+              "both_identified_value_fraction": 0.13050275521631302,
+              "identified_buyers_in_graph": 33,
+              "identified_suppliers_in_graph": 66,
+              "edges": 68,
+              "graph_award_count": 73,
+              "max_buyer_degree": 14,
+              "top_supplier_share_allocated": 0.5513611665794796,
+              "allocation_reason_value": {
+                "single_supplier_identifier_resolved": "377429555.46",
+                "single_supplier_identifier_unresolved": "303970797.47",
+                "multiple_supplier_entries": "582571202.97"
+              }
+            }
+          },
+          "scope": "Graph edges require exact explicit buyer and single-supplier identifiers within the same observed release. No name matching, cross-scheme merging, fractional joint allocation, or inference of market-wide competition. Nodes and edges are not exported."
+        }
+      }
+    ],
+    "scope": "Three separate daily search cohorts; not additive totals because processes and awards may recur across windows. Acquisition is retrospective and coverage unverified. Source metadata is classified, not a complete rights audit."
+  }
+}

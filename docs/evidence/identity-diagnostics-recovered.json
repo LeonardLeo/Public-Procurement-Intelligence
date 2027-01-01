@@ -1,0 +1,168 @@
+{
+  "source_commit": "d685bde8052837ae88467337bf04ddb1da4b186d",
+  "workflow_run": 48381723974,
+  "workflow_job": 148581232433,
+  "baseline_workflow_run": 48363535486,
+  "provenance": "Aggregate JSON recovered from completed 9 December 2026 workflow logs. The rerun was triggered automatically by a network.py change; no further source requests made for this recovery. All original cohort fields and source page SHA-256 values matched the frozen aggregate.",
+  "scope": "Three separate observed daily cohorts; no cross-date unique counts or spending totals. Identity outcomes are fixed observed reference categories, not misconduct findings.",
+  "cohorts": [
+    {
+      "day": "2024-06-03",
+      "source_page_sha256": [
+        "b7581fb98f1893bf09d92fc488a21a86ca712caac0d05f1b87392480d522ddee",
+        "618801e76fb29b96564a4310675d26f58666e1bbedc914a05a7e4d5aac60c7ef",
+        "51733c6ce60f2325fdff02bc18c98014621af2bc23040708b0684e1d316e9ed5",
+        "a389dc87b98104bb0ae66c1b938b9ed6b634de5ec8b34fb196e794ff8710fb56"
+      ],
+      "identity_diagnostics": [
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "invalid_or_missing_identifier",
+          "award_count": 115,
+          "value": "255440239.46"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "multiple_supplier_entries",
+          "award_count": 3,
+          "value": "9948320"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "resolved_reference",
+          "award_count": 10,
+          "value": "12360252.72"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "invalid_or_missing_identifier",
+          "award_count": 27,
+          "value": "1541786.92"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "multiple_supplier_entries",
+          "award_count": 2,
+          "value": "139991.83"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "resolved_reference",
+          "award_count": 64,
+          "value": "209283831.88"
+        }
+      ]
+    },
+    {
+      "day": "2024-06-04",
+      "source_page_sha256": [
+        "8ab105953809e96657f389f7e3fcb111a305a70a8b51685f3da321285ebb44fa",
+        "8fa4192d08cdb83ae9a9678aeacbe2d1061aedad07ec6c29ce263911c6f9caaf",
+        "044cebcb773608d7f7518c47b997f6dfab5e0febcba1fbc5cebc06cecb9c8045"
+      ],
+      "identity_diagnostics": [
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "invalid_or_missing_identifier",
+          "award_count": 98,
+          "value": "76932059.87"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "multiple_supplier_entries",
+          "award_count": 6,
+          "value": "316583.42"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "resolved_reference",
+          "award_count": 6,
+          "value": "5444695.69"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "invalid_or_missing_identifier",
+          "award_count": 16,
+          "value": "25822489.74"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "multiple_supplier_entries",
+          "award_count": 2,
+          "value": "187625"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "resolved_reference",
+          "award_count": 56,
+          "value": "170776025.66"
+        }
+      ]
+    },
+    {
+      "day": "2024-06-05",
+      "source_page_sha256": [
+        "3cb6a5c884067fbc7aaf71b13e94e13906b454dadc1b684723d8b1decb35ed75",
+        "ae427a5b69693d808625ad0e6b113094ab9908123d5c77e7f1dfe9869e95b775",
+        "61a3dc451417dac179d211700f8e7fb91dfcba12d127e2d51212d3145b37fcf9",
+        "46073ab2f77dfb5d2a8ada756fda29297b7338ffbb12b8a9c79a5c98c46951de"
+      ],
+      "identity_diagnostics": [
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "invalid_or_missing_identifier",
+          "award_count": 96,
+          "value": "290076468.65"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "multiple_supplier_entries",
+          "award_count": 9,
+          "value": "216531202.97"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "invalid_or_missing_identifier",
+          "supplier_status": "resolved_reference",
+          "award_count": 12,
+          "value": "212477784.9"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "invalid_or_missing_identifier",
+          "award_count": 39,
+          "value": "13894328.82"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "multiple_supplier_entries",
+          "award_count": 4,
+          "value": "366040000"
+        },
+        {
+          "currency": "GBP",
+          "buyer_status": "resolved_reference",
+          "supplier_status": "resolved_reference",
+          "award_count": 73,
+          "value": "164951770.56"
+        }
+      ]
+    }
+  ]
+}

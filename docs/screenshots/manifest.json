@@ -1,0 +1,133 @@
+{
+  "source_commit": "d62b26a67ec0ecd0b7db8f79b03cd24252efb01c",
+  "workflow_run": "53170516776",
+  "mode": "verified historical aggregates, separate Scottish study, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
+  "captures": [
+    {
+      "file": "overview-390.png",
+      "sha256": "57d558aad1855cc1f1baf5ed9dbc675b357b0536092b65167780bf151c104c39",
+      "width": 390,
+      "height": 1975,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "overview-1440.png",
+      "sha256": "7eae2b2260c7c45e8ae09c9d4f1a73ec73c13630c388b63925b075e515481972",
+      "width": 1440,
+      "height": 1321,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "history-390.png",
+      "sha256": "95b0d2baecad879f008d2a7dd3ca3b13be1150a619c516fb29d25c2d84df30b2",
+      "width": 390,
+      "height": 2779,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "history-1440.png",
+      "sha256": "11d389d489f7cefa26ec6a9c93f60fc2595ab9060c22b7cad35e193f837da587",
+      "width": 1440,
+      "height": 2047,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "network-390.png",
+      "sha256": "b2fccdb381acfc6c4b88fe9b6e1d46176b57d747acbb9c3350b168965dcc6b98",
+      "width": 390,
+      "height": 3334,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "network-1440.png",
+      "sha256": "188c9dc3d2dbdf9b522f50481bcca1e12d4241455abbe52b26b5548d7794f6c4",
+      "width": 1440,
+      "height": 2604,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "source-390.png",
+      "sha256": "93ad858dc2f6e6fd80fdbae0331b01ab0ca0d1d5c5d9a425137575468f7d1f52",
+      "width": 390,
+      "height": 2141,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "source-1440.png",
+      "sha256": "d55f177f18357f11e2271aba27c4f11a36cdf4db062bc36b9f25b8271c89101b",
+      "width": 1440,
+      "height": 1556,
+      "mode": "frozen historical aggregate viewer"
+    },
+    {
+      "file": "competition-390.png",
+      "sha256": "c13b706cb98fa429f1fcbf0e1176717b35d1a4e248b2fc84b65a176da5af1a92",
+      "width": 390,
+      "height": 1759,
+      "mode": "frozen field presence; detailed competition unavailable"
+    },
+    {
+      "file": "competition-1440.png",
+      "sha256": "0f4d8562a06b8d95d464a796fa925a947800a8328fb7e67af58c487bb0359625",
+      "width": 1440,
+      "height": 1336,
+      "mode": "frozen field presence; detailed competition unavailable"
+    },
+    {
+      "file": "competition-demo-390.png",
+      "sha256": "f3cc0398a53433e3a5a512c92b76df8cb62922d85623230a43f5e72c40ca5b43",
+      "width": 390,
+      "height": 4088,
+      "mode": "fictional competition demonstration"
+    },
+    {
+      "file": "competition-demo-1440.png",
+      "sha256": "aa86b0f4d1e071c56d6616f17ffc477b4878595866fdaaaf56f14712468d1169",
+      "width": 1440,
+      "height": 3162,
+      "mode": "fictional competition demonstration"
+    },
+    {
+      "file": "lifecycle-demo-390.png",
+      "sha256": "c25f38762786cd8a70bead86de377f88d0b54b013732580bd07dfe3e831d56b8",
+      "width": 390,
+      "height": 4452,
+      "mode": "fictional lifecycle demonstration"
+    },
+    {
+      "file": "lifecycle-demo-1440.png",
+      "sha256": "5e75d762a08be58042445026ee628d9be8859605f0cbe4c36f004f3e51f91ee8",
+      "width": 1440,
+      "height": 3217,
+      "mode": "fictional lifecycle demonstration"
+    },
+    {
+      "file": "scottish-390.png",
+      "sha256": "03f460def8628ff7fe6dc3b62fbf24c1225757e80e7907716b7dc591642cf363",
+      "width": 390,
+      "height": 3681,
+      "mode": "separate Scottish historical aggregate"
+    },
+    {
+      "file": "scottish-1440.png",
+      "sha256": "b58e0e6731206bf8eb1cc6470b6fe345996ba7bf3a3d18fd51f58ec21346c3b7",
+      "width": 1440,
+      "height": 2384,
+      "mode": "separate Scottish historical aggregate"
+    },
+    {
+      "file": "synthetic-review-390.png",
+      "sha256": "319e3136cec15e9532915e4f46af04c78f26dc67cbc5b46f86fc543b0b6894c2",
+      "width": 390,
+      "height": 2541,
+      "mode": "synthetic local evidence"
+    },
+    {
+      "file": "synthetic-review-1440.png",
+      "sha256": "29efd4042189acd07020ac9e674305095e54fef829269b118d8cc551079d4ad5",
+      "width": 1440,
+      "height": 1654,
+      "mode": "synthetic local evidence"
+    }
+  ]
+}

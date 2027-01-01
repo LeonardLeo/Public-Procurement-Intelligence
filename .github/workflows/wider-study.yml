@@ -1,0 +1,29 @@
+name: Systematic 2024 procurement cohort and competition study
+on:
+  workflow_dispatch:
+    inputs:
+      source_terms_reviewed:
+        description: 'Source terms and rate guidance reviewed; acquisition permitted'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  study:
+    if: inputs.source_terms_reviewed == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s tests -v
+      - run: python -m procurement.wider_study --confirm-source-terms --max-windows 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: systematic-cohort-aggregate-checkpoint
+          path: runs/wider-study.json
+          if-no-files-found: error
