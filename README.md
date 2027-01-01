@@ -4,7 +4,7 @@ An offline research workbench for examining published UK procurement notices, tr
 
 ![Research overview: frozen historical evidence, captured in Chromium](docs/screenshots/overview-1440.png)
 
-**Bounded Research Edition — release candidate.** The empirical study covers three observed search windows and a bounded record-history sample. The wider twelve-window study, additional empirical competition/lifecycle analysis and full publisher-specific compilation are deferred research. See [approved edition scope](docs/RELEASE_SCOPE.md). Not yet released.
+**Bounded Research Edition — release candidate.** The Contracts Finder study covers three observed search windows and a bounded record-history sample; a separate Scottish 2024/2025 study describes contract observations and lot-level bid-count reporting. The wider twelve-window study, additional empirical competition/lifecycle analysis and full publisher-specific compilation are deferred research. See [approved edition scope](docs/RELEASE_SCOPE.md). Not yet released.
 
 ## Start locally
 
@@ -119,7 +119,7 @@ python -m scripts.predictive_check
 ```
 This is a fictional temporal validation, not historical model performance. The local research CLI accepts supplied release packages with mature followup and an explicit temporal split. See [reopened workstreams](docs/REOPENED_RESEARCH.md) for methods and security verification.
 
-For optional Draft 4 validation of compiled records against the supplied local schema, install `'jsonschema[format-nongpl]==4.25.1'` and pass `--validate-output`. The validation does not fetch remote references or certify publisher conformance. The predictive study separately compares BuildML metrics with a fixed sklearn reference pipeline. Active security tests run against ephemeral loopback viewers using only fictional inputs; see the research notes for limitations.
+For optional Draft 4 validation of compiled records against the supplied local schema, install `'jsonschema[format-nongpl]==4.25.1'` and pass `--validate-output`. The validation does not fetch remote references or certify publisher conformance. The retained fictional BuildML demonstration is a regression check, not a release feature or empirical predictive claim. Active security tests run against ephemeral loopback viewers using only fictional inputs; see the research notes for limitations.
 
 ### Research preflight and publisher reference checks
 
@@ -141,8 +141,27 @@ If you have the exact original export, revalidate it offline:
 python -m scripts.revalidate_scotland "runs/Notices 2026-12-14.json"
 ```
 
-For the planned two-year historical study, the [January cohort intake protocol](docs/research/HISTORICAL_COHORT_INTAKE.md) shows the ten input slots and a complete command. The intake checks exact OCID matching, source profile consistency, publication months, separate 90-day observation cutoffs and temporal partition support. It does not train a model or establish complete publication coverage. The historical exports are still required.
+For the planned two-year historical study, the [January cohort intake protocol](docs/research/HISTORICAL_COHORT_INTAKE.md) shows the ten input slots and a complete command. The intake checks exact OCID matching, source profile consistency, publication months, separate 90-day observation cutoffs and temporal partition support. It does not train a model or establish complete publication coverage. The ten Scottish exports have been supplied and independently reconciled; the separately planned Find a Tender study remains deferred. No new historical files are required for this edition.
 
 ### Separate Scottish historical study
 
-Start the same loopback viewer and open http://127.0.0.1:8000/scottish. Choose year and award population independently. The viewer serves only the fingerprint-pinned aggregate, never raw input records. See [study protocol](docs/research/SCOTTISH_HISTORICAL_STUDY.md).
+Start the same loopback viewer and open http://127.0.0.1:8000/scottish. Choose year and award population independently. The viewer serves only the fingerprint-pinned aggregate and derived descriptive indicators, never raw input records. Reporting coverage and one-bid shares display their own denominators, with no cross-year totals or market inference. See [study protocol](docs/research/SCOTTISH_HISTORICAL_STUDY.md).
+
+
+## Reproduce the release checks
+
+Run the following local commands from the repository root. The first two require the optional pinned schema validator documented above.
+
+```sh
+python -m unittest discover -s tests -v
+python -O -m unittest discover -s tests -v
+python -m scripts.performance_check
+python -m scripts.clean_room_check
+python -m scripts.dynamic_security_check
+```
+
+The workload benchmark uses 100 fictional processes and 1,000 releases, not production traffic. The clean-room check starts both loopback viewers in a fresh standard-library-only virtual environment. Each writes an aggregate result to the ignored `runs/` directory. The consolidated GitHub workflow also checks official OCDS examples and browser accessibility, and publishes captures only after all required jobs pass.
+
+![Scottish historical viewer (previous verified capture)](docs/screenshots/scottish-1440.png)
+
+See [final strengthening and acceptance record](docs/FINAL_STRENGTHENING.md) for the scope, evidence and remaining independent review gates.

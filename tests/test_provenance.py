@@ -45,10 +45,7 @@ class ProvenanceTests(unittest.TestCase):
         manifest=json.loads((folder/"manifest.json").read_text(),object_pairs_hook=unique_pairs)
         self.assertRegex(manifest["source_commit"],r"^[0-9a-f]{40}$")
         self.assertRegex(str(manifest["workflow_run"]),r"^[0-9]+$")
-        # Only the exact previous published manifest may precede the new captures.
-        legacy=hashlib.sha256((folder/"manifest.json").read_bytes()).hexdigest()=="dcddd27e750ffec0d17b44defb00b0738681d2d3da732053e4d6f249fad99dc5"
-        views=tuple(v for v in VIEWS if not legacy or v!="scottish")
-        expected={f"{view}-{width}.png":(view,width) for view in views for width in (390,1440)}
+        expected={f"{view}-{width}.png":(view,width) for view in VIEWS for width in (390,1440)}
         records=manifest["captures"]
         self.assertEqual(len(records),len(expected))
         self.assertEqual({p.name for p in folder.glob("*.png")},set(expected))

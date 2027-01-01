@@ -17,8 +17,9 @@ def audit(page,axe,results,state,width):
     page.add_script_tag(content=axe)
     report=page.evaluate("""async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})""")
     contrast=None
-    if width==390 and state in ("network","competition","fictional-competition"):
-        contrast=page.locator(".view:not([hidden]) .competition-panel table th, .view:not([hidden]) .competition-panel table td").evaluate_all("""cells=>{
+    if width==390 and state in ("network","competition","fictional-competition","scottish-full","scottish-candidate"):
+        selector="#scotland-study table th,#scotland-study table td" if state.startswith("scottish") else ".view:not([hidden]) .competition-panel table th, .view:not([hidden]) .competition-panel table td"
+        contrast=page.locator(selector).evaluate_all("""cells=>{
             const rgb=s=>{const m=s.match(/^rgb\\((\\d+),\\s*(\\d+),\\s*(\\d+)\\)$/);return m?m.slice(1).map(Number):null};
             const L=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
             let min=Infinity,n=0;

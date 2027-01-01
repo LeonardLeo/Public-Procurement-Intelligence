@@ -86,4 +86,28 @@ class ServerTests(unittest.TestCase):
         with patch("procurement.server.SCOTTISH_SHA256","0"*64):
             self.assertEqual(self.request("/api/scottish-history")[0],503)
 
+    def test_all_frozen_report_routes_fail_closed(self):
+        from unittest.mock import patch
+        from procurement.server import FROZEN_SHA256
+        for route in FROZEN_SHA256:
+            self.assertEqual(self.request(route)[0],200)
+            with self.subTest(route=route),patch.dict(FROZEN_SHA256,{route:"0"*64}):
+                status,_,data=self.request(route)
+                self.assertEqual(status,503)
+                self.assertNotIn(b"workflow_run",data)
+
+    def test_scottish_derived_summary_preserves_boundary(self):
+        import json
+        from unittest.mock import patch
+        code,_,data=self.request("/api/scottish-summary")
+        self.assertEqual(code,200)
+        result=json.loads(data)
+        self.assertEqual(result["cohorts"]["2024"]["descriptive"]["full"]["one_bid_share"]["percent"],"23.73")
+        self.assertNotIn(b'"labelled_processes"',data)
+        for path in ("/api/scottish-summary?x=1","/api/scottish-summary/"):
+            self.assertEqual(self.request(path)[0],404)
+        self.assertEqual(self.request("/api/scottish-summary",extra={"Origin":"https://example.invalid"})[0],403)
+        with patch("procurement.server.SCOTTISH_SHA256","0"*64):
+            self.assertEqual(self.request("/api/scottish-summary")[0],503)
+
 if __name__=="__main__":unittest.main()

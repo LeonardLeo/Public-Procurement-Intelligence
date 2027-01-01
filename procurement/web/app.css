@@ -26,3 +26,7 @@
 
 /* Separate Scottish study uses the existing editorial system. */
 .mast nav a{padding:13px 0;font-size:13px;font-weight:600}#scotland-study caption{text-align:left;font-size:12px;color:#61594e;padding:0 0 8px}#scotland-values td:last-child{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#scotland-study summary{cursor:pointer;color:#762e3e;font-weight:600}#scotland-study summary:focus-visible{outline:3px solid #8b4e28;outline-offset:3px}
+.mast nav .study-link{margin-left:auto;display:flex;align-items:center;min-height:44px;font-size:13px;font-weight:600;padding:8px 0}
+.scotland-comparison th:first-child{width:50%;text-align:left}
+.scotland-comparison td{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:800px){.mast nav .study-link{margin-left:0}}

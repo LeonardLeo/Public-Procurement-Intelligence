@@ -11,9 +11,11 @@ Owner approval: 13 December 2026. This document governs the initial edition; the
 - Optional Xplora arithmetic/readiness and Xplora Automated EDA field-presence checks, reproducible offline workflows and source fingerprints.
 - Distinctive editorial interface, actual browser captures and documented accessibility/security limitations.
 
+- Separate Scottish descriptive historical study of the ten owner-supplied January tender and January–April award exports for 2024/2025; explicit contract and bid-count observation denominators, independent aggregate reconciliation and no claim of market-wide coverage. No combination with Contracts Finder figures.
+
 ## Deferred research
 
-The twelve-window historical study, complete publisher-specific OCDS compilation, new empirical lifecycle and competition measurements, and empirical predictive modelling are future milestones; the core compiler and local predictive implementation were subsequently reopened and verified as technical tools. They are not requirements for the initial edition and are not claimed as completed. The original acquisition pause remains. No workaround for Contracts Finder is authorised. The separately approved Scottish two-request format pilot stopped on a network error; no wider acquisition is authorised.
+The twelve-window historical study, complete publisher-specific OCDS compilation, new empirical lifecycle and competition measurements, and empirical predictive modelling are future milestones; the core compiler and local predictive implementation were subsequently reopened and verified as technical tools. They are not requirements for the initial edition and are not claimed as completed. On 1 January 2027 the owner explicitly paused predictive development; retain experimental code and regression tests, with no additional label acquisition, training or predictive release claim. The original acquisition pause remains. No workaround for Contracts Finder is authorised. The separately approved Scottish two-request format pilot stopped on a network error; no wider acquisition is authorised.
 
 ## Initial-edition acceptance
 

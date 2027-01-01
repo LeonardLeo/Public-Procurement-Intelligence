@@ -74,3 +74,30 @@ class CompilerTests(unittest.TestCase):
     def test_duplicate_release_tags_refused(self):
         with self.assertRaises(ValueError):
             merge(r(1,tag=["tender","tender"]))
+
+
+    def test_root_reference_compiled_and_versioned(self):
+        schema={"$ref":"#/definitions/Root","definitions":{"Root":copy.deepcopy(SCHEMA)}}
+        schema["definitions"]["Item"]=ITEM
+        row=r(1,tender={"items":[{"id":1,"name":"x"}]})
+        expected=compile_process([row],SCHEMA,row["date"])
+        self.assertEqual(compile_process([row],schema,row["date"]),expected)
+        self.assertEqual(version_process([row],schema,row["date"]),version_process([row],SCHEMA,row["date"]))
+
+    def test_reference_encoded_pointer_and_cycles(self):
+        schema=copy.deepcopy(SCHEMA)
+        schema["definitions"]["A/B ~"]=scalar("string")
+        schema["properties"]["extension"]={"$ref":"#/definitions/A~1B%20~0"}
+        self.assertEqual(compile_process([r(1,extension="yes")],schema,r(1)["date"])["extension"],"yes")
+        for ref in ("#/definitions/A%ZZ","#/definitions/A~2","#/definitions/A%FF","#/definitions/Loop"):
+            bad=copy.deepcopy(schema)
+            bad["definitions"]["Loop"]={"$ref":"#/definitions/%4Coop"}
+            bad["properties"]["extension"]={"$ref":ref}
+            with self.subTest(ref=ref),self.assertRaises(ValueError):
+                compile_process([r(1,extension="yes")],bad,r(1)["date"])
+
+    def test_package_optimised_path_preserves_both_outputs(self):
+        rows=[r(1,tender={"items":[{"id":1,"name":"x"}]}),r(2,tender={"items":[{"id":1,"amount":4}]})]
+        cutoff=rows[1]["date"]
+        records=compile_packages([{"version":"1.1","releases":rows[::-1]}],SCHEMA,cutoff,versioned=True)
+        self.assertEqual(records,[{"ocid":"p","compiledRelease":compile_process(rows,SCHEMA,cutoff),"versionedRelease":version_process(rows,SCHEMA,cutoff)}])

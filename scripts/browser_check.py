@@ -121,14 +121,28 @@ try:
         expect(page.locator("#scotland-values")).to_contain_text("14,766,342.74")
         expect(page.locator("#scotland-values")).not_to_contain_text("USN")
         expect(page.locator("#scotland-bids")).to_contain_text("9")
-        expect(page.locator("#scotland-cohort")).to_contain_text("2025-01-30")
-        page.locator("#scotland-population").select_option("full")
+        expect(page.locator("#scotland-cohort")).to_contain_text("30.93% (30/97)")
+        expect(page.locator("#scotland-comparison")).to_contain_text("23.08% (9/39)")
+        expect(page.locator("#scotland-comparison")).to_contain_text("63.33% (19/30)")
+        # Native keyboard interaction, not a programmatically dispatched change.
+        page.locator("#scotland-population").focus()
+        page.keyboard.press("ArrowUp")
+        expect(page.locator("#scotland-comparison")).to_contain_text("22.26% (205/921)")
+        expect(page.locator("#scotland-comparison")).to_contain_text("89.67% (486/542)")
+        expect(page.locator("#scotland-selection")).to_contain_text("All supplied")
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":1000})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),("scottish",width)
             if width in (390,1440):page.screenshot(path=out/f"scottish-{width}.png",full_page=True)
         with page.expect_download() as dl:page.get_by_role("link",name="Download aggregate JSON").click()
-        assert json.loads(Path(dl.value.path()).read_text())["source_coverage_verified"] is False
+        downloaded=json.loads(Path(dl.value.path()).read_text())
+        assert downloaded["source_coverage_verified"] is False
+        assert downloaded["cohorts"]["2025"]["last_fully_observable_january_day_utc"]=="2025-01-30"
+        page.get_by_role("link",name="Return to Contracts Finder research").click()
+        expect(page.locator("#workbench")).to_be_visible()
+        page.get_by_role("link",name="Scottish study").focus()
+        page.keyboard.press("Enter")
+        expect(page.locator("#scotland-study")).to_be_visible()
         assert not errors,errors
         assert not external,external
         b.close()

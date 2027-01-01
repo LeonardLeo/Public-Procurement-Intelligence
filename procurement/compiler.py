@@ -3,7 +3,8 @@
 Schema is supplied locally. No remote reference resolution, extensions fetched,
 or claims about a particular publisher's implementation.
 """
-import argparse,copy,hashlib,json,os
+import argparse,copy,hashlib,json,os,re
+from urllib.parse import unquote
 from pathlib import Path
 from .core import instant,canonical,identifier
 from .source import strict_json,MAX_BYTES
@@ -14,10 +15,14 @@ MAX_RELEASES=10000
 
 def resolve(schema,root):
     visited=set()
+    if not isinstance(schema,dict):raise ValueError("Invalid schema node")
     while "$ref" in schema:
         ref=schema["$ref"]
-        if not isinstance(ref,str) or not ref.startswith("#/") or ref in visited:
+        if not isinstance(ref,str) or not ref.startswith("#/") or re.search(r"%(?![0-9A-Fa-f]{2})",ref):
             raise ValueError("Unsupported schema reference")
+        try:ref=unquote(ref,errors="strict")
+        except UnicodeError as exc:raise ValueError("Invalid schema reference encoding") from exc
+        if ref in visited or re.search(r"~(?![01])",ref):raise ValueError("Invalid or cyclic schema reference")
         visited.add(ref);schema=root
         # Only reviewed schema positions, never annotations or property maps.
         parts=[segment.replace("~1","/").replace("~0","~") for segment in ref[2:].split("/")]
@@ -128,15 +133,19 @@ def ordered_history(releases,as_of,*,reviewed_equal_date_order=False):
     if not reviewed_equal_date_order and len({x[0] for x in history})!=len(history):raise ValueError("Ambiguous release timestamp")
     return process,history
 
-def compile_process(releases,schema,as_of,*,reviewed_equal_date_order=False):
-    process,history=ordered_history(releases,as_of,reviewed_equal_date_order=reviewed_equal_date_order)
+def _compile_history(process,history,schema):
     state={}
     for _,_,r in history:merge(state,r,schema,schema)
     latest=history[-1][2]
     state.update(id=process+"-"+latest["date"],date=latest["date"],tag=["compiled"])
     return state
 
+def compile_process(releases,schema,as_of,*,reviewed_equal_date_order=False):
+    process,history=ordered_history(releases,as_of,reviewed_equal_date_order=reviewed_equal_date_order)
+    return _compile_history(process,history,schema)
+
 def version_merge(out,patch,schema,root,release,array_entry=False,top=False):
+    schema=resolve(schema,root)
     for key,value in patch.items():
         field=resolve(schema["properties"][key],root)
         if field.get("omitWhenMerged"):continue
@@ -164,12 +173,16 @@ def version_merge(out,patch,schema,root,release,array_entry=False,top=False):
                 values.append({"releaseID":release["id"],"releaseDate":release["date"],"releaseTag":copy.deepcopy(release["tag"]),"value":copy.deepcopy(value)})
     return out
 
-def version_process(releases,schema,as_of,*,reviewed_equal_date_order=False):
-    # Use the strict compiled pass as the precondition for versioned history.
-    compile_process(releases,schema,as_of,reviewed_equal_date_order=reviewed_equal_date_order)
-    _,history=ordered_history(releases,as_of,reviewed_equal_date_order=reviewed_equal_date_order);state={}
+def _version_history(history,schema):
+    state={}
     for _,_,r in history:version_merge(state,r,schema,schema,r,top=True)
     return state
+
+def version_process(releases,schema,as_of,*,reviewed_equal_date_order=False):
+    # A successful strict compiled pass is the precondition for versioning.
+    process,history=ordered_history(releases,as_of,reviewed_equal_date_order=reviewed_equal_date_order)
+    _compile_history(process,history,schema)
+    return _version_history(history,schema)
 
 def compile_packages(packages,schema,as_of,versioned=False):
     cutoff=instant(as_of)
@@ -183,8 +196,9 @@ def compile_packages(packages,schema,as_of,versioned=False):
             if instant(r.get("date"))<=cutoff:grouped.setdefault(r["ocid"],[]).append(r)
     records=[]
     for k,v in sorted(grouped.items()):
-        record={"ocid":k,"compiledRelease":compile_process(v,schema,as_of)}
-        if versioned:record["versionedRelease"]=version_process(v,schema,as_of)
+        process,history=ordered_history(v,as_of)
+        record={"ocid":k,"compiledRelease":_compile_history(process,history,schema)}
+        if versioned:record["versionedRelease"]=_version_history(history,schema)
         records.append(record)
     return records
 
