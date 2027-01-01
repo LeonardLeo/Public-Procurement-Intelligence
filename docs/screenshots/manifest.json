@@ -1,6 +1,6 @@
 {
-  "source_commit": "8599437b64edb891d1571b2f5fc85ccf2f384304",
-  "workflow_run": "53062064137",
+  "source_commit": "41832a23e28900bf013cfca984e0d93cbdfb2504",
+  "workflow_run": "53062572333",
   "mode": "verified historical aggregates, separate Scottish study, field presence with unavailable detailed competition, and explicitly synthetic demonstrations",
   "captures": [
     {
@@ -103,14 +103,14 @@
     },
     {
       "file": "scottish-390.png",
-      "sha256": "27ddf3b524c20c3190c92ae0ea1b7e609687bcf473a68676ea3eaccba253e08b",
+      "sha256": "61c4f103f18945b8db50eaf80ff503d00272fb04050d7beb518c7972aea3a6f7",
       "width": 390,
-      "height": 3658,
+      "height": 3714,
       "mode": "separate Scottish historical aggregate"
     },
     {
       "file": "scottish-1440.png",
-      "sha256": "87d12270eefbb987ae272247a5c929f7bb94617ab397ca8108485e3646882994",
+      "sha256": "4a02ac132d7a28dfd242ab3969684afc76344730642101bac6aad36627d4359f",
       "width": 1440,
       "height": 2384,
       "mode": "separate Scottish historical aggregate"
